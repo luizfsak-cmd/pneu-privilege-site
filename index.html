@@ -136,6 +136,9 @@ textarea{min-height:84px;resize:vertical}
 .req .status{min-height:1.4em;color:var(--yellow);font-weight:600;margin:0}
 .req .fineprint{font-size:14px;color:var(--muted);margin:0}
 .req .btns{display:flex;flex-wrap:wrap;gap:12px}
+.btns2{display:flex;flex-wrap:wrap;gap:10px}.btns2 .btn{min-height:46px;font-size:17px}
+.trip .status{margin:0;min-height:1.4em;color:var(--yellow);font-weight:600}
+.trip{display:grid;gap:14px}
 /* calculateur */
 .calc{display:grid;gap:26px}
 @media(min-width:900px){.calc{grid-template-columns:1fr 1fr;gap:40px;align-items:start}}
@@ -327,9 +330,16 @@ details p a,ul.adv a{color:var(--yellow)}
         <button type="button" class="btn line" id="addveh"></button>
         <p class="hint" id="addhint"></p>
         <fieldset class="trip">
+          <label class="f" for="r-addr"><span class="fr">Adresse du rendez-vous (rue, ville)</span><span class="en">Appointment address (street, city)</span><input id="r-addr" type="text" maxlength="160" autocomplete="street-address" required></label>
+          <div class="btns2">
+            <button type="button" class="btn line" id="dist-go"><span class="fr">Calculer la distance</span><span class="en">Calculate the distance</span></button>
+            <button type="button" class="btn line" id="dist-gps"><span class="fr">Utiliser ma position</span><span class="en">Use my location</span></button>
+          </div>
+          <p class="status" id="dist-status" role="status" aria-live="polite"></p>
+          <p class="hint"><span class="fr">Distance en ligne droite jusqu'à votre adresse, plus 20 % pour les courbes. Pour trouver l'adresse, elle est envoyée à OpenStreetMap (Nominatim) seulement quand vous cliquez; ce site ne l'enregistre pas. Avec « Utiliser ma position », la distance se calcule dans votre navigateur et seule l'adresse affichée est retrouvée via OpenStreetMap.</span><span class="en">Straight-line distance to your address, plus 20% for the curves. To find the address, it is sent to OpenStreetMap (Nominatim) only when you click; this site does not store it. With "Use my location", the distance is calculated in your browser and only the displayed address is looked up via OpenStreetMap.</span></p>
           <label class="f" for="km"><span class="fr">Distance de déplacement : <b id="kmv">8</b> km</span><span class="en">Travel distance: <b id="kmv2">8</b> km</span><input id="km" type="range" min="0" max="40" step="0.5" value="8"></label>
-          <div class="rr"><span>0 km</span><span>40 km</span></div>
-          <p class="hint"><span class="fr">Tous les véhicules sont à la même adresse: un seul déplacement. Pour une autre adresse, faites une demande séparée.</span><span class="en">All vehicles are at the same address: one travel fee only. For another address, send a separate request.</span></p>
+          <div class="rr"><span>0 km</span><span><span id="kmmax">40</span> km</span></div>
+          <p class="hint"><span class="fr">Vous pouvez aussi ajuster la distance à la main. Tous les véhicules sont à la même adresse: un seul déplacement. Pour une autre adresse, faites une demande séparée.</span><span class="en">You can also adjust the distance by hand. All vehicles are at the same address: one travel fee only. For another address, send a separate request.</span></p>
         </fieldset>
       </div>
       <div class="ticket" aria-live="polite">
@@ -342,7 +352,6 @@ details p a,ul.adv a{color:var(--yellow)}
       <h3 id="req-h"><span class="fr">Demander ce rendez-vous par WhatsApp</span><span class="en">Request this appointment on WhatsApp</span></h3>
       <p class="fineprint"><span class="fr">Votre estimation est jointe automatiquement. Le formulaire prépare un message à envoyer dans WhatsApp. Rien n'est enregistré sur ce site. Nous confirmons l'heure et le prix total par message.</span><span class="en">Your estimate is attached automatically. The form prepares a message to send in WhatsApp. Nothing is stored on this site. We confirm the time and total price by message.</span></p>
       <label class="f" for="r-name"><span class="fr">Votre nom</span><span class="en">Your name</span><input id="r-name" type="text" maxlength="80" autocomplete="name" required></label>
-      <label class="f" for="r-addr"><span class="fr">Adresse du rendez-vous (rue, ville)</span><span class="en">Appointment address (street, city)</span><input id="r-addr" type="text" maxlength="160" autocomplete="street-address" required></label>
       <div class="two">
         <label class="f" for="r-date"><span class="fr">Date souhaitée</span><span class="en">Preferred date</span><input id="r-date" type="date"></label>
         <label class="f" for="r-time"><span class="fr">Moment de la journée</span><span class="en">Time of day</span><select id="r-time"></select></label>
@@ -489,7 +498,7 @@ details p a,ul.adv a{color:var(--yellow)}
       onreqnote:'Prix sur demande, non inclus dans le total: ',
       nm:'Nom',svc:'Services',addr:'Adresse',date:'Date souhaitée',notes:'Remarques',hello:'Bonjour Pneu Privilège, je souhaite demander un rendez-vous.',
       oneTrip:'un seul déplacement pour tous les véhicules',tbd:'à discuter',netv:'Total du véhicule',est:'TOTAL ESTIMÉ',taxes:'taxes en sus si applicables',
-      okc:'Résumé copié.',bad:'Indiquez votre nom et l\'adresse du rendez-vous.',nosvc:'Choisissez au moins un service pour chaque véhicule.',
+      okc:'Résumé copié.',dCalc:'Calcul en cours…',dOk:'Distance estimée (ligne droite + 20 %) depuis notre base: {km} km.',dNf:"Adresse introuvable. Précisez la rue et la ville, ou ajustez la distance à la main.",dErr:'Calcul indisponible pour le moment. Ajustez la distance à la main; nous confirmons avec votre adresse.',dGps:'Position refusée ou indisponible. Entrez votre adresse.',dMan:'Distance ajustée à la main.',dNeed:"Entrez d'abord l'adresse du rendez-vous.",kmRoute:'ligne droite + 20 %',kmMan:'estimée à la main',bad:'Indiquez votre nom et l\'adresse du rendez-vous.',nosvc:'Choisissez au moins un service pour chaque véhicule.',
       times:['Peu importe','Matin','Après-midi','Fin de journée'],mail:'Demande de rendez-vous',timeTxt:['','le matin','en après-midi','en fin de journée']},
     en:{veh:'Vehicle',cat:'Category',desc:'Model (optional)',rm:'Remove',add:'Add a vehicle',max:'Maximum of 20 vehicles per request.',qty:'Quantity',
       swap:'Swap of 4 tires already mounted on wheels',mount:'Mounting of 4 new tires on your wheels (balancing included)',bal:'Balancing of all 4 wheels',rf:'Run-flat or low-profile tires (45 and under)',
@@ -501,7 +510,7 @@ details p a,ul.adv a{color:var(--yellow)}
       onreqnote:'Price on request, not included in the total: ',
       nm:'Name',svc:'Services',addr:'Address',date:'Preferred date',notes:'Notes',hello:'Hello Pneu Privilège, I would like to request an appointment.',
       oneTrip:'one travel fee for all vehicles',tbd:'to be discussed',netv:'Vehicle total',est:'ESTIMATED TOTAL',taxes:'plus taxes if applicable',
-      okc:'Summary copied.',bad:'Please enter your name and the appointment address.',nosvc:'Choose at least one service for each vehicle.',
+      okc:'Summary copied.',dCalc:'Calculating…',dOk:'Estimated distance (straight line + 20%) from our base: {km} km.',dNf:'Address not found. Add the street and city, or adjust the distance by hand.',dErr:'Calculation unavailable right now. Adjust the distance by hand; we confirm with your address.',dGps:'Location denied or unavailable. Please enter your address.',dMan:'Distance adjusted by hand.',dNeed:'Enter the appointment address first.',kmRoute:'straight line + 20%',kmMan:'estimated by hand',bad:'Please enter your name and the appointment address.',nosvc:'Choose at least one service for each vehicle.',
       times:['Any time','Morning','Afternoon','Late afternoon'],mail:'Appointment request',timeTxt:['','morning','afternoon','late afternoon']}
   };
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -509,7 +518,9 @@ details p a,ul.adv a{color:var(--yellow)}
   function money(c,l){var s=(Math.abs(c)/100).toFixed(2);return l==='fr'?(c<0?'−':'')+s.replace('.',',')+' $':(c<0?'−$':'$')+s}
   function clampQ(n,max){n=parseInt(n,10);return isNaN(n)?1:Math.max(1,Math.min(max,n))}
 
-  var nextId=1,vehicles=[],km=8;
+  var nextId=1,vehicles=[],km=8,kmSrc='manual',dstat=null,busy=false;
+  /* Point de départ: repère public (Village olympique, Montréal), pas une adresse résidentielle exacte. */
+  var ORIGIN={lat:45.5686,lon:-73.5546};
   function newVeh(){return{id:nextId++,cat:'car',desc:'',swap:true,mount:false,bal:false,rf:false,plug:false,plugQ:1,valve:false,valveQ:1,tp:'',tpQ:1,sys:false}}
   /* Règles de compatibilité: appliquées à chaque changement, jamais de double facturation. */
   function norm(v){
@@ -606,6 +617,8 @@ details p a,ul.adv a{color:var(--yellow)}
     if(r.onreq.length)h+='<tr class="req2"><td colspan="2">'+t.onreqnote+r.onreq.map(function(n){return t.veh+' '+n}).join(', ')+'</td></tr>';
     $('qrows').innerHTML=h;
     $('kmv').textContent=$('kmv2').textContent=kmTxt;
+    $('kmmax').textContent=$('km').max;
+    $('dist-status').textContent=dstat?t[dstat[0]].replace('{km}',dstat[1]!=null?String(dstat[1]).replace('.',l==='fr'?',':'.'):''):'';
     window.PP_LAST=r;
   }
   function buildMessage(l){
@@ -622,7 +635,7 @@ details p a,ul.adv a{color:var(--yellow)}
       if(x.disc)o.push((x.kind==='fleet'?t.fleet:t.second)+': '+money(-x.disc,l)),o.push(t.netv+': '+money(x.net,l));
     });
     var kmTxt=String(r.kmr).replace('.',l==='fr'?',':'.');
-    o.push('',t.travel+' ('+kmTxt+' km, '+t.oneTrip+'): '+money(r.travel,l));
+    o.push('',t.travel+' ('+kmTxt+' km '+(kmSrc==='route'?t.kmRoute:t.kmMan)+', '+t.oneTrip+'): '+money(r.travel,l));
     o.push(t.est+': '+money(r.total,l)+' ('+t.taxes+')');
     if(r.onreq.length)o.push(t.onreqnote+r.onreq.map(function(n){return t.veh+' '+n}).join(', '));
     var n=clean($('r-notes').value);if(n)o.push('',t.notes+': '+n);
@@ -678,7 +691,7 @@ details p a,ul.adv a{color:var(--yellow)}
     vehicles.push(newVeh());renderBuilder();update();
     var cards=box.querySelectorAll('.veh');var last=cards[cards.length-1];var f=last&&last.querySelector('select');if(f)f.focus();
   });
-  $('km').addEventListener('input',function(){km=parseFloat($('km').value)||0;update()});
+  $('km').addEventListener('input',function(){km=parseFloat($('km').value)||0;kmSrc='manual';dstat=['dMan',null];update()});
   ['r-name','r-addr','r-date','r-time','r-notes'].forEach(function(i){$(i).addEventListener('input',renderForm);$(i).addEventListener('change',renderForm)});
   function guard(e){
     var s=ready(),t=TX[lang()];
@@ -693,6 +706,60 @@ details p a,ul.adv a{color:var(--yellow)}
     else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(x){}document.body.removeChild(ta)}
   });
   var dd=new Date();$('r-date').min=dd.getFullYear()+'-'+('0'+(dd.getMonth()+1)).slice(-2)+'-'+('0'+dd.getDate()).slice(-2);
+
+
+  /* ---------- Distance en ligne droite + 20 % (adresse trouvée via OpenStreetMap Nominatim), déclenchée par un clic ---------- */
+  var cache={};
+  function getJSON(url){
+    var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},12000);
+    return fetch(url,{signal:ctl.signal,headers:{'Accept':'application/json'}}).then(function(r){clearTimeout(to);if(!r.ok)throw new Error('http '+r.status);return r.json()});
+  }
+  function inCanada(lat,lon){return isFinite(lat)&&isFinite(lon)&&lat>41&&lat<84&&lon>-142&&lon<-52}
+  function geocode(q){
+    var key=q.toLowerCase();if(cache[key])return Promise.resolve(cache[key]);
+    return getJSON('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=ca&viewbox=-74.3,45.9,-73.1,45.2&q='+encodeURIComponent(q)).then(function(a){
+      if(!Array.isArray(a)||!a.length)return null;
+      var lat=parseFloat(a[0].lat),lon=parseFloat(a[0].lon);if(!inCanada(lat,lon))return null;
+      return cache[key]={lat:lat,lon:lon};
+    });
+  }
+  /* Règle commerciale: distance en ligne droite (formule de haversine) jusqu'au client, majorée de 20 % pour les courbes. */
+  var CURVE=1.2;
+  function straight(lat,lon){
+    var R=6371.0088,rad=Math.PI/180,dLat=(lat-ORIGIN.lat)*rad,dLon=(lon-ORIGIN.lon)*rad;
+    var h=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(ORIGIN.lat*rad)*Math.cos(lat*rad)*Math.sin(dLon/2)*Math.sin(dLon/2);
+    var d=2*R*Math.asin(Math.min(1,Math.sqrt(h)))*CURVE;
+    if(!isFinite(d)||d>1000)return Promise.reject(new Error('far'));
+    return Promise.resolve(Math.round(d*10)/10);
+  }
+  function applyKm(v){
+    km=v;kmSrc='route';var s=$('km');s.max=Math.max(40,Math.ceil(v));s.value=v;dstat=['dOk',v];update();
+  }
+  function setBusy(b){busy=b;$('dist-go').disabled=b;$('dist-gps').disabled=b;if(b){dstat=['dCalc',null];renderTicket()}}
+  $('dist-go').addEventListener('click',function(){
+    if(busy)return;var q=clean($('r-addr').value);
+    if(q.length<4){dstat=['dNeed',null];renderTicket();$('r-addr').focus();return}
+    setBusy(true);
+    geocode(q).then(function(p){if(!p){dstat=['dNf',null];return}return straight(p.lat,p.lon).then(applyKm)})
+      .catch(function(){dstat=['dErr',null]}).then(function(){setBusy(false);renderTicket();renderForm()});
+  });
+  $('dist-gps').addEventListener('click',function(){
+    if(busy)return;
+    if(!navigator.geolocation){dstat=['dGps',null];renderTicket();return}
+    setBusy(true);
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var lat=pos.coords.latitude,lon=pos.coords.longitude;
+      if(!inCanada(lat,lon)){dstat=['dGps',null];setBusy(false);renderTicket();return}
+      straight(lat,lon).then(applyKm).catch(function(){dstat=['dErr',null]}).then(function(){
+        setBusy(false);renderTicket();renderForm();
+        if(!clean($('r-addr').value)){
+          getJSON('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&lat='+lat+'&lon='+lon).then(function(a){
+            if(a&&a.display_name&&!clean($('r-addr').value)){$('r-addr').value=String(a.display_name).slice(0,160);renderForm()}
+          }).catch(function(){});
+        }
+      });
+    },function(){dstat=['dGps',null];setBusy(false);renderTicket()},{timeout:10000,maximumAge:60000});
+  });
 
   window.PP_TEST={calc:calc,P:P,newVeh:newVeh,norm:norm};
   vehicles=[newVeh()];
