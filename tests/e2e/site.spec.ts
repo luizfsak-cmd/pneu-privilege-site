@@ -182,3 +182,37 @@ test('Club: validation, consentement et message', async ({ page }) => {
   const href = await page.getByRole('link', { name: "M'inscrire par WhatsApp" }).getAttribute('href');
   expect(decodeURIComponent(href!)).toContain('Jean Test');
 });
+
+test.describe('hero', () => {
+  test('FR: titre, sous-titre, logo et deux boutons fonctionnels', async ({ page }) => {
+    await page.goto('/fr/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Vos pneus\.\s*Votre domicile\.\s*Votre tranquillité\./);
+    await expect(page.getByText('Changement, installation et équilibrage de pneus, directement chez vous.')).toBeVisible();
+    await expect(page.locator('section[aria-labelledby="hero-title"]').getByRole('img', { name: 'Pneu Privilège' })).toBeVisible();
+    await page.locator('section[aria-labelledby="hero-title"]').getByRole('link', { name: 'Calculer mon prix' }).click();
+    await page.waitForURL('**/fr/calculateur/');
+    await page.goBack();
+    await page.locator('section[aria-labelledby="hero-title"]').getByRole('link', { name: 'Prendre rendez-vous' }).click();
+    await page.waitForURL('**/fr/calculateur/#request');
+    await expect(page.locator('#request')).toBeInViewport();
+  });
+
+  test('EN: textes traduits et boutons vers /en/', async ({ page }) => {
+    await page.goto('/en/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Your tires\.\s*Your home\.\s*Your peace of mind\./);
+    const hero = page.locator('section[aria-labelledby="hero-title"]');
+    await expect(hero.getByRole('link', { name: 'Calculate my price' })).toHaveAttribute('href', /\/en\/calculateur\/$/);
+    await expect(hero.getByRole('link', { name: 'Book an appointment' })).toHaveAttribute('href', /\/en\/calculateur\/#request$/);
+  });
+
+  test('image de fond légère et prioritaire', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const sizes: number[] = [];
+    page.on('response', async (r) => { if (/hero.*\.webp/.test(r.url())) sizes.push((await r.body()).length); });
+    await page.goto('/fr/');
+    await page.waitForLoadState('networkidle');
+    expect(sizes.length).toBe(1);
+    expect(sizes[0]).toBeLessThan(60_000);
+    await expect(page.locator('picture img').first()).toHaveAttribute('fetchpriority', 'high');
+  });
+});
