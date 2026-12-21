@@ -320,6 +320,14 @@ select,input[type=number],input[type=text],input[type=date],textarea{border-colo
 .err{border-color:#ff8a80!important;box-shadow:0 0 0 2px #ff8a80}
 .errmsg{color:#ffb4ab;font-weight:600}
 .cpn{background:var(--graphite);border:1px solid var(--line);border-radius:4px;padding:18px;display:grid;gap:12px}
+.dup{border-top:1px dashed #444;padding-top:12px;display:grid;gap:8px}
+.dup .dl{font-weight:700;font-size:15px}
+.dup .dr{display:flex;gap:10px;align-items:center}
+.dup input{width:88px;flex:none}
+.dup .btn{min-height:48px;font-size:17px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.refbox{border:1px solid var(--line);border-radius:4px;padding:14px;display:grid;gap:12px}
+.refbox legend{padding:0 6px}
 .cpn-row{display:grid;gap:12px;align-items:end}
 @media(min-width:560px){.cpn-row{grid-template-columns:1fr auto auto}}
 .cpn .status{margin:0;min-height:1.4em;color:var(--yellow);font-weight:600}
@@ -330,11 +338,22 @@ summary{min-height:44px;align-items:center;padding:2px 0}
 summary:focus-visible{outline:3px solid var(--ice);outline-offset:4px;border-radius:2px}
 details[open]>summary{color:var(--text)}
 details p{line-height:1.6}
+.promobar{background:var(--graphite);border-bottom:1px solid var(--line);font:600 15px/1.35 var(--body)}
+.promobar .wrap{display:grid;gap:0}
+.promobar a{display:block;padding:10px 0;color:var(--text);text-decoration:none}
+.promobar a+a{border-top:1px solid var(--line)}
+.promobar b{color:var(--yellow)}
+.promobar a:hover span{text-decoration:underline}
+@media(min-width:800px){.promobar .wrap{display:flex;justify-content:center;gap:36px}.promobar a{padding:9px 0}.promobar a+a{border-top:0}}
 </style>
 </head>
 <body>
 <div id="testbar" style="background:#ffd21f;color:#111;text-align:center;font:700 14px/1.4 system-ui;padding:6px 10px">SITE DE TEST / TEST SITE: coordonnées fictives, ne pas appeler. / fictitious contact details.</div>
 
+<aside class="promobar" aria-label="Promotions"><div class="wrap">
+  <a href="#nouveau-client"><span class="fr"><b>Nouveau client: −20 %</b> avec le code BIENVENUE20</span><span class="en"><b>New customer: 20% off</b> with code BIENVENUE20</span></a>
+  <a href="#recommandation"><span class="fr"><b>Recommandez-nous: −5 %</b> par client recommandé</span><span class="en"><b>Refer a friend: 5% off</b> per referred customer</span></a>
+</div></aside>
 <div class="stripe" aria-hidden="true"></div>
 <header>
   <div class="wrap">
@@ -502,7 +521,13 @@ details p{line-height:1.6}
         <label class="f" for="r-date"><span class="fr">Date souhaitée</span><span class="en">Preferred date</span><input id="r-date" type="date"></label>
         <label class="f" for="r-time"><span class="fr">Moment de la journée</span><span class="en">Time of day</span><select id="r-time"></select></label>
       </div>
-      <label class="f" for="r-ref"><span class="fr">Recommandé par (facultatif)</span><span class="en">Referred by (optional)</span><input id="r-ref" type="text" maxlength="60" autocomplete="off"></label>
+      <fieldset class="refbox"><legend class="blk"><span class="fr">Recommandé par un ami? (facultatif)</span><span class="en">Referred by a friend? (optional)</span></legend>
+        <div class="two">
+          <label class="f" for="r-ref"><span class="fr">Nom de la personne</span><span class="en">Person's name</span><input id="r-ref" type="text" maxlength="60" autocomplete="off"></label>
+          <label class="f" for="r-refphone"><span class="fr">Téléphone de la personne</span><span class="en">Person's phone</span><input id="r-refphone" type="tel" inputmode="tel" maxlength="20" autocomplete="off" aria-describedby="r-refnote"></label>
+        </div>
+        <p class="fineprint" id="r-refnote"><span class="fr">Indiquez-le seulement avec l'accord de cette personne. Il sert à lui attribuer son rabais de recommandation; rien n'est enregistré sur ce site.</span><span class="en">Enter it only with this person's consent. It is used to credit their referral discount; nothing is stored on this site.</span></p>
+      </fieldset>
       <label class="f" for="r-notes"><span class="fr">Remarques (facultatif)</span><span class="en">Notes (optional)</span><textarea id="r-notes" maxlength="300"></textarea></label>
       <p class="status" id="r-status" role="status" aria-live="polite"></p>
       <div class="btns">
@@ -684,7 +709,7 @@ details p{line-height:1.6}
       plug:'Réparation de crevaison (mèche), par pneu',valve:'Valve neuve, par unité',tp:'Capteur TPMS, par unité',sys:'Système TPMS complet',
       tp_install:'Capteur TPMS, installation sans programmation',tp_program:'Capteur TPMS, programmation seule',tp_both:'Capteur TPMS, installation et programmation',tp_none:'Aucun capteur',
       plan:'Plan annuel: deux saisons (hiver + été)',planHint:"Deux visites: pneus d'hiver à l'automne, pneus d'été au printemps. 10 % de rabais sur le changement ou le montage (équilibrage et run-flat inclus) des deux visites. Déplacement facturé à chaque visite. Non cumulable: le rabais le plus avantageux s'applique.",planOff:'Choisissez le changement de pneus ou le montage de pneus neufs.',plan2:'Plan annuel — 2e visite (saison suivante)',planDisc:'Rabais plan annuel (10 %), 2 visites',planBest:'Rabais véhicule supplémentaire retenu: plus avantageux que le plan annuel.',perVisit:'par visite',s1:'Saison 1 — cette visite',s2:'Saison 2 — visite suivante',s2d:'même service, déplacement inclus',s12:'Total des deux saisons',est2:'TOTAL ESTIMÉ, 2 SAISONS',estP2:'TOTAL ESTIMÉ, 2 SAISONS (sans le déplacement)',netvP:'Total du véhicule (2 saisons)',v2:'Deuxième visite à planifier à la saison suivante.',
-      rf1:'Avec le changement de pneus ou le montage de pneus neufs.',cpnRow:'Code promo',cpnExp:'Ce code a expiré.',refL:'Recommandé par',cpnOk:'Code {c} appliqué: rabais sur les services (déplacement exclu).',cpnBad:'Code non reconnu. Vérifiez l\'orthographe ou envoyez-le avec votre demande: nous le validerons.',cpnEmpty:'Entrez un code.',cpnMsg:'Code promo ou carte-cadeau',cpnPend:'à valider par nous',grpVeh:'Véhicule',grpMain:'Service principal (un seul choix)',grpAdd:'Ajouts',blkSvc:'Services',blkAddr:'Adresse et déplacement',dflt:'Distance par défaut: 8 km, une estimation que vous pouvez ajuster. Votre adresse n\'est pas encore validée.',barTot:'Total estimé',barGo:'Demander un rendez-vous',demoT:'Mode démo: coordonnées fictives. Aucun message n\'a été envoyé; vous pouvez copier le résumé.',demoB:'démo',ex1:'Choisissez le changement de pneus OU le montage de pneus neufs, pas les deux.',inc1:'Inclus dans le montage de pneus neufs.',
+      rf1:'Avec le changement de pneus ou le montage de pneus neufs.',dupL:'Ajouter des véhicules identiques',dupN:'Nombre à ajouter',dupB:'Ajouter',dupOk:'{n} véhicule(s) identique(s) ajouté(s).',dupMax:'Maximum de 20 véhicules atteint.',cpnRow:'Code promo',cpnExp:'Ce code a expiré.',refL:'Recommandé par',cpnOk:'Code {c} appliqué: rabais sur les services (déplacement exclu).',cpnBad:'Code non reconnu. Vérifiez l\'orthographe ou envoyez-le avec votre demande: nous le validerons.',cpnEmpty:'Entrez un code.',cpnMsg:'Code promo ou carte-cadeau',cpnPend:'à valider par nous',grpVeh:'Véhicule',grpMain:'Service principal (un seul choix)',grpAdd:'Ajouts',blkSvc:'Services',blkAddr:'Adresse et déplacement',dflt:'Distance par défaut: 8 km, une estimation que vous pouvez ajuster. Votre adresse n\'est pas encore validée.',barTot:'Total estimé',barGo:'Demander un rendez-vous',demoT:'Mode démo: coordonnées fictives. Aucun message n\'a été envoyé; vous pouvez copier le résumé.',demoB:'démo',ex1:'Choisissez le changement de pneus OU le montage de pneus neufs, pas les deux.',inc1:'Inclus dans le montage de pneus neufs.',
       inc2:'Inclus dans le système TPMS complet.',onreq:'Prix sur demande',onreqS:'Sur demande',sub:'Sous-total du véhicule',
       travel:'Déplacement',tdet:'de base + {km} km × 1,50 $',second:'Rabais véhicule supplémentaire (10 %)',fleet:'Rabais flotte (15 %)',total:'Total',none:'Choisissez au moins un service pour ce véhicule.',
       onreqnote:'Prix sur demande, non inclus dans le total: ',
@@ -697,7 +722,7 @@ details p{line-height:1.6}
       plug:'Puncture plug repair, per tire',valve:'New valve, each',tp:'TPMS sensor, each',sys:'Complete TPMS system',
       tp_install:'TPMS sensor, installation without programming',tp_program:'TPMS sensor, programming only',tp_both:'TPMS sensor, installation and programming',tp_none:'No sensor',
       plan:'Annual plan: two seasons (winter + summer)',planHint:'Two visits: winter tires in the fall, summer tires in the spring. 10% off the tire swap or mounting (balancing and run-flat included) on both visits. Travel is charged on each visit. Cannot be combined: the best discount applies.',planOff:'Choose the tire swap or the mounting of new tires.',plan2:'Annual plan — 2nd visit (next season)',planDisc:'Annual plan discount (10%), 2 visits',planBest:'Additional vehicle discount kept: better than the annual plan.',perVisit:'per visit',s1:'Season 1 — this visit',s2:'Season 2 — next visit',s2d:'same service, travel included',s12:'Total for both seasons',est2:'ESTIMATED TOTAL, 2 SEASONS',estP2:'ESTIMATED TOTAL, 2 SEASONS (travel not included)',netvP:'Vehicle total (2 seasons)',v2:'Second visit to be scheduled next season.',
-      rf1:'With the tire swap or the mounting of new tires.',cpnRow:'Promo code',cpnExp:'This code has expired.',refL:'Referred by',cpnOk:'Code {c} applied: discount on services (travel excluded).',cpnBad:'Code not recognized. Check the spelling or send it with your request: we will validate it.',cpnEmpty:'Enter a code.',cpnMsg:'Promo code or gift card',cpnPend:'to be validated by us',grpVeh:'Vehicle',grpMain:'Main service (choose one)',grpAdd:'Add-ons',blkSvc:'Services',blkAddr:'Address and travel',dflt:'Default distance: 8 km, an estimate you can adjust. Your address has not been validated yet.',barTot:'Estimated total',barGo:'Request an appointment',demoT:'Demo mode: fictitious contact details. No message was sent; you can copy the summary.',demoB:'demo',ex1:'Choose the tire swap OR the mounting of new tires, not both.',inc1:'Included in the mounting of new tires.',
+      rf1:'With the tire swap or the mounting of new tires.',dupL:'Add identical vehicles',dupN:'Number to add',dupB:'Add',dupOk:'{n} identical vehicle(s) added.',dupMax:'Maximum of 20 vehicles reached.',cpnRow:'Promo code',cpnExp:'This code has expired.',refL:'Referred by',cpnOk:'Code {c} applied: discount on services (travel excluded).',cpnBad:'Code not recognized. Check the spelling or send it with your request: we will validate it.',cpnEmpty:'Enter a code.',cpnMsg:'Promo code or gift card',cpnPend:'to be validated by us',grpVeh:'Vehicle',grpMain:'Main service (choose one)',grpAdd:'Add-ons',blkSvc:'Services',blkAddr:'Address and travel',dflt:'Default distance: 8 km, an estimate you can adjust. Your address has not been validated yet.',barTot:'Estimated total',barGo:'Request an appointment',demoT:'Demo mode: fictitious contact details. No message was sent; you can copy the summary.',demoB:'demo',ex1:'Choose the tire swap OR the mounting of new tires, not both.',inc1:'Included in the mounting of new tires.',
       inc2:'Included in the complete TPMS system.',onreq:'Price on request',onreqS:'On request',sub:'Vehicle subtotal',
       travel:'Travel',tdet:'base + {km} km × $1.50',second:'Additional vehicle discount (10%)',fleet:'Fleet discount (15%)',total:'Total',none:'Choose at least one service for this vehicle.',
       onreqnote:'Price on request, not included in the total: ',
@@ -796,7 +821,7 @@ details p{line-height:1.6}
         optRow(v,l,'valve',{price:P.valve,qty:MAXQ.valve,off:v.sys,hint:v.sys?t.inc2:''})+
         tpRow+
         optRow(v,l,'sys',{price:-1})+
-      '</div><p class="vsub"><span>'+t.netv+'</span><b data-sub="'+v.id+'"></b></p></fieldset>';
+      '</div><div class="dup"><span class="dl" id="dl-'+v.id+'">'+t.dupL+'</span><div class="dr"><label class="sr" for="dq-'+v.id+'">'+t.dupN+'</label><input type="number" id="dq-'+v.id+'" min="1" max="19" value="1" inputmode="numeric" aria-describedby="dl-'+v.id+'"><button type="button" class="btn line" data-act="dup" data-v="'+v.id+'">'+t.dupB+'</button></div></div><p class="vsub"><span>'+t.netv+'</span><b data-sub="'+v.id+'"></b></p></fieldset>';
   }
   function renderBuilder(){
     var l=lang(),a=document.activeElement,keep=a&&a.dataset&&a.dataset.v?{v:a.dataset.v,k:a.dataset.k,act:a.dataset.act}:null;
@@ -867,7 +892,7 @@ details p{line-height:1.6}
     if(r.hasPlan){o.push(t.s1+': '+money(r.total1,l)),o.push(t.s2+': '+money(r.total2,l)),o.push(t.v2)}
     o.push((r.pending?(r.hasPlan?t.estP2:t.estP):(r.hasPlan?t.est2:t.est))+': '+money(r.total,l)+' ('+t.taxes+')');
     if(r.onreq.length)o.push(t.onreqnote+r.onreq.map(function(n){return t.veh+' '+n}).join(', '));
-    var rf=clean($('r-ref').value);if(rf)o.push('',t.refL+': '+rf);
+    var rf=clean($('r-ref').value),rp=clean($('r-refphone').value);if(rf||rp)o.push('',t.refL+': '+[rf,rp].filter(Boolean).join(' — '));
     var n=clean($('r-notes').value);if(n)o.push('',t.notes+': '+n);
     return o.join('\n');
   }
@@ -912,6 +937,16 @@ details p{line-height:1.6}
     else if(el.type==='text'){v.desc=el.value;update()}
   });
   box.addEventListener('click',function(e){
+    var d=e.target.closest&&e.target.closest('[data-act="dup"]');
+    if(d){
+      var src=vehById(d.dataset.v),inp=$('dq-'+d.dataset.v),l=lang(),t=TX[l];if(!src)return;
+      var want=Math.max(1,Math.min(19,parseInt(inp&&inp.value,10)||1)),room=MAXV-vehicles.length,n=Math.min(want,room);
+      if(n<=0){$('addhint').textContent=t.dupMax;return}
+      for(var i=0;i<n;i++){var c=Object.assign(newVeh(),src);c.id=nextId++;vehicles.push(norm(c))}
+      renderBuilder();update();
+      $('addhint').textContent=t.dupOk.replace('{n}',n)+(n<want?' '+t.dupMax:'');
+      return;
+    }
     var b=e.target.closest&&e.target.closest('[data-act="rm"]');if(!b)return;
     vehicles=vehicles.filter(function(v){return String(v.id)!==b.dataset.v});
     renderBuilder();update();$('addveh').focus();
@@ -922,7 +957,7 @@ details p{line-height:1.6}
     var cards=box.querySelectorAll('.veh');var last=cards[cards.length-1];var f=last&&last.querySelector('select');if(f)f.focus();
   });
   $('km').addEventListener('input',function(){km=parseFloat($('km').value)||0;kmSrc='manual';pending=false;dstat=['dMan',null];update()});
-  ['r-name','r-addr','r-post','r-date','r-time','r-notes','r-ref'].forEach(function(i){$(i).addEventListener('input',renderForm);$(i).addEventListener('change',renderForm)});
+  ['r-name','r-addr','r-post','r-date','r-time','r-notes','r-ref','r-refphone'].forEach(function(i){$(i).addEventListener('input',renderForm);$(i).addEventListener('change',renderForm)});
   function guard(e){
     var s=ready(),t=TX[lang()];
     if(busy){e.preventDefault();$('r-status').textContent=t.dWait;return}
@@ -1113,6 +1148,6 @@ window.addEventListener('resize',function(){if(window.innerWidth>=900)set(false)
   var kt;document.addEventListener('focusout',function(e){if(e.target.matches(f)){clearTimeout(kt);kt=setTimeout(function(){if(!document.activeElement||!document.activeElement.matches(f))document.body.classList.remove('kbd')},350)}});
 })();
 </script>
-<div class="ver" style="text-align:center;font-size:12px;color:var(--muted);padding:6px 0 0">v2026-12-20h</div>
+<div class="ver" style="text-align:center;font-size:12px;color:var(--muted);padding:6px 0 0">v2026-12-20k</div>
 </body>
 </html>
