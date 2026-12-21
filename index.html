@@ -185,6 +185,7 @@ table.km td:last-child{font-weight:700;color:var(--yellow)}
 .deals li{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
 .deals .n{font:800 46px/1 var(--display);font-style:italic;color:var(--yellow)}
 .deals b{display:block;font-size:19px}
+.deals b.code{display:inline;font-size:inherit;color:var(--yellow);letter-spacing:.04em}
 .deals span{color:var(--muted)}
 @media(max-width:520px){.deals li{grid-template-columns:1fr;gap:4px}}
 
@@ -274,6 +275,9 @@ img,video{max-width:100%;height:auto}
 .hero-card li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
 .hero-card li b{font:800 24px/1 var(--display);font-style:italic;color:var(--yellow);white-space:nowrap}
 .hero-card p{font-size:14px;color:var(--muted);margin:0}
+.hero-card p.promo{margin-top:14px;padding:10px 12px;border:1px dashed var(--yellow);border-radius:4px;font-size:15px}
+.hero-card p.promo a{color:var(--text);text-decoration:none;display:block}
+.hero-card p.promo b{color:var(--yellow)}
 .facts ul{grid-template-columns:1fr}
 .facts li{border-left:0;border-top:1px solid var(--line);text-align:left;padding:14px 16px}
 .facts li:first-child{border-top:0}
@@ -369,6 +373,7 @@ details p{line-height:1.6}
         <li><span><span class="fr">Réparation de crevaison</span><span class="en">Puncture repair</span></span><b><span class="fr">20 $</span><span class="en">$20</span></b></li>
       </ul>
       <p><span class="fr">Déplacement en sus selon la distance. Taxes en sus si applicables.</span><span class="en">Travel extra, based on distance. Plus taxes if applicable.</span></p>
+      <p class="promo"><a href="#nouveau-client"><span class="fr">Nouveau client? <b>−20 %</b> avec le code BIENVENUE20</span><span class="en">New customer? <b>20% off</b> with code BIENVENUE20</span></a></p>
     </aside>
   </div>
   <div class="facts"><div class="wrap"><ul>
@@ -479,6 +484,7 @@ details p{line-height:1.6}
             <button type="button" class="btn line" id="cpn-apply"><span class="fr">Appliquer</span><span class="en">Apply</span></button>
             <button type="button" class="btn line" id="cpn-rm" hidden><span class="fr">Retirer</span><span class="en">Remove</span></button>
           </div>
+          <p class="hint"><span class="fr">Nouveau client? Essayez BIENVENUE20. Programme de recommandation: voir « Rabais ».</span><span class="en">New customer? Try BIENVENUE20. Referral program: see “Discounts”.</span></p>
           <p class="status" id="cpn-status" role="status" aria-live="polite"></p>
         </fieldset>
       </div>
@@ -529,6 +535,8 @@ details p{line-height:1.6}
   <div class="wrap">
     <h2 class="rib"><span><span class="fr">Rabais</span><span class="en">Discounts</span></span></h2>
     <ul class="deals">
+      <li id="nouveau-client"><span class="n">−20 %</span><div><b><span class="fr">Nouveau client</span><span class="en">New customer</span></b><span><span class="fr">Sur les services de votre premier rendez-vous, avec le code <b class="code">BIENVENUE20</b>. Entrez-le dans le calculateur: le rabais s'applique aux services, pas au déplacement.</span><span class="en">On the services of your first appointment, with the code <b class="code">BIENVENUE20</b>. Enter it in the calculator: the discount applies to services, not to travel.</span></span></div></li>
+      <li id="recommandation"><span class="n">−5 %</span><div><b><span class="fr">Recommandez-nous</span><span class="en">Refer a friend</span></b><span><span class="fr">5 % de rabais sur votre prochain service pour chaque client recommandé qui effectue le service. Les rabais s'additionnent pendant un an. Votre ami indique votre nom dans « Recommandé par » en demandant son rendez-vous; nous vous remettons ensuite votre code personnel.</span><span class="en">5% off your next service for each referred customer who completes a service. Discounts add up for one year. Your friend enters your name in “Referred by” when requesting an appointment; we then give you your personal code.</span></span></div></li>
       <li><span class="n">−10 %</span><div><b><span class="fr">Deuxième véhicule</span><span class="en">Second vehicle</span></b><span><span class="fr">Sur le service du deuxième véhicule à la même adresse. Le véhicule le plus cher paie le plein prix.</span><span class="en">On the second vehicle's service at the same address. The most expensive vehicle pays full price.</span></span></div></li>
       <li><span class="n">−15 %</span><div><b><span class="fr">Flotte de 10 véhicules et plus</span><span class="en">Fleet of 10 vehicles or more</span></b><span><span class="fr">Sur chaque véhicule, au même endroit, pour les entreprises et les stationnements d'entreprise.</span><span class="en">On every vehicle at the same location, for businesses and company parking lots.</span></span></div></li>
       <li><span class="n">−10 %</span><div><b><span class="fr">Plan annuel: deux saisons</span><span class="en">Annual plan: two seasons</span></b><span><span class="fr">Réservez vos deux changements de l'année, pneus d'hiver à l'automne et pneus d'été au printemps, pour le même véhicule: 10 % de rabais sur le service des deux visites. Déplacement facturé normalement; non cumulable avec les autres rabais (le plus avantageux s'applique).</span><span class="en">Book both changes of the year for the same vehicle, winter tires in fall and summer tires in spring: 10% off the service on both visits. Travel is charged as usual; cannot be combined with other discounts (the best one applies).</span></span></div></li>
@@ -1105,6 +1113,6 @@ window.addEventListener('resize',function(){if(window.innerWidth>=900)set(false)
   var kt;document.addEventListener('focusout',function(e){if(e.target.matches(f)){clearTimeout(kt);kt=setTimeout(function(){if(!document.activeElement||!document.activeElement.matches(f))document.body.classList.remove('kbd')},350)}});
 })();
 </script>
-<div class="ver" style="text-align:center;font-size:12px;color:var(--muted);padding:6px 0 0">v2026-12-20g</div>
+<div class="ver" style="text-align:center;font-size:12px;color:var(--muted);padding:6px 0 0">v2026-12-20h</div>
 </body>
 </html>
