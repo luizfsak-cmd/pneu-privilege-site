@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pneu Privilège</title>
+<meta name="claude:search" content="Site bilingue (français et anglais) d'un service de changement de pneus à domicile à Montréal. Tableau des tarifs par catégorie de véhicule, réparation de crevaison, capteurs TPMS, rabais, calculateur de prix et coordonnées. Style noir et jaune, bandes jaunes inclinées comme sur une camionnette de service.">
+<link rel="icon" href="img/logo-sm.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,600;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: noir de camionnette, jaune sécurité, textes blancs. Titres sur bandes jaunes inclinées (comme sur les affiches de la marque).
+   Tarifs en tableau de garage; calculateur en bon de travail. Pas de cartes répétées. */
+:root{
+  --ink:#0B0B0C; --ink2:#17191C; --graphite:#17191C; --line:#2f3236; --text:#F4F1E8; --muted:#B4B5BA;
+  --yellow:#FFD326; --ice:#69C8F5;
+  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif; --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--ink);color:var(--text);font:400 17px/1.55 var(--body)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+.ticket :focus-visible{outline-color:#0b3f5c}
+a:not(.btn){color:var(--ice)}
+html[lang=fr] .en,html[lang=en] .fr{display:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.wrap>*{min-width:0}
+h1,h2,h3{margin:0;font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(46px,8.5vw,84px)}
+p{margin:0 0 14px}
+.rib{display:inline-block;background:var(--yellow);color:#111;transform:skewX(-9deg);padding:4px 20px 6px;margin:0 0 16px}
+.rib>*{display:inline-block;transform:skewX(9deg)}
+h2.rib{font-size:clamp(30px,5vw,42px);background:none;color:var(--text);transform:none;padding:0 0 12px;margin:0 0 14px;position:relative}
+h2.rib>*{transform:none}
+h2.rib::after{content:"";display:block;width:84px;height:6px;background:var(--yellow);transform:skewX(-20deg);margin-top:10px}
+.sub{color:var(--muted);max-width:62ch;margin-bottom:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border:2px solid var(--yellow);border-radius:4px;font:800 19px/1 var(--display);font-style:italic;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;cursor:pointer}
+.btn.fill{background:var(--yellow);color:#111}
+.btn.line{color:var(--yellow);background:none}
+.btn:hover{filter:brightness(1.12)}
+section{padding:54px 0}
+section+section{border-top:1px solid var(--line)}
+
+/* barre du haut */
+.stripe{height:8px;background:repeating-linear-gradient(115deg,var(--yellow) 0 14px,#111 14px 26px)}
+header{position:sticky;top:0;z-index:20;background:var(--ink);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:14px;min-height:62px}
+.top img{width:46px;height:46px;border-radius:8px}
+.brand{font:800 23px/1 var(--display);font-style:italic;text-transform:uppercase;margin-right:auto}
+nav.main{display:none;gap:20px;font:600 15px var(--body)}
+nav.main a{text-decoration:none;color:var(--muted);padding:6px 0;border-bottom:2px solid transparent}
+nav.main a:hover{color:var(--text);border-color:var(--yellow)}
+.lang{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);font:600 14px var(--body);padding:9px 12px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--yellow);color:#111}
+.top .tel{display:none;min-height:42px;font-size:17px}
+nav.scroll{display:flex;gap:18px;overflow-x:auto;padding:0 16px 10px;font:600 15px var(--body);white-space:nowrap}
+nav.scroll a{text-decoration:none;color:var(--muted)}
+@media(min-width:900px){nav.main{display:flex}nav.scroll{display:none}.top .tel{display:inline-flex}}
+
+/* hero */
+.hero{padding:36px 0 0}
+.hero>.wrap{display:grid;gap:26px;align-items:center}
+
+.hero p.lead{font-size:19px;color:var(--muted);max-width:42ch}
+.hero .van{border:1px solid var(--line);border-radius:6px;width:100%}
+.btn{max-width:100%;text-align:center;overflow-wrap:anywhere}
+.hero p.lead{margin-top:16px}
+@media(max-width:560px){.hero .cta .btn{width:100%}}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hero .small{font-size:14px;color:var(--muted);margin-top:14px}
+.facts{margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink2)}
+.facts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr}
+.facts li{padding:16px 12px;border-left:1px solid var(--line);font:700 15px/1.3 var(--body);text-align:center}
+.facts li:nth-child(odd){border-left:0}
+.facts li:nth-child(n+3){border-top:1px solid var(--line)}
+@media(min-width:800px){.facts ul{grid-template-columns:repeat(4,1fr)}.facts li{border-top:0!important;border-left:1px solid var(--line)!important}.facts li:first-child{border-left:0!important}}
+
+/* tarifs */
+.board{display:grid;gap:28px}
+@media(min-width:900px){.board{grid-template-columns:1.5fr 1fr;align-items:start}}
+table.rates{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.rates th,table.rates td{padding:13px 8px;text-align:right;border-bottom:1px solid var(--line)}
+table.rates th:first-child,table.rates td:first-child{text-align:left;padding-left:0}
+table.rates thead th{font:700 13px/1.2 var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid var(--yellow)}
+table.rates tbody th{font-weight:500}
+table.rates td{font:800 25px/1 var(--display);font-style:italic;white-space:nowrap}
+table.rates td.sm{font-size:19px;color:var(--muted)}
+table.rates tr.group th{padding:22px 0 8px;font:800 18px var(--display);font-style:italic;text-transform:uppercase;color:var(--yellow);border-bottom:1px solid var(--line)}
+table.rates tr.one td[colspan]{text-align:right}
+@media(max-width:620px){
+  table.rates thead{display:none}
+  table.rates,table.rates tbody,table.rates tr{display:block}
+  table.rates tr.group th{display:block;padding:20px 0 8px}
+  table.rates tr:not(.group){display:grid;grid-template-columns:repeat(3,1fr);gap:6px 10px;padding:14px 0;border-bottom:1px solid var(--line)}
+  table.rates tr:not(.group) th{grid-column:1/-1;border:0;padding:0}
+  table.rates td{border:0;padding:0;text-align:left}
+  table.rates td[data-fr]::before{display:block;font:600 11px var(--body);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+  html[lang=fr] table.rates td[data-fr]::before{content:attr(data-fr)}
+  html[lang=en] table.rates td[data-en]::before{content:attr(data-en)}
+  table.rates td[colspan]{grid-column:1/-1}
+}
+
+.fine{margin:16px 0 0;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.fine li{margin-bottom:8px;padding-left:24px;position:relative}.fine li:nth-child(2)::before{content:"**"}.fine li:nth-child(3)::before{content:"***"}
+.fine li::before{content:"*";position:absolute;left:0;color:var(--yellow)}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:900px){.pics{grid-template-columns:1fr}}
+.pics img{width:100%;border:1px solid var(--line);border-radius:6px}
+
+/* calculateur multi-véhicules et demande WhatsApp */
+.builder{display:grid;gap:18px}
+.veh{border:1px solid #444;border-left:6px solid var(--yellow);border-radius:4px;padding:16px;background:var(--ink2);display:grid;gap:14px;min-width:0}
+.veh legend{float:left;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;font:800 22px/1.1 var(--display);font-style:italic;text-transform:uppercase;padding:0;margin:0 0 2px}
+.veh legend+*{clear:both}
+.veh .two,.req .two{display:grid;gap:14px}
+@media(min-width:700px){.veh .two,.req .two{grid-template-columns:1fr 1fr}}
+.opts{display:grid;gap:4px}
+.opt{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:start;padding:8px 0;border-top:1px dashed #444}
+.opt .pr{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;padding-top:2px}
+.opt .sub2{grid-column:1/-1;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-left:36px}
+.opt .sub2 input,.opt .sub2 select{width:auto;min-height:44px;min-width:84px}
+.opt label.chk{align-items:flex-start}
+.opt label.chk input{margin-top:1px}
+.opt .hint{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:2px}
+.opt.off{opacity:.6}
+.hint{color:var(--muted);font-size:14px;margin:0}
+.vsub{margin:0;font-weight:700;display:flex;justify-content:space-between;border-top:2px solid #555;padding-top:10px}
+.rm{min-height:40px;padding:6px 12px;font:600 14px var(--body);color:var(--text);background:transparent;border:1px solid #666;border-radius:4px;cursor:pointer;text-transform:none;font-style:normal}
+.trip{border-top:1px solid #444;padding-top:16px}
+.ticket td.vh{font:800 18px/1.1 var(--display);font-style:italic;text-transform:uppercase;padding-top:14px;border-bottom:2px solid #999}
+.ticket tr.st td{font-weight:700}
+.ticket tr.req2 td:last-child{font-weight:400;color:#555}
+@media(min-width:900px){.ticket{position:sticky;top:88px}}
+.req{margin-top:34px;display:grid;gap:16px;max-width:720px}
+textarea{min-height:84px;resize:vertical}
+.req h3{font-size:26px}
+.req .status{min-height:1.4em;color:var(--yellow);font-weight:600;margin:0}
+.req .fineprint{font-size:14px;color:var(--muted);margin:0}
+.req .btns{display:flex;flex-wrap:wrap;gap:12px}
+.btns2{display:flex;flex-wrap:wrap;gap:10px}.btns2 .btn{min-height:46px;font-size:17px}
+.trip .status{margin:0;min-height:1.4em;color:var(--yellow);font-weight:600}
+.trip{display:grid;gap:14px}
+.confirm{border:1px solid var(--yellow);border-radius:4px;padding:14px;display:grid;gap:12px}.confirm p{margin:0;font-weight:600}
+.trip .two2{display:grid;gap:14px}
+/* calculateur */
+.calc{display:grid;gap:26px}
+@media(min-width:900px){.calc{grid-template-columns:1fr 1fr;gap:40px;align-items:start}}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:16px}
+label.f{display:grid;gap:6px;font-weight:600;font-size:16px}
+select,input[type=number],input[type=text],input[type=date],textarea{width:100%;min-height:48px;font:500 17px var(--body);color:var(--text);background:var(--ink2);border:1px solid #444;border-radius:4px;padding:10px 12px}
+label.chk{display:flex;gap:12px;align-items:center;font-size:16px;line-height:1.3}
+label.chk input{width:24px;height:24px;accent-color:var(--yellow);flex:none}
+input[type=range]{width:100%;accent-color:var(--yellow)}
+.rr{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-top:-8px}
+.ticket{background:#f3efe2;color:#161616;padding:22px 22px 18px;border-radius:2px;position:relative;font-variant-numeric:tabular-nums;box-shadow:0 0 0 1px #000,0 12px 30px rgba(0,0,0,.5)}
+.ticket::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:radial-gradient(circle at 6px 0,#f3efe2 5px,transparent 5.5px) 0 0/12px 8px repeat-x}
+.ticket h3{font-size:22px;border-bottom:2px dashed #999;padding-bottom:10px;margin-bottom:6px}
+.ticket table{width:100%;border-collapse:collapse}
+.ticket td{padding:8px 0;border-bottom:1px dashed #bbb;vertical-align:top}
+.ticket td:last-child{text-align:right;white-space:nowrap;font-weight:600}
+.ticket .d{display:block;font-size:13px;color:#555;font-weight:400}
+.ticket tr.disc td:last-child{color:#0b5d85}
+.ticket tr.total td{border:0;padding-top:14px;font:800 34px/1 var(--display);font-style:italic}
+.ticket p{font-size:13px;color:#555;margin:10px 0 0}
+
+/* déplacement */
+.travel{display:grid;gap:28px}
+@media(min-width:900px){.travel{grid-template-columns:1fr 1fr;gap:48px}}
+table.km{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.km th,table.km td{padding:12px 6px;text-align:right;border-bottom:1px solid var(--line)}
+table.km th:first-child,table.km td:first-child{text-align:left;padding-left:0}
+table.km thead th{font:700 13px/1.2 var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid var(--yellow)}
+table.km td:last-child{font-weight:700;color:var(--yellow)}
+.formula{font:800 30px/1.1 var(--display);font-style:italic;text-transform:uppercase;margin:0 0 14px}
+.formula b{color:var(--yellow)}
+
+/* rabais */
+.deals{list-style:none;margin:0;padding:0;border-top:2px solid var(--yellow)}
+.deals li{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.deals .n{font:800 46px/1 var(--display);font-style:italic;color:var(--yellow)}
+.deals b{display:block;font-size:19px}
+.deals b.code{display:inline;font-size:inherit;color:var(--yellow);letter-spacing:.04em}
+.deals span{color:var(--muted)}
+@media(max-width:520px){.deals li{grid-template-columns:1fr;gap:4px}}
+
+
+details{border-bottom:1px solid var(--line);padding:16px 0;max-width:760px}
+summary{cursor:pointer;font:600 18px/1.35 var(--body);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--yellow);font-size:26px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin:10px 0 0}
+
+.contact{display:grid;gap:26px;align-items:center}
+@media(min-width:800px){.contact{grid-template-columns:1fr 1fr}}
+.phone{font:800 clamp(40px,8vw,64px)/1 var(--display);font-style:italic;color:var(--yellow);text-decoration:none;display:block}
+.contact .btns{display:grid;gap:12px;max-width:420px}
+.contact .mail{font-size:17px}
+footer{background:var(--ink2);border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:grid;gap:6px}
+
+/* avantages */
+ul.adv{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:0;border-top:2px solid var(--yellow)}
+ul.adv li{padding:18px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
+ul.adv b{font:800 26px/1.1 var(--display);font-style:italic;text-transform:uppercase;color:var(--yellow)}
+ul.adv span{color:var(--muted);max-width:62ch}
+@media(min-width:800px){ul.adv{grid-template-columns:repeat(3,1fr);gap:0 28px;border-bottom:0}ul.adv li{border-bottom:0;padding-top:20px}}
+.advf{background:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:20px;max-width:760px}
+.advf h3{font-size:24px;margin-bottom:14px}
+.advg{display:grid;gap:14px}
+@media(min-width:700px){.advg{grid-template-columns:repeat(3,1fr)}}
+.advr{font-size:18px;margin:14px 0 6px}.advr b{color:var(--yellow)}
+.fineprint{font-size:13px;color:var(--muted);margin:0}
+.notice{margin:18px 0 0;padding:12px 14px;border:1px solid var(--yellow);border-left-width:6px;border-radius:2px;font-size:15px}
+.notice.law{margin:22px 0 0;background:var(--yellow);color:#111;border-color:#111;font-size:17px}.notice.law a{color:#111;text-decoration:underline}.notice.summer{margin:14px 0 22px}.notice .lawtitle{font-family:var(--display,inherit);font-weight:800;font-size:1.15em;margin:0 0 6px;text-transform:uppercase}.notice.summer ul{margin:6px 0 10px;padding-left:20px}.notice.summer li{margin:4px 0}
+@media(min-width:800px){ul.adv.tips{grid-template-columns:repeat(3,1fr);row-gap:8px}}
+details p a,ul.adv a{color:var(--ice)}
+
+/* mobile */
+.lang button{min-height:44px;min-width:44px}
+nav.scroll a{padding:10px 2px;display:inline-block}
+.wabar{display:none}
+@media(max-width:899px){
+  body{padding-bottom:76px}
+  .wabar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--ink);border-top:2px solid var(--yellow)}
+  .wabar a{flex:1;min-height:50px}
+  html{scroll-padding-top:120px}
+}
+@media(max-width:380px){
+  .brand{font-size:19px}
+  .top{gap:8px}
+  .top img{width:40px;height:40px}
+  .lang button{padding:9px 8px;min-width:40px}
+  .btn{padding:10px 14px;font-size:17px}
+}
+img,video{max-width:100%;height:auto}
+
+/* menu hamburger (mobile) */
+.burger{display:none;flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:4px;background:transparent;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;cursor:pointer;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{display:block;width:22px;height:2px;background:var(--text);transition:transform .2s,opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:899px){
+  .burger{display:flex}
+  .top{gap:8px}
+  .brand{font-size:20px;min-width:0}
+  .lang{flex:none}
+  .lang button{padding:9px 9px;min-width:40px}
+  .top img{width:40px;height:40px;flex:none}
+  nav.scroll{display:none;flex-direction:column;gap:0;overflow:visible;padding:0 16px 8px;border-top:1px solid var(--line);white-space:normal}
+  nav.scroll.open{display:flex}
+  nav.scroll a{display:block;padding:15px 2px;font-size:18px;border-bottom:1px solid var(--line);color:var(--text)}
+  nav.scroll a:last-child{border-bottom:0}
+}
+
+/* ---- redesign: hero, services, calculator blocks, demo mode ---- */
+.hero{padding:40px 0 0}
+.hero-grid{display:grid;gap:28px;align-items:center}
+@media(min-width:900px){.hero{padding:56px 0 0}.hero-grid{grid-template-columns:1.15fr .85fr;gap:56px}}
+.hero-card{background:var(--graphite);border:1px solid var(--line);border-top:6px solid var(--yellow);border-radius:4px;padding:24px}
+.hero-card img{width:96px;height:96px;margin-bottom:12px;border-radius:8px}
+.hero-card h2{font-size:26px;margin-bottom:10px}
+.hero-card ul{list-style:none;margin:0 0 12px;padding:0}
+.hero-card li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.hero-card li b{font:800 24px/1 var(--display);font-style:italic;color:var(--yellow);white-space:nowrap}
+.hero-card p{font-size:14px;color:var(--muted);margin:0}
+.hero-card p.promo{margin-top:14px;padding:10px 12px;border:1px dashed var(--yellow);border-radius:4px;font-size:15px}
+.hero-card p.promo a{color:var(--text);text-decoration:none;display:block}
+.hero-card p.promo b{color:var(--yellow)}
+.facts ul{grid-template-columns:1fr}
+.facts li{border-left:0;border-top:1px solid var(--line);text-align:left;padding:14px 16px}
+.facts li:first-child{border-top:0}
+.facts li a{text-decoration:none;color:var(--text);display:block}
+.facts li a:hover{text-decoration:underline;text-decoration-color:var(--yellow)}
+@media(min-width:800px){.facts ul{grid-template-columns:repeat(3,1fr)}.facts li{border-top:0!important;border-left:1px solid var(--line)!important;text-align:center}.facts li:first-child{border-left:0!important}}
+.svc{display:grid;gap:16px}
+@media(min-width:800px){.svc{grid-template-columns:repeat(3,1fr);gap:24px}}
+.svc article{background:var(--graphite);border:1px solid var(--line);border-radius:4px;padding:22px}
+.svc h3{font-size:25px;margin-bottom:6px}
+.svc .price{font:800 22px/1 var(--display);font-style:italic;color:var(--yellow);margin-bottom:12px}
+.svc p:last-child{margin:0;color:var(--muted)}
+.how{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:14px}
+@media(min-width:800px){.how{grid-template-columns:repeat(3,1fr);gap:24px}}
+.how li{counter-increment:s;background:var(--graphite);border:1px solid var(--line);border-radius:4px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.how li::before{content:counter(s);flex:none;width:40px;height:40px;border-radius:50%;background:var(--yellow);color:#111;font:800 24px/40px var(--display);text-align:center}
+.how li b{display:block;font-size:21px;font-weight:700;line-height:1.2;margin-bottom:4px}
+.how li>span{color:var(--muted)}
+.how li>span b{color:var(--text)}
+/* calculateur: blocs */
+.blk{font:800 21px/1.1 var(--display);font-style:italic;text-transform:uppercase;margin:0 0 4px;padding:0}
+.grp{font:700 15px/1.3 var(--body);color:var(--muted);margin:6px 0 0;padding-top:4px}
+.grp b{color:var(--text)}
+fieldset.trip>legend.blk{margin-bottom:12px}
+.trip{background:var(--graphite);border:1px solid var(--line)!important;border-radius:4px;padding:18px!important}
+.dflt{font-size:14px;color:var(--muted);margin:0;border-left:4px solid var(--ice);padding-left:10px}
+@media(min-width:900px){.ticket{position:sticky;top:96px;align-self:start}}
+.req{background:var(--graphite);border:1px solid var(--line);border-radius:4px;padding:20px;max-width:none}
+.req>h3{font-size:26px}
+/* modo demo */
+.demo-badge{white-space:nowrap;flex:none;display:inline-block;margin-left:8px;padding:2px 7px;border:1px solid currentColor;border-radius:3px;font:700 11px/1.3 var(--body);font-style:normal;text-transform:none;letter-spacing:.02em}
+.toast{pointer-events:none;position:fixed;left:12px;right:12px;bottom:92px;z-index:50;max-width:520px;margin:0 auto;background:#fff;color:#111;border-left:6px solid var(--yellow);padding:12px 14px;border-radius:4px;font:600 15px/1.4 var(--body);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+/* barre mobile: total + action */
+.wabar{align-items:center;justify-content:space-between}
+.wabar .tot{display:grid;line-height:1.15;font-weight:700}
+.wabar .tot small{font-weight:500;color:var(--muted);font-size:12px}
+.wabar .tot b{font:800 24px/1 var(--display);font-style:italic;white-space:nowrap}
+.wabar{gap:8px;width:100%;max-width:100vw}
+.wabar .tot{min-width:0}
+.wabar a{flex:1 1 auto!important;min-width:0;padding:8px 12px;font-size:17px;line-height:1.1;white-space:normal}
+body.kbd .wabar{display:none!important}
+select,input[type=number],input[type=text],input[type=date],textarea{border-color:#6b6f75}
+.err{border-color:#ff8a80!important;box-shadow:0 0 0 2px #ff8a80}
+.errmsg{color:#ffb4ab;font-weight:600}
+.cpn{background:var(--graphite);border:1px solid var(--line);border-radius:4px;padding:18px;display:grid;gap:12px}
+.qty{border-top:1px dashed #444;padding-top:12px;display:grid;gap:6px}
+.qty input{max-width:120px}
+.qty .hint{margin:0;font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.refbox{border:1px solid var(--line);border-radius:4px;padding:14px;display:grid;gap:12px}
+.refbox legend{padding:0 6px}
+.cpn-row{display:grid;gap:12px;align-items:end}
+@media(min-width:560px){.cpn-row{grid-template-columns:1fr auto auto}}
+.cpn .status{margin:0;min-height:1.4em;color:var(--yellow);font-weight:600}
+.cpn .btn{min-height:48px}
+.faqg{font:800 24px/1.1 var(--display);font-style:italic;text-transform:uppercase;margin:34px 0 4px;max-width:760px}
+.faqg:first-of-type{margin-top:10px}
+summary{min-height:44px;align-items:center;padding:2px 0}
+summary:focus-visible{outline:3px solid var(--ice);outline-offset:4px;border-radius:2px}
+details[open]>summary{color:var(--text)}
+details p{line-height:1.6}
+.promobar{background:var(--graphite);border-bottom:1px solid var(--line);font:600 15px/1.35 var(--body)}
+.promobar .wrap{display:grid;gap:0}
+.promobar a{display:block;padding:10px 0;color:var(--text);text-decoration:none}
+.promobar a+a{border-top:1px solid var(--line)}
+.promobar b{color:var(--yellow)}
+.promobar a:hover span{text-decoration:underline}
+@media(min-width:800px){.promobar .wrap{display:flex;justify-content:center;gap:36px}.promobar a{padding:9px 0}.promobar a+a{border-top:0}}
+.btn[href^="mailto:"]{text-transform:none;font-size:17px;flex-wrap:wrap;gap:4px}
+.social{list-style:none;margin:0;padding:0;display:flex;gap:12px;flex-wrap:wrap}
+.social a{display:inline-flex;align-items:center;gap:10px;min-width:48px;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:4px;color:var(--text);text-decoration:none;background:var(--graphite)}
+.social a:hover{border-color:var(--yellow);color:var(--yellow)}
+.social .ic{display:inline-flex}
+.social.foot .sn{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.social.foot a{padding:0;justify-content:center;width:48px}
+.follow{display:grid;gap:10px}
+.follow p{margin:0;font-weight:700}
+.contact .follow{grid-column:1/-1}
+.hero-card p.zonehours{margin-top:12px;color:var(--text);font-size:14px}
+.zone{margin:0;padding:10px 12px;border-left:4px solid #ff8a80;background:#2a1a1a;color:#ffd7d2;font-weight:600;border-radius:2px}
+.zone.info{border-left-color:var(--ice);background:#12222c;color:#d6f0ff}
+.zone[hidden]{display:none}
+.club-perks{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:0;border-top:2px solid var(--yellow)}
+.club-perks li{padding:16px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.club-perks b{font-size:19px}
+.club-perks li>span{color:var(--muted)}
+@media(min-width:900px){.club-perks{grid-template-columns:1fr 1fr;column-gap:40px}}
+.req.club{max-width:760px}
+</style>
+</head>
+<body>
+<div id="testbar" style="background:#ffd21f;color:#111;text-align:center;font:700 14px/1.4 system-ui;padding:6px 10px">SITE DE TEST / TEST SITE: coordonnées fictives, ne pas appeler. / fictitious contact details.</div>
+
+<aside class="promobar" aria-label="Promotions"><div class="wrap">
+  <a href="#nouveau-client"><span class="fr"><b>Nouveau client: −10 %</b> avec le code BIENVENUE10</span><span class="en"><b>New customer: 10% off</b> with code BIENVENUE10</span></a>
+  <a href="#recommandation"><span class="fr"><b>Recommandez-nous: −5 %</b> par client recommandé</span><span class="en"><b>Refer a friend: 5% off</b> per referred customer</span></a>
+</div></aside>
+<div class="stripe" aria-hidden="true"></div>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <img src="img/logo-sm.webp" alt="" width="46" height="46">
+      <span class="brand">Pneu Privilège</span>
+      <nav class="main" aria-label="Menu">
+        <a href="#tarifs"><span class="fr">Tarifs</span><span class="en">Prices</span></a><a href="#calculateur"><span class="fr">Calculateur</span><span class="en">Calculator</span></a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Langue / Language"><button type="button" id="b-fr" aria-pressed="true">FR</button><button type="button" id="b-en" aria-pressed="false">EN</button></div>
+      <a class="btn fill tel" href="tel:+15145550100">(514) 555-0100</a>
+      <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="scroll" id="mnav" aria-label="Menu"><a href="#tarifs"><span class="fr">Tarifs</span><span class="en">Prices</span></a><a href="#calculateur"><span class="fr">Calculateur</span><span class="en">Calculator</span></a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1><span class="fr">Vos pneus changés chez vous.</span><span class="en">Tire changes at your door.</span></h1>
+      <p class="lead"><span class="fr">Changement de pneus à domicile à Montréal. Calculez votre estimation en ligne. Le prix total est confirmé avant le rendez-vous.</span><span class="en">Mobile tire changes in Montréal. Get an estimate online. We'll confirm the total before your appointment.</span></p>
+      <div class="cta">
+        <a class="btn fill" href="#calculateur"><span class="fr">Calculer mon prix</span><span class="en">Get an estimate</span></a>
+        <a class="btn line" href="#tarifs"><span class="fr">Voir les tarifs</span><span class="en">View pricing</span></a>
+      </div>
+    </div>
+    <!-- Emplacement photo: remplacer ce bloc par une vraie photo autorisée du service (WebP, width/height déclarés, fetchpriority="high", sans lazy loading). -->
+    <aside class="hero-card" aria-labelledby="hc-h">
+      <img src="img/logo.webp" alt="Pneu Privilège" width="160" height="160" decoding="async" fetchpriority="high">
+      <h2 id="hc-h"><span class="fr">Prix de départ</span><span class="en">Starting prices</span></h2>
+      <ul>
+        <li><span><span class="fr">Changement sur roues, auto</span><span class="en">Tires on wheels, car</span></span><b><span class="fr">85 $</span><span class="en">$85</span></b></li>
+        <li><span><span class="fr">Montage et équilibrage, auto</span><span class="en">Mount and balance, car</span></span><b><span class="fr">110 $</span><span class="en">$110</span></b></li>
+        <li><span><span class="fr">Réparation de crevaison</span><span class="en">Puncture repair</span></span><b><span class="fr">20 $</span><span class="en">$20</span></b></li>
+      </ul>
+      <p><span class="fr">Déplacement en sus selon la distance. Taxes en sus si applicables.</span><span class="en">Travel extra, based on distance. Plus taxes if applicable.</span></p>
+      <p class="zonehours"><span class="fr">Zone de service: jusqu'à 100 km de notre point de départ. Du lundi au samedi, de 7 h à 19 h.</span><span class="en">Service area: up to 100 km from our starting point. Monday to Saturday, 7 a.m. to 7 p.m.</span></p>
+      <p class="promo"><a href="#nouveau-client"><span class="fr">Nouveau client? <b>−10 %</b> avec le code BIENVENUE10</span><span class="en">New customer? <b>10% off</b> with code BIENVENUE10</span></a></p>
+    </aside>
+  </div>
+  <div class="facts"><div class="wrap"><ul>
+    <li><span class="fr">Service à domicile, Montréal</span><span class="en">At-home service, Montréal</span></li>
+    <li><a href="#deplacement"><span class="fr">Un seul déplacement par adresse</span><span class="en">One trip per address</span></a></li>
+    <li><a href="#rabais"><span class="fr">Rabais dès le 2e véhicule</span><span class="en">Discount from the 2nd vehicle</span></a></li>
+  </ul></div></div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2 class="rib"><span><span class="fr">Nos services</span><span class="en">Our services</span></span></h2>
+    <p class="sub"><span class="fr">Le changement sur roues remplace vos pneus déjà montés sur leurs jantes. Le montage s'adresse aux pneus neufs que nous installons sur vos jantes, équilibrage inclus.</span><span class="en">The tire change swaps tires that are already mounted on their wheels. Mounting is for new tires that we fit on your wheels, balancing included.</span></p>
+    <div class="svc">
+      <article>
+        <h3><span class="fr">Changement sur roues</span><span class="en">Tires on wheels</span></h3>
+        <p class="price"><span class="fr">dès 85 $</span><span class="en">from $85</span></p>
+        <p><span class="fr">Vos pneus d'hiver ou d'été sont déjà sur leurs jantes. Nous les changeons à votre adresse. Équilibrage en option.</span><span class="en">Your winter or summer tires are already on their wheels. We swap them at your address. Balancing is optional.</span></p>
+      </article>
+      <article>
+        <h3><span class="fr">Montage et équilibrage</span><span class="en">Mounting and balancing</span></h3>
+        <p class="price"><span class="fr">dès 110 $</span><span class="en">from $110</span></p>
+        <p><span class="fr">Vous fournissez des pneus neufs et vos jantes. Nous montons les pneus et équilibrons les 4 roues.</span><span class="en">You supply new tires and your wheels. We mount the tires and balance all 4 wheels.</span></p>
+      </article>
+      <article>
+        <h3><span class="fr">Réparation et TPMS</span><span class="en">Repair and TPMS</span></h3>
+        <p class="price"><span class="fr">dès 5 $</span><span class="en">from $5</span></p>
+        <p><span class="fr">Mèche pour une crevaison, valves et capteurs de pression TPMS, avec ou sans programmation.</span><span class="en">Plug repair for a puncture, valves and TPMS pressure sensors, with or without programming.</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="tarifs">
+  <div class="wrap">
+    <h2 class="rib"><span><span class="fr">Tarifs</span><span class="en">Prices</span></span></h2>
+    <p class="sub"><span class="fr">Prix en dollars canadiens, avant le déplacement, taxes en sus si applicables. Les roues plus grosses sont plus lourdes et demandent plus de temps, d'où le prix par catégorie.</span><span class="en">Prices are in Canadian dollars, before travel, plus taxes if applicable. Larger wheels are heavier and take more time, which is why the price depends on the category.</span></p>
+    <div class="board">
+      <div>
+        <table class="rates">
+          <thead><tr><th></th><th><span class="fr">Auto</span><span class="en">Car</span></th><th><span class="fr">VUS / fourgon.</span><span class="en">SUV / van</span></th><th><span class="fr">Camionnette</span><span class="en">Pickup</span></th></tr></thead>
+          <tbody>
+            <tr class="group"><th colspan="4"><span class="fr">Changement de pneus à domicile</span><span class="en">Tire change at your home</span></th></tr>
+            <tr><th scope="row"><span class="fr">4 pneus déjà montés sur jantes *</span><span class="en">4 tires already mounted on wheels *</span></th><td data-fr="Auto" data-en="Car">$85</td><td data-fr="VUS / fourgon." data-en="SUV / van">$95</td><td data-fr="Camionnette" data-en="Pickup">$110</td></tr>
+            <tr><th scope="row"><span class="fr">Équilibrage des 4 roues (facultatif)</span><span class="en">Balancing of all 4 wheels (optional)</span></th><td data-fr="Auto" data-en="Car">$30</td><td data-fr="VUS / fourgon." data-en="SUV / van">$35</td><td data-fr="Camionnette" data-en="Pickup">$40</td></tr>
+            <tr><th scope="row"><span class="fr">Pneus run-flat ou profil bas, 45 et moins</span><span class="en">Run-flat or low-profile tires, 45 and under</span></th><td class="sm" data-fr="Auto" data-en="Car">+ $25</td><td class="sm" data-fr="VUS / fourgon." data-en="SUV / van">+ $25</td><td class="sm" data-fr="Camionnette" data-en="Pickup">+ $25</td></tr>
+            <tr class="group"><th colspan="4"><span class="fr">Pneus neufs à monter sur vos jantes (équilibrage inclus)</span><span class="en">New tires to mount on your wheels (balancing included)</span></th></tr>
+            <tr><th scope="row"><span class="fr">Montage et équilibrage de 4 pneus ***</span><span class="en">Mounting and balancing of 4 tires ***</span></th><td data-fr="Auto" data-en="Car">$110</td><td data-fr="VUS / fourgon." data-en="SUV / van">$135</td><td data-fr="Camionnette" data-en="Pickup">$155</td></tr>
+            <tr class="group"><th colspan="4"><span class="fr">Réparations et capteurs</span><span class="en">Repairs and sensors</span></th></tr>
+            <tr><th scope="row"><span class="fr">Réparation de crevaison avec mèche, par pneu **</span><span class="en">Puncture plug repair, per tire **</span></th><td colspan="3">$20</td></tr>
+            <tr><th scope="row"><span class="fr">Valve, par unité</span><span class="en">Valve, each</span></th><td colspan="3">$5</td></tr>
+            <tr><th scope="row"><span class="fr">Capteur TPMS, installation sans programmation</span><span class="en">TPMS sensor, installation without programming</span></th><td colspan="3">$60</td></tr>
+            <tr><th scope="row"><span class="fr">Capteur TPMS, programmation seule</span><span class="en">TPMS sensor, programming only</span></th><td colspan="3">$20</td></tr>
+            <tr><th scope="row"><span class="fr">Capteur TPMS, installation et programmation</span><span class="en">TPMS sensor, installation and programming</span></th><td colspan="3">$80</td></tr>
+            <tr><th scope="row"><span class="fr">Système TPMS complet, pour véhicules sans système d'origine</span><span class="en">Complete TPMS system, for vehicles without one from the factory</span></th><td colspan="3" class="sm"><span class="fr">Prix sur demande</span><span class="en">Price on request</span></td></tr>
+          </tbody>
+        </table>
+        <ul class="fine">
+          <li><span class="fr">Le changement de pneus est celui d'un ensemble déjà monté sur jantes, par exemple vos pneus d'hiver sur leurs propres jantes. Des roues déjà équilibrées n'ont pas besoin d'équilibrage, sauf en cas de vibration.</span><span class="en">The tire change is for a set already mounted on wheels, for example your winter tires on their own wheels. Wheels that were already balanced do not need balancing, unless you feel a vibration.</span></li>
+          <li><span class="fr">Nous examinons d'abord le pneu. La mèche convient à une crevaison dans la bande de roulement. Si le dommage est sur le flanc ou trop grand, nous conseillons de remplacer le pneu.</span><span class="en">We inspect the tire first. A plug suits a puncture in the tread. If the damage is on the sidewall or too large, we advise replacing the tire.</span></li>
+                  <li><span class="fr">Pneus à monter sur vos jantes: vous fournissez les pneus et les jantes. Le prix comprend le montage, le démontage des anciens pneus et l'équilibrage. Valve neuve en sus ($5 l'unité).</span><span class="en">Tires to mount on your wheels: you supply the tires and the wheels. The price includes mounting, removing the old tires and balancing. New valves extra ($5 each).</span></li>
+        </ul>
+        <p class="notice"><b><span class="fr">Pneus périmés refusés.</span><span class="en">Expired tires refused.</span></b> <span class="fr">Nous n'installons pas de pneus ayant dépassé leur date de validité. L'âge d'un pneu se lit sur son flanc, dans le code DOT (4 chiffres: semaine et année de fabrication). Un pneu trop vieux est dangereux, même s'il paraît neuf.</span><span class="en">We do not install tires that are past their expiry date. A tire's age is printed on its sidewall in the DOT code (4 digits: week and year of manufacture). A tire that is too old is unsafe, even if it looks new.</span></p>
+
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<section id="calculateur">
+  <div class="wrap">
+    <h2 class="rib"><span><span class="fr">Calculateur et demande de rendez-vous</span><span class="en">Calculator and appointment request</span></span></h2>
+    <p class="sub"><span class="fr">Ajoutez vos véhicules et choisissez les services de chacun. Le prix se calcule seul. C'est une estimation : nous confirmons le prix exact avec votre adresse avant le rendez-vous.</span><span class="en">Add your vehicles and choose each one's services. The price is calculated for you. It is an estimate: we confirm the exact price with your address before the appointment.</span></p>
+    <div class="calc">
+      <div class="builder">
+        <div id="veh"></div>
+        <button type="button" class="btn line" id="addveh"></button>
+        <p class="hint" id="addhint"></p>
+        <fieldset class="trip">
+          <legend class="blk"><span class="fr">Adresse et déplacement</span><span class="en">Address and travel</span></legend>
+          <label class="f" for="r-addr"><span class="fr">Adresse complète (numéro, rue, ville)</span><span class="en">Full address (number, street, city)</span><input id="r-addr" type="text" maxlength="160" autocomplete="street-address" required aria-describedby="dist-status"></label>
+          <label class="f" for="r-post"><span class="fr">Code postal</span><span class="en">Postal code</span><input id="r-post" type="text" maxlength="7" autocomplete="postal-code" placeholder="H1V 3R2" autocapitalize="characters"></label>
+          <div class="btns2">
+            <button type="button" class="btn line" id="dist-go"><span class="fr">Calculer la distance</span><span class="en">Calculate the distance</span></button>
+            <button type="button" class="btn line" id="dist-gps"><span class="fr">Utiliser ma position actuelle</span><span class="en">Use my current location</span></button>
+          </div>
+          <div class="confirm" id="addr-confirm" hidden>
+            <p id="addr-found"></p>
+            <div class="btns2">
+              <button type="button" class="btn fill" id="addr-ok"><span class="fr">Oui, c'est la bonne adresse</span><span class="en">Yes, this is the right address</span></button>
+              <button type="button" class="btn line" id="addr-fix"><span class="fr">Corriger l'adresse</span><span class="en">Correct the address</span></button>
+            </div>
+          </div>
+          <p class="status" id="dist-status" role="status" aria-live="polite"></p>
+          <p class="dflt" id="dist-default"></p>
+          <p class="zone" id="zone-warn" role="alert" hidden></p>
+          <p class="hint"><span class="fr">Distance en ligne droite jusqu'à votre adresse, plus 20 % pour les courbes. Pour trouver l'adresse, elle est envoyée à OpenStreetMap (Nominatim) seulement quand vous la validez ou cliquez; ce site ne l'enregistre pas. « Utiliser ma position actuelle » lit votre position une seule fois, avec votre permission, sans suivi; la distance se calcule dans votre navigateur et seule l'adresse affichée est retrouvée via OpenStreetMap. Un lien vers l'adresse repérée est ajouté à votre message WhatsApp.</span><span class="en">Straight-line distance to your address, plus 20% for the curves. To find the address, it is sent to OpenStreetMap (Nominatim) only when you confirm it or click; this site does not store it. "Use my current location" reads your position once, with your permission, with no tracking; the distance is calculated in your browser and only the displayed address is looked up via OpenStreetMap. A link to the located address is added to your WhatsApp message.</span></p>
+          <label class="f" for="km"><span class="fr">Distance de déplacement : <b id="kmv">8</b> km</span><span class="en">Travel distance: <b id="kmv2">8</b> km</span><input id="km" type="range" min="0" max="100" step="0.5" value="8"></label>
+          <div class="rr"><span>0 km</span><span><span id="kmmax">100</span> km</span></div>
+          <p class="hint"><span class="fr">Vous pouvez aussi ajuster la distance à la main. Tous les véhicules sont à la même adresse: un seul déplacement. Pour une autre adresse, faites une demande séparée.</span><span class="en">You can also adjust the distance by hand. All vehicles are at the same address: one travel fee only. For another address, send a separate request.</span></p>
+        </fieldset>
+        <fieldset class="cpn">
+          <legend class="blk"><span class="fr">Code promo ou carte-cadeau</span><span class="en">Promo code or gift card</span></legend>
+          <div class="cpn-row">
+            <label class="f" for="cpn-code"><span class="fr">Votre code (facultatif)</span><span class="en">Your code (optional)</span><input id="cpn-code" type="text" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="cpn-status"></label>
+            <button type="button" class="btn line" id="cpn-apply"><span class="fr">Appliquer</span><span class="en">Apply</span></button>
+            <button type="button" class="btn line" id="cpn-rm" hidden><span class="fr">Retirer</span><span class="en">Remove</span></button>
+          </div>
+          <p class="hint"><span class="fr">Nouveau client? Essayez BIENVENUE10. Programme de recommandation: voir « Rabais ».</span><span class="en">New customer? Try BIENVENUE10. Referral program: see “Discounts”.</span></p>
+          <p class="status" id="cpn-status" role="status" aria-live="polite"></p>
+        </fieldset>
+      </div>
+      <div class="ticket" aria-live="polite">
+        <h3><span class="fr">Estimation</span><span class="en">Estimate</span></h3>
+        <table><tbody id="qrows"></tbody></table>
+        <p><span class="fr">Un seul déplacement, même avec plusieurs véhicules. Estimation non contractuelle, taxes en sus si applicables.</span><span class="en">One travel fee only, even with several vehicles. Estimate only, plus taxes if applicable.</span></p>
+      </div>
+    </div>
+    <form class="req" id="req" onsubmit="return false" novalidate aria-labelledby="req-h">
+      <h3 id="req-h"><span class="fr">Votre demande de rendez-vous</span><span class="en">Your appointment request</span></h3>
+      <p class="fineprint"><span class="fr">Votre estimation est jointe automatiquement. Le formulaire prépare un message à envoyer dans WhatsApp. Rien n'est enregistré sur ce site. Nous confirmons l'heure et le prix total par message.</span><span class="en">Your estimate is attached automatically. The form prepares a message to send in WhatsApp. Nothing is stored on this site. We confirm the time and total price by message.</span></p>
+      <label class="f" for="r-name"><span class="fr">Votre nom</span><span class="en">Your name</span><input id="r-name" type="text" maxlength="80" autocomplete="name" required aria-describedby="r-status"></label>
+      <div class="two">
+        <label class="f" for="r-date"><span class="fr">Date souhaitée</span><span class="en">Preferred date</span><input id="r-date" type="date" aria-describedby="r-datenote"></label>
+        <label class="f" for="r-time"><span class="fr">Moment de la journée</span><span class="en">Time of day</span><select id="r-time"></select></label>
+      </div>
+      <fieldset class="refbox"><legend class="blk"><span class="fr">Recommandé par un ami? (facultatif)</span><span class="en">Referred by a friend? (optional)</span></legend>
+        <div class="two">
+          <label class="f" for="r-ref"><span class="fr">Nom de la personne</span><span class="en">Person's name</span><input id="r-ref" type="text" maxlength="60" autocomplete="off"></label>
+          <label class="f" for="r-refphone"><span class="fr">Téléphone de la personne</span><span class="en">Person's phone</span><input id="r-refphone" type="tel" inputmode="tel" maxlength="20" autocomplete="off" aria-describedby="r-refnote"></label>
+        </div>
+        <p class="fineprint" id="r-refnote"><span class="fr">Indiquez-le seulement avec l'accord de cette personne. Il sert à lui attribuer son rabais de recommandation; rien n'est enregistré sur ce site.</span><span class="en">Enter it only with this person's consent. It is used to credit their referral discount; nothing is stored on this site.</span></p>
+      </fieldset>
+      <label class="f" for="r-notes"><span class="fr">Remarques (facultatif)</span><span class="en">Notes (optional)</span><textarea id="r-notes" maxlength="300"></textarea></label>
+      <p class="fineprint" id="r-datenote"><span class="fr">Rendez-vous du lundi au samedi, de 7 h à 19 h, sur confirmation. Fermé le dimanche.</span><span class="en">Appointments Monday to Saturday, 7 a.m. to 7 p.m., subject to confirmation. Closed on Sundays.</span></p>
+      <p class="status" id="r-status" role="status" aria-live="polite"></p>
+      <div class="btns">
+        <a class="btn fill" id="r-wa" href="#req" target="_blank" rel="noopener"><span class="fr">Demander un rendez-vous (WhatsApp)</span><span class="en">Request an appointment (WhatsApp)</span></a>
+        <a class="btn line" id="r-mail" href="#req"><span class="fr">Ou par courriel</span><span class="en">Or by email</span></a>
+        <button class="btn line" id="r-copy" type="button"><span class="fr">Copier le résumé</span><span class="en">Copy summary</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="deplacement">
+  <div class="wrap travel">
+    <div>
+      <h2 class="rib"><span><span class="fr">Déplacement</span><span class="en">Travel</span></span></h2>
+      <p class="formula"><span class="fr"><b>10 $</b> + <b>1,50 $</b> du km</span><span class="en"><b>$10</b> + <b>$1.50</b> per km</span></p>
+      <p class="sub"><span class="fr">Calculé entre nous et votre adresse, une seule fois par adresse, peu importe le nombre de véhicules. Vous évitez le trajet aller-retour au garage et l'attente sur place.</span><span class="en">Measured between us and your address, once per address, no matter how many vehicles. You skip the round trip to the garage and the wait there.</span></p>
+    </div>
+    <div>
+      <table class="km">
+        <thead><tr><th><span class="fr">Distance</span><span class="en">Distance</span></th><th><span class="fr">Déplacement</span><span class="en">Travel</span></th><th><span class="fr">Auto, total</span><span class="en">Car, total</span></th></tr></thead>
+        <tbody><tr><td>3 km</td><td>14,50 $</td><td>99,50 $</td></tr><tr><td>8 km</td><td>22,00 $</td><td>107,00 $</td></tr><tr><td>15 km</td><td>32,50 $</td><td>117,50 $</td></tr><tr><td>30 km</td><td>55,00 $</td><td>140,00 $</td></tr></tbody>
+      </table>
+      <p class="sub" style="font-size:14px;margin:10px 0 0"><span class="fr">Auto, changement de pneus seulement, taxes en sus si applicables.</span><span class="en">Car, tire change only, plus taxes if applicable.</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="rabais">
+  <div class="wrap">
+    <h2 class="rib"><span><span class="fr">Rabais</span><span class="en">Discounts</span></span></h2>
+    <ul class="deals">
+      <li><span class="n">−15 %</span><div><b><span class="fr">Flotte de 10 véhicules et plus</span><span class="en">Fleet of 10 vehicles or more</span></b><span><span class="fr">Sur chaque véhicule, au même endroit, pour les entreprises et les stationnements d'entreprise.</span><span class="en">On every vehicle at the same location, for businesses and company parking lots.</span></span></div></li>
+      <li id="nouveau-client"><span class="n">−10 %</span><div><b><span class="fr">Nouveau client</span><span class="en">New customer</span></b><span><span class="fr">Sur les services de votre premier rendez-vous, avec le code <b class="code">BIENVENUE10</b>. Entrez-le dans le calculateur: le rabais s'applique aux services, pas au déplacement.</span><span class="en">On the services of your first appointment, with the code <b class="code">BIENVENUE10</b>. Enter it in the calculator: the discount applies to services, not to travel.</span></span></div></li>
+      <li><span class="n">−10 %</span><div><b><span class="fr">Deuxième véhicule</span><span class="en">Second vehicle</span></b><span><span class="fr">Sur le service du deuxième véhicule à la même adresse. Le véhicule le plus cher paie le plein prix.</span><span class="en">On the second vehicle's service at the same address. The most expensive vehicle pays full price.</span></span></div></li>
+      <li><span class="n">−10 %</span><div><b><span class="fr">Plan annuel: deux saisons</span><span class="en">Annual plan: two seasons</span></b><span><span class="fr">Réservez vos deux changements de l'année, pneus d'hiver à l'automne et pneus d'été au printemps, pour le même véhicule: 10 % de rabais sur le service des deux visites. Déplacement facturé normalement; non cumulable avec les autres rabais (le plus avantageux s'applique).</span><span class="en">Book both changes of the year for the same vehicle, winter tires in fall and summer tires in spring: 10% off the service on both visits. Travel is charged as usual; cannot be combined with other discounts (the best one applies).</span></span></div></li>
+      <li id="recommandation"><span class="n">−5 %</span><div><b><span class="fr">Recommandez-nous</span><span class="en">Refer a friend</span></b><span><span class="fr">5 % de rabais sur votre prochain service pour chaque client recommandé qui effectue le service. Les rabais s'additionnent pendant un an. Votre ami indique votre nom dans « Recommandé par » en demandant son rendez-vous; nous vous remettons ensuite votre code personnel.</span><span class="en">5% off your next service for each referred customer who completes a service. Discounts add up for one year. Your friend enters your name in “Referred by” when requesting an appointment; we then give you your personal code.</span></span></div></li>
+      <li><span class="n">1 ×</span><div><b><span class="fr">Un seul déplacement</span><span class="en">One trip only</span></b><span><span class="fr">Peu importe le nombre de véhicules à votre adresse.</span><span class="en">No matter how many vehicles are at your address.</span></span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="reserver">
+  <div class="wrap">
+    <h2 class="rib"><span><span class="fr">Comment ça marche</span><span class="en">How it works</span></span></h2>
+    <ol class="how">
+      <li><span class="fr"><b>Calculez</b> votre estimation: véhicules, services, adresse et date voulue.</span><span class="en"><b>Calculate</b> your estimate: vehicles, services, address and preferred date.</span></li>
+      <li><span class="fr"><b>Envoyez</b> votre demande de rendez-vous. Le message est préparé pour vous.</span><span class="en"><b>Send</b> your appointment request. The message is prepared for you.</span></li>
+      <li><span class="fr"><b>Recevez</b> la confirmation de l'heure et du prix total, taxes en sus si applicables.</span><span class="en"><b>Get</b> the confirmation of the time and total price, plus taxes if applicable.</span></li>
+    </ol>
+  </div>
+</section>
+
+
+
+<section id="club">
+  <div class="wrap">
+    <h2 class="rib"><span>Club Privilège</span></h2>
+    <p class="sub"><span class="fr">Un programme gratuit pour les clients qui nous gardent d'une saison à l'autre. Inscrivez-vous une fois: nous nous occupons du suivi.</span><span class="en">A free program for customers who stay with us from one season to the next. Sign up once and we take care of the follow-up.</span></p>
+    <ul class="club-perks">
+      <li><b><span class="fr">Rappel du printemps et de l'automne</span><span class="en">Spring and fall reminder</span></b><span class="fr">Nous vous écrivons par WhatsApp avant la saison, si vous l'autorisez.</span><span class="en">We message you on WhatsApp before the season, if you allow it.</span></li>
+      <li><b><span class="fr">Priorité aux rendez-vous et réservation anticipée</span><span class="en">Priority booking and early reservation</span></b><span class="fr">Réservez votre prochaine saison à l'avance: les membres passent en priorité, selon l'horaire du lundi au samedi.</span><span class="en">Book your next season ahead of time: members get priority, within our Monday to Saturday schedule.</span></li>
+      <li><b><span class="fr">Fiche de vos services</span><span class="en">Your service record</span></b><span class="fr">Date et services de chaque visite, avec le couple de serrage et la pression notés.</span><span class="en">Date and services of each visit, with the tightening torque and pressure noted.</span></li>
+      <li><b><span class="fr">Suivi de l'usure de vos pneus</span><span class="en">Tire wear tracking</span></b><span class="fr">Nous notons l'état d'usure pour vous dire à l'avance quand il faudra les remplacer.</span><span class="en">We note the wear so we can tell you ahead of time when they will need replacing.</span></li>
+      <li><b><span class="fr">Rabais pour recommandation et 2e véhicule</span><span class="en">Referral and 2nd-vehicle discounts</span></b><span class="fr">−5 % par client recommandé (cumulatif pendant un an) et −10 % sur le 2e véhicule à la même adresse. Voir « Rabais ».</span><span class="en">5% off per referred customer (adds up for one year) and 10% off the 2nd vehicle at the same address. See “Discounts”.</span></li>
+    </ul>
+    <form class="req club" id="club-form" onsubmit="return false" novalidate aria-labelledby="club-h">
+      <h3 id="club-h"><span class="fr">Rejoindre le Club Privilège</span><span class="en">Join Club Privilège</span></h3>
+      <div class="two">
+        <label class="f" for="cl-name"><span class="fr">Votre nom</span><span class="en">Your name</span><input id="cl-name" type="text" maxlength="80" autocomplete="name" required aria-describedby="cl-status"></label>
+        <label class="f" for="cl-phone"><span class="fr">Téléphone (WhatsApp)</span><span class="en">Phone (WhatsApp)</span><input id="cl-phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" required aria-describedby="cl-status"></label>
+      </div>
+      <div class="two">
+        <label class="f" for="cl-veh"><span class="fr">Véhicule (marque, modèle, année)</span><span class="en">Vehicle (make, model, year)</span><input id="cl-veh" type="text" maxlength="60" autocomplete="off"></label>
+        <label class="f" for="cl-size"><span class="fr">Dimension des pneus (facultatif)</span><span class="en">Tire size (optional)</span><input id="cl-size" type="text" maxlength="20" autocomplete="off" placeholder="225/65 R17"></label>
+      </div>
+      <label class="chk" for="cl-ok"><input id="cl-ok" type="checkbox" required aria-describedby="cl-status"><span><span class="fr">J'accepte que Pneu Privilège conserve ces renseignements pour tenir ma fiche de services.</span><span class="en">I agree that Pneu Privilège keeps this information to maintain my service record.</span></span></label>
+      <label class="chk" for="cl-rem"><input id="cl-rem" type="checkbox"><span><span class="fr">J'autorise des rappels de printemps et d'automne par WhatsApp. Je peux retirer cette autorisation en tout temps.</span><span class="en">I allow spring and fall reminders on WhatsApp. I can withdraw this permission at any time.</span></span></label>
+      <p class="fineprint"><span class="fr">Rien n'est enregistré sur ce site: le formulaire prépare un message à envoyer dans WhatsApp. Votre fiche est tenue par Pneu Privilège, pas par le site. Pour la consulter, la corriger ou la supprimer, écrivez-nous.</span><span class="en">Nothing is stored on this site: the form prepares a message to send on WhatsApp. Your record is kept by Pneu Privilège, not by the site. To view, correct or delete it, write to us.</span></p>
+      <p class="status" id="cl-status" role="status" aria-live="polite"></p>
+      <div class="btns">
+        <a class="btn fill" id="cl-wa" href="https://wa.me/15145550100" target="_blank" rel="noopener"><span class="fr">M'inscrire par WhatsApp</span><span class="en">Join on WhatsApp</span></a>
+        <button class="btn line" id="cl-copy" type="button"><span class="fr">Copier le message</span><span class="en">Copy message</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="avantages">
+  <div class="wrap">
+    <h2 class="rib"><span><span class="fr">Pourquoi chez vous</span><span class="en">Why at home</span></span></h2>
+    <p class="sub"><span class="fr">Aller au garage coûte du temps et de l'essence, avant même le prix des pneus. Chez vous, ces coûts disparaissent.</span><span class="en">Going to a garage costs time and fuel before you even pay for the tires. At home, those costs disappear.</span></p>
+    <ul class="adv">
+      <li><b class="fr">Votre temps</b><b class="en">Your time</b><span class="fr">Pas d'aller-retour, pas de salle d'attente, pas de congé à prendre. Vous gardez votre journée.</span><span class="en">No round trip, no waiting room, no time off work. You keep your day.</span></li>
+      <li><b class="fr">Zéro déplacement</b><b class="en">No driving</b><span class="fr">Pas d'essence, pas de stationnement, pas de roulage sur des pneus usés ou crevés pour vous rendre au garage.</span><span class="en">No fuel, no parking, and no driving on worn or flat tires to reach a garage.</span></li>
+      <li><b class="fr">Votre argent</b><b class="en">Your money</b><span class="fr">Un seul déplacement par adresse, 10 % de moins dès le 2e véhicule, 15 % dès 10 véhicules. Le prix total est confirmé avant le rendez-vous.</span><span class="en">One trip per address, 10% off from the 2nd vehicle, 15% from 10 vehicles. The total price is confirmed before the appointment.</span></li>
+    </ul>
+    <form id="adv-f" class="advf" onsubmit="return false">
+      <h3><span class="fr">Combien coûte un aller-retour au garage ?</span><span class="en">What does a trip to the garage cost?</span></h3>
+      <div class="advg">
+        <label class="f" for="a-km"><span class="fr">Distance aller-retour (km)</span><span class="en">Round-trip distance (km)</span><input id="a-km" type="number" min="0" max="200" value="20" inputmode="numeric"></label>
+        <label class="f" for="a-min"><span class="fr">Temps total perdu (min)</span><span class="en">Total time lost (min)</span><input id="a-min" type="number" min="0" max="600" value="90" inputmode="numeric"></label>
+        <label class="f" for="a-h"><span class="fr">Valeur de votre heure ($)</span><span class="en">Value of your hour ($)</span><input id="a-h" type="number" min="0" max="500" value="25" inputmode="numeric"></label>
+      </div>
+      <p class="advr"><span class="fr">Essence et usure ≈ <b id="a-fuel">3,00 $</b> · Temps ≈ <b id="a-time">37,50 $</b> · Total ≈ <b id="a-tot">40,50 $</b></span><span class="en">Fuel and wear ≈ <b id="a-fuel2">$3.00</b> · Time ≈ <b id="a-time2">$37.50</b> · Total ≈ <b id="a-tot2">$40.50</b></span></p>
+      <p class="fineprint"><span class="fr">Estimation à titre indicatif: essence calculée à 0,15 $/km; modifiez les chiffres selon votre situation. Ce coût s'ajoute au prix du service en garage.</span><span class="en">Indicative estimate: fuel at $0.15/km; change the numbers to fit your situation. This cost is on top of the garage's service price.</span></p>
+    </form>
+  </div>
+</section>
+
+<section id="conseils">
+  <div class="wrap">
+    <h2 class="rib"><span><span class="fr">Conseils d'entretien</span><span class="en">Maintenance tips</span></span></h2>
+    <p class="sub"><span class="fr">Quelques gestes simples pour des pneus plus sûrs et plus durables.</span><span class="en">A few simple habits for safer, longer-lasting tires.</span></p>
+    <div class="notice law">
+      <p class="lawtitle"><span class="fr">Pneus d'hiver obligatoires: du 1er décembre au 15 mars</span><span class="en">Winter tires required: December 1 to March 15</span></p>
+      <p><span class="fr">Amende de <b>200 $ à 300 $</b>. Le pneu doit porter le pictogramme alpin (montagne et flocon) ou être muni de crampons; la mention M+S seule ne suffit pas. Sources: <a href="https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver" target="_blank" rel="noopener">Gouvernement du Québec</a> et <a href="https://saaq.gouv.qc.ca/securite-routiere/moyens-deplacement/auto/entretien-securite/pneus-hiver" target="_blank" rel="noopener">SAAQ</a>.</span><span class="en">Fine of <b>$200 to $300</b>. The tire must show the winter pictogram (mountain and snowflake) or be studded; M+S alone is not enough. Sources: <a href="https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver" target="_blank" rel="noopener">Government of Québec</a> and <a href="https://saaq.gouv.qc.ca/securite-routiere/moyens-deplacement/auto/entretien-securite/pneus-hiver" target="_blank" rel="noopener">SAAQ</a> (in French).</span></p>
+    </div>
+    <div class="notice summer">
+      <p class="lawtitle"><span class="fr">Pourquoi ne pas garder les pneus d'hiver l'été ?</span><span class="en">Why not keep winter tires on in summer?</span></p>
+      <ul>
+        <li><span class="fr"><b>Usure et sécurité:</b> la chaleur accélère la détérioration du caoutchouc et augmente le risque d'éclatement.</span><span class="en"><b>Wear and safety:</b> heat speeds up rubber deterioration and raises the risk of a blowout.</span></li>
+        <li><span class="fr"><b>Pluie:</b> ils évacuent moins bien l'eau, donc le risque d'aquaplanage augmente.</span><span class="en"><b>Rain:</b> they drain water less well, so hydroplaning risk goes up.</span></li>
+        <li><span class="fr"><b>Freinage:</b> la distance d'arrêt peut être plus longue qu'avec un pneu quatre saisons, surtout sur chaussée mouillée.</span><span class="en"><b>Braking:</b> stopping distance can be longer than with an all-season tire, especially on wet pavement.</span></li>
+        <li><span class="fr"><b>Économie:</b> vous usez un pneu d'hiver coûteux hors saison. Gardez-le pour l'hiver et il durera plus longtemps.</span><span class="en"><b>Savings:</b> you wear out an expensive winter tire off-season. Keep it for winter and it lasts longer.</span></li>
+      </ul>
+      <p><span class="fr">Au printemps, attendez quelques semaines après le 15 mars avant de poser vos pneus d'été ou quatre saisons. Source: <a href="https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver" target="_blank" rel="noopener">Gouvernement du Québec</a>.</span><span class="en">In spring, wait a few weeks after March 15 before fitting summer or all-season tires. Source: <a href="https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver" target="_blank" rel="noopener">Government of Québec</a>.</span></p>
+    </div>
+    <ul class="adv tips">
+      <li><b class="fr">Pression chaque mois</b><b class="en">Check pressure monthly</b><span class="fr">Mesurez à froid, avec la valeur inscrite sur l'étiquette de la portière. Un pneu sous-gonflé s'use plus vite et chauffe davantage.</span><span class="en">Measure when cold, using the value on the door-jamb label. An underinflated tire wears faster and runs hotter.</span></li>
+      <li><b class="fr">Équilibrage</b><b class="en">Balancing</b><span class="fr">Pensez-y à chaque changement de saison. Un volant ou un siège qui vibre à haute vitesse est le signe le plus courant d'un déséquilibre.</span><span class="en">Think of it at every seasonal change. A steering wheel or seat that vibrates at highway speed is the most common sign of imbalance.</span></li>
+      <li><b class="fr">Sillons et usure</b><b class="en">Tread and wear</b><span class="fr">Le minimum légal est de 1,6 mm; le gouvernement du Québec recommande au moins 4,8 mm l'hiver (<a href="https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver" target="_blank" rel="noopener">source</a>). Fissures, hernies et usure inégale: faites vérifier le pneu.</span><span class="en">The legal minimum is 1.6 mm; the Québec government recommends at least 4.8 mm in winter (<a href="https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver" target="_blank" rel="noopener">source</a>). Cracks, bulges or uneven wear: have the tire checked.</span></li>
+      <li><b class="fr">Entreposage</b><b class="en">Storage</b><span class="fr">Gardez les pneus dans un endroit frais, sec et sombre, loin des moteurs électriques et des produits pétroliers.</span><span class="en">Keep tires somewhere cool, dry and dark, away from electric motors and petroleum products.</span></li>
+      <li><b class="fr">L'âge compte</b><b class="en">Age matters</b><span class="fr">Le code DOT sur le flanc indique la semaine et l'année de fabrication. Un pneu vieillit même sans rouler.</span><span class="en">The DOT code on the sidewall gives the week and year of manufacture. A tire ages even when it is not driven.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 class="rib"><span><span class="fr">Questions fréquentes</span><span class="en">Common questions</span></span></h2>
+    <h3 class="faqg"><span class="fr">Prix, déplacement et rabais</span><span class="en">Prices, travel and discounts</span></h3>
+    <details><summary><span class="fr">Combien coûte un changement de pneus à domicile à Montréal et sur la Rive-Sud ?</span><span class="en">How much does a mobile tire change cost in Montréal and on the South Shore?</span></summary><p><span class="fr">Le changement de 4 pneus déjà montés sur jantes coûte 85 $ (auto), 95 $ (VUS / fourgonnette) ou 110 $ (camionnette). Le montage de 4 pneus neufs sur vos jantes, équilibrage inclus, coûte 110 $, 135 $ ou 155 $. Le déplacement s'ajoute: 10 $ plus 1,50 $ du km, une seule fois par adresse. Les taxes s'ajoutent si applicables. Les tarifs sont les mêmes partout; seul le déplacement varie avec la distance. Pour la Rive-Sud, entrez votre adresse dans le calculateur: nous confirmons si nous pouvons vous servir et le prix total avant le rendez-vous.</span><span class="en">Swapping 4 tires already mounted on wheels costs $85 (car), $95 (SUV / van) or $110 (pickup). Mounting 4 new tires on your wheels, balancing included, costs $110, $135 or $155. Travel is added: $10 plus $1.50 per km, once per address. Taxes are added if applicable. Rates are the same everywhere; only travel changes with distance. For the South Shore, enter your address in the calculator: we confirm whether we can serve you and the total price before the appointment.</span></p></details>
+    <details><summary><span class="fr">Comment les frais de déplacement sont-ils calculés ?</span><span class="en">How is the travel fee calculated?</span></summary><p><span class="fr">Le déplacement coûte 10 $ de base plus 1,50 $ par kilomètre entre notre point de départ et votre adresse, mesuré en ligne droite plus 20 % pour tenir compte des courbes. Un seul déplacement est facturé par adresse, même avec plusieurs véhicules. Le calculateur estime la distance avec votre adresse (ou votre position, si vous l'autorisez) et vous pouvez l'ajuster à la main. Exemple: pour 8 km, le déplacement est de 22,00 $. Nous confirmons le montant avant le rendez-vous.</span><span class="en">Travel costs a $10 base plus $1.50 per kilometre between our starting point and your address, measured as a straight line plus 20% to account for curves. Only one trip is charged per address, even with several vehicles. The calculator estimates the distance from your address (or your location, if you allow it) and you can adjust it by hand. Example: for 8 km, travel is $22.00. We confirm the amount before the appointment.</span></p></details>
+    <details><summary><span class="fr">Quels rabais offrez-vous pour plusieurs véhicules ?</span><span class="en">What discounts do you offer for several vehicles?</span></summary><p><span class="fr">À la même adresse, vous obtenez 10 % de moins sur les services de chaque véhicule à partir du 2e (le véhicule le plus cher reste au plein prix), et 15 % de moins sur chacun dès 10 véhicules. Le déplacement n'est facturé qu'une fois et n'est pas rabaissé. Ces rabais ne se cumulent pas avec le plan annuel: le plus avantageux s'applique.</span><span class="en">At the same address, you get 10% off the services of each vehicle from the 2nd one (the most expensive vehicle stays at full price), and 15% off each one from 10 vehicles. Travel is charged only once and is not discounted. These discounts do not stack with the annual plan: the best one applies.</span></p></details>
+    <details><summary><span class="fr">Comment fonctionne le plan annuel et son rabais de 10 % ?</span><span class="en">How does the annual plan and its 10% discount work?</span></summary><p><span class="fr">Le plan annuel couvre deux saisons pour un même véhicule: pneus d'hiver à l'automne, pneus d'été au printemps. Cochez « Plan annuel » dans le calculateur, avec le changement de pneus ou le montage. Le rabais de 10 % s'applique à ce service, à l'équilibrage et au supplément run-flat des deux visites. Les services ponctuels (crevaison, valves, capteurs TPMS) sont facturés une seule fois, à la première visite. Le déplacement est facturé à chaque visite. Exemple: changement auto, 85 $ × 2 saisons − 10 % = 153 $, déplacement en sus. Le plan ne se cumule pas avec les autres rabais: le plus avantageux s'applique. Les dates sont confirmées à chaque visite.</span><span class="en">The annual plan covers two seasons for the same vehicle: winter tires in the fall, summer tires in the spring. Tick “Annual plan” in the calculator, together with the tire swap or the mounting. The 10% discount applies to that service, to balancing and to the run-flat add-on for both visits. One-off services (puncture repair, valves, TPMS sensors) are charged once, at the first visit. Travel is charged at each visit. Example: car swap, $85 × 2 seasons − 10% = $153, travel extra. The plan does not stack with other discounts: the best one applies. Dates are confirmed for each visit.</span></p></details>
+    <details><summary><span class="fr">Y a-t-il des frais cachés ?</span><span class="en">Are there hidden fees?</span></summary><p><span class="fr">Non. Le déplacement est calculé avec votre adresse et annoncé avant le rendez-vous. Les taxes applicables, s'il y a lieu, s'ajoutent aux prix affichés.</span><span class="en">No. Travel is calculated with your address and given before the appointment. Applicable taxes, if any, are added to the listed prices.</span></p></details>
+    <h3 class="faqg"><span class="fr">Services</span><span class="en">Services</span></h3>
+    <details><summary><span class="fr">Puis-je commander plusieurs services en même temps ?</span><span class="en">Can I order several services at once?</span></summary><p><span class="fr">Oui. Pour chaque véhicule, choisissez un service principal (changement sur roues ou montage de pneus neufs, pas les deux) et ajoutez ce dont vous avez besoin: équilibrage, supplément run-flat, réparation de crevaison, valves, capteurs TPMS. Vous pouvez aussi demander seulement une réparation ou des capteurs. Ajoutez jusqu'à 50 véhicules à la même adresse: le total se met à jour automatiquement.</span><span class="en">Yes. For each vehicle, choose one main service (tire swap on wheels or mounting of new tires, not both) and add what you need: balancing, run-flat add-on, puncture repair, valves, TPMS sensors. You can also request only a repair or sensors. Add up to 50 vehicles at the same address: the total updates automatically.</span></p></details>
+    <details><summary><span class="fr">Mes pneus doivent-ils être sur des jantes ?</span><span class="en">Do my tires need to be on wheels?</span></summary><p><span class="fr">Oui. Notre service de base est le changement d'un ensemble de 4 pneus déjà montés sur jantes.</span><span class="en">Yes. Our basic service is the swap of a set of 4 tires already mounted on wheels.</span></p></details>
+    <details><summary><span class="fr">Dois-je fournir mes pneus ?</span><span class="en">Do I need to supply my own tires?</span></summary><p><span class="fr">Oui: vous fournissez vos pneus et vos jantes. Nous changeons un ensemble déjà monté ou nous montons vos pneus neufs sur vos jantes.</span><span class="en">Yes: you supply your tires and wheels. We swap a set that is already mounted, or mount your new tires on your wheels.</span></p></details>
+    <details><summary><span class="fr">L'équilibrage des roues est-il nécessaire ?</span><span class="en">Is wheel balancing necessary?</span></summary><p><span class="fr">L'équilibrage des 4 roues coûte 30 $ (auto), 35 $ (VUS / fourgonnette) ou 40 $ (camionnette) avec un changement de pneus, et il est facultatif. Il est inclus dans le montage de pneus neufs. Des roues déjà équilibrées n'en ont pas besoin, sauf si vous sentez des vibrations; dans ce cas, ajoutez-le.</span><span class="en">Balancing all 4 wheels costs $30 (car), $35 (SUV / van) or $40 (pickup) with a tire swap, and it is optional. It is included in the mounting of new tires. Wheels that are already balanced do not need it, unless you feel vibration; in that case, add it.</span></p></details>
+    <details><summary><span class="fr">Faites-vous les pneus run-flat et à profil bas ?</span><span class="en">Do you handle run-flat and low-profile tires?</span></summary><p><span class="fr">Oui. Les pneus run-flat et à profil bas (série 45 et moins) demandent plus de manipulation: un supplément de 25 $ par véhicule s'ajoute au changement ou au montage. Il n'est facturé qu'une fois, même si vos pneus sont à la fois run-flat et à profil bas. Cochez simplement l'option dans le calculateur.</span><span class="en">Yes. Run-flat and low-profile tires (45 series and under) need more handling: a $25 add-on per vehicle applies to the swap or the mounting. It is charged only once, even if your tires are both run-flat and low-profile. Simply tick the option in the calculator.</span></p></details>
+    <details><summary><span class="fr">Réparez-vous les crevaisons ?</span><span class="en">Do you repair punctures?</span></summary><p><span class="fr">Oui, 20 $ par pneu avec une mèche. Nous examinons d'abord le pneu: la mèche convient à une crevaison dans la bande de roulement. Si le dommage est sur le flanc ou trop grand, nous conseillons de remplacer le pneu.</span><span class="en">Yes, $20 per tire with a plug. We inspect the tire first: a plug suits a puncture in the tread. If the damage is on the sidewall or too large, we advise replacing the tire.</span></p></details>
+    <details><summary><span class="fr">Quels services TPMS offrez-vous et à quel prix ?</span><span class="en">Which TPMS services do you offer, and at what price?</span></summary><p><span class="fr">Par capteur: 60 $ pour l'installation sans programmation, 20 $ pour la programmation seule, 80 $ pour l'installation et la programmation. Une valve neuve coûte 5 $ l'unité. Pour un système TPMS complet sur un véhicule qui n'en a pas d'origine, le prix est sur demande, selon la marque, le modèle et l'année.</span><span class="en">Per sensor: $60 for installation without programming, $20 for programming only, $80 for installation and programming. A new valve costs $5 each. For a complete TPMS system on a vehicle without one from the factory, the price is on request, based on make, model and year.</span></p></details>
+    <details><summary><span class="fr">Mon véhicule n'a pas de capteurs de pression. Pouvez-vous en installer ?</span><span class="en">My vehicle has no tire pressure sensors. Can you install them?</span></summary><p><span class="fr">Oui, nous installons un système TPMS complet sur les véhicules qui n'en ont pas d'origine. Envoyez-nous la marque, le modèle et l'année pour recevoir un prix.</span><span class="en">Yes, we install a complete TPMS system on vehicles that do not have one from the factory. Send us the make, model and year to get a price.</span></p></details>
+    <h3 class="faqg"><span class="fr">Pneus d'hiver et sécurité</span><span class="en">Winter tires and safety</span></h3>
+    <details><summary><span class="fr">Les pneus d'hiver sont-ils obligatoires au Québec ?</span><span class="en">Are winter tires mandatory in Québec?</span></summary><p><span class="fr">Oui, du 1er décembre au 15 mars pour les véhicules de promenade immatriculés au Québec. Une amende de 200 $ à 300 $ est prévue. Source officielle: <a href="https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver" target="_blank" rel="noopener">Gouvernement du Québec, obligations liées aux pneus d'hiver</a>. Voir aussi la <a href="https://saaq.gouv.qc.ca/securite-routiere/moyens-deplacement/auto/entretien-securite/pneus-hiver" target="_blank" rel="noopener">SAAQ, pneus d'hiver</a>.</span><span class="en">Yes, from December 1 to March 15 for passenger vehicles registered in Québec. A fine of $200 to $300 applies. Official source: <a href="https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver" target="_blank" rel="noopener">Government of Québec, winter tire requirements</a>. See also <a href="https://saaq.gouv.qc.ca/securite-routiere/moyens-deplacement/auto/entretien-securite/pneus-hiver" target="_blank" rel="noopener">SAAQ, winter tires</a> (in French).</span></p></details>
+    <details><summary><span class="fr">Pneus quatre saisons ou pneus d'hiver ?</span><span class="en">All-season or winter tires?</span></summary><p><span class="fr">Pour être conforme, un pneu doit porter le pictogramme alpin (montagne et flocon) sur le flanc, ou être muni de crampons; la mention M+S seule ne suffit pas. Les vrais pneus d'hiver adhèrent mieux quand la température reste sous 7 °C. Source officielle: <a href="https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver" target="_blank" rel="noopener">Gouvernement du Québec, pneus d'hiver</a>.</span><span class="en">To comply, a tire must show the winter pictogram (mountain and snowflake) on the sidewall, or be studded; M+S alone is not enough. True winter tires grip better when temperatures stay below 7°C. Official source: <a href="https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver" target="_blank" rel="noopener">Gouvernement du Québec, winter tires</a> (in French).</span></p></details>
+    <details><summary><span class="fr">Quand passer aux pneus d'été ?</span><span class="en">When should I switch to summer tires?</span></summary><p><span class="fr">Quand la température reste au-dessus de 7 °C, souvent vers la mi-avril. Le gouvernement du Québec recommande d'attendre quelques semaines après le 15 mars avant de poser des pneus d'été ou quatre saisons, et rappelle que des pneus d'hiver utilisés en été sont moins sécuritaires. Source: <a href="https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver" target="_blank" rel="noopener">quebec.ca</a>.</span><span class="en">When temperatures stay above 7°C, often around mid-April. The Québec government recommends waiting a few weeks after March 15 before fitting summer or all-season tires, and warns that winter tires used in summer are less safe. Source: <a href="https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver" target="_blank" rel="noopener">quebec.ca</a> (in French).</span></p></details>
+    <details><summary><span class="fr">Comment savoir si mes pneus doivent être remplacés ?</span><span class="en">How do I know if my tires need replacing?</span></summary><p><span class="fr">Vérifiez la profondeur des sillons, les fissures ou hernies sur les flancs, l'usure inégale, les vibrations et l'âge du pneu (code DOT). En cas de doute, envoyez-nous une photo.</span><span class="en">Check tread depth, cracks or bulges on the sidewalls, uneven wear, vibration and the tire's age (DOT code). If in doubt, send us a photo.</span></p></details>
+    <details><summary><span class="fr">Installez-vous des pneus périmés ?</span><span class="en">Do you install expired tires?</span></summary><p><span class="fr">Non. Nous refusons les pneus qui ont dépassé leur date de validité, pour votre sécurité. Vérifiez le code DOT sur le flanc du pneu (4 chiffres: semaine et année de fabrication) et, en cas de doute, envoyez-nous une photo avant le rendez-vous.</span><span class="en">No. We refuse tires that are past their expiry date, for your safety. Check the DOT code on the sidewall (4 digits: week and year of manufacture) and, if in doubt, send us a photo before the appointment.</span></p></details>
+    <h3 class="faqg"><span class="fr">Rendez-vous et secteurs</span><span class="en">Appointments and areas</span></h3>
+    <details><summary><span class="fr">Combien de temps dure un changement de pneus à domicile ?</span><span class="en">How long does a mobile tire change take?</span></summary><p><span class="fr">La durée dépend du nombre de véhicules et des services choisis (changement, équilibrage, réparation, capteurs). Nous ne garantissons pas de durée fixe à l'avance: lors de la confirmation, nous vous précisons l'horaire et le temps à prévoir pour votre demande.</span><span class="en">The duration depends on the number of vehicles and the services chosen (swap, balancing, repair, sensors). We do not guarantee a fixed duration in advance: when we confirm, we tell you the schedule and the time to plan for your request.</span></p></details>
+    <details><summary><span class="fr">Comment le rendez-vous est-il confirmé ?</span><span class="en">How is the appointment confirmed?</span></summary><p><span class="fr">Le calculateur prépare un message avec votre estimation, votre adresse et la date souhaitée. Vous l'envoyez par WhatsApp (ou par courriel). Nous répondons pour confirmer l'heure et le prix total, taxes en sus si applicables. L'estimation n'est pas contractuelle: le prix final est confirmé avant le rendez-vous. Rien n'est enregistré sur ce site.</span><span class="en">The calculator prepares a message with your estimate, your address and your preferred date. You send it on WhatsApp (or by email). We reply to confirm the time and the total price, plus taxes if applicable. The estimate is not binding: the final price is confirmed before the appointment. Nothing is stored on this site.</span></p></details>
+    <details><summary><span class="fr">Dois-je être présent ?</span><span class="en">Do I need to be there?</span></summary><p><span class="fr">Contactez-nous pour convenir de l'accès à votre stationnement et de votre présence selon votre situation.</span><span class="en">Contact us to agree on parking access and whether you need to be present, based on your situation.</span></p></details>
+    <details><summary><span class="fr">Quels sont vos jours et heures de service ?</span><span class="en">What are your service days and hours?</span></summary><p><span class="fr">Nous prenons les rendez-vous du lundi au samedi, de 7 h à 19 h. Nous ne servons pas le dimanche. L'heure exacte est confirmée avec vous avant le rendez-vous.</span><span class="en">We take appointments Monday to Saturday, from 7 a.m. to 7 p.m. We do not serve on Sundays. The exact time is confirmed with you before the appointment.</span></p></details>
+    <details><summary><span class="fr">Qu'est-ce que le Club Privilège ?</span><span class="en">What is Club Privilège?</span></summary><p><span class="fr">C'est un programme gratuit pour nos clients réguliers: rappel du printemps et de l'automne, priorité aux rendez-vous et réservation anticipée, fiche de vos services (couple de serrage, pression, usure des pneus) et rabais de recommandation et de 2e véhicule. L'inscription se fait par WhatsApp, dans la section « Club Privilège ». Les rappels ne sont envoyés qu'avec votre autorisation.</span><span class="en">It is a free program for our regular customers: spring and fall reminders, priority booking and early reservation, a record of your services (tightening torque, pressure, tire wear) and referral and 2nd-vehicle discounts. You sign up on WhatsApp, in the “Club Privilège” section. Reminders are sent only with your permission.</span></p></details>
+    <details><summary><span class="fr">Quels secteurs desservez-vous ?</span><span class="en">Which areas do you serve?</span></summary><p><span class="fr">Montréal et les environs. Envoyez-nous votre adresse et nous confirmons si nous pouvons vous servir. Notre zone de service s'étend jusqu'à 100 km de notre point de départ; les flottes de plus de 10 véhicules font exception et sont confirmées au cas par cas.</span><span class="en">Montréal and surrounding areas. Send us your address and we will confirm whether we can serve you. Our service area extends up to 100 km from our starting point; fleets of more than 10 vehicles are an exception and are confirmed case by case.</span></p></details>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2 class="rib"><span>Contact</span></h2>
+      <a class="phone" href="tel:+15145550100">(514) 555-0100</a>
+      <p class="sub" style="margin-top:12px"><span class="fr">Envoyez votre adresse, votre véhicule et la date voulue. Nous répondons avec le prix total. Rendez-vous du lundi au samedi, de 7 h à 19 h.</span><span class="en">Send your address, vehicle and preferred date. We reply with the total price. Appointments Monday to Saturday, 7 a.m. to 7 p.m.</span></p>
+    </div>
+    <div class="btns">
+      <a class="btn fill" href="https://wa.me/15145550100">WhatsApp</a>
+      <a class="btn line" href="mailto:exemple@example.com">exemple@example.com</a>
+    </div>
+    <div class="follow"><p><span class="fr">Suivez-nous</span><span class="en">Follow us</span></p><ul class="social big" aria-label="Réseaux sociaux / Social media"><li><a href="#" data-social="facebook" aria-label="Facebook"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></span><span class="sn">Facebook</span></a></li><li><a href="#" data-social="instagram" aria-label="Instagram"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg></span><span class="sn">Instagram</span></a></li><li><a href="#" data-social="tiktok" aria-label="TikTok"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span><span class="sn">TikTok</span></a></li></ul></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Pneu Privilège</b> · <span class="fr">Service de pneus à domicile, Montréal</span><span class="en">Mobile tire service, Montréal</span></div>
+    <ul class="social foot" aria-label="Réseaux sociaux / Social media"><li><a href="#" data-social="facebook" aria-label="Facebook"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></span><span class="sn">Facebook</span></a></li><li><a href="#" data-social="instagram" aria-label="Instagram"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg></span><span class="sn">Instagram</span></a></li><li><a href="#" data-social="tiktok" aria-label="TikTok"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span><span class="sn">TikTok</span></a></li></ul>
+    <div><span class="fr">Prix en dollars canadiens, taxes en sus si applicables. Zone de service: 100 km (flottes de plus de 10 véhicules: nous contacter). Lundi au samedi, 7 h à 19 h. Ce site ne collecte aucune donnée personnelle.</span><span class="en">Prices in Canadian dollars, plus taxes if applicable. Service area: 100 km (fleets of more than 10 vehicles: contact us). Monday to Saturday, 7 a.m. to 7 p.m. This site does not collect any personal data.</span></div>
+  </div>
+</footer>
+<div class="wabar"><div class="tot"><small id="bar-lbl"></small><b id="bar-total"></b></div><a class="btn fill" id="bar-go" href="#req"></a></div>
+
+
+<script src="codes.js"></script>
+<script>
+(function(){
+  var html=document.documentElement,bf=document.getElementById('b-fr'),be=document.getElementById('b-en');
+  var $=function(i){return document.getElementById(i)};
+  function lang(){return html.lang==='en'?'en':'fr'}
+  function setLang(l){html.lang=l;bf.setAttribute('aria-pressed',l==='fr');be.setAttribute('aria-pressed',l==='en');try{localStorage.setItem('pp-lang',l)}catch(e){}renderAll()}
+  bf.onclick=function(){setLang('fr')};be.onclick=function(){setLang('en')};
+
+  /* Prix approuvés (en cents), identiques au tableau « Tarifs ». */
+  var P={swap:{car:8500,suv:9500,truck:11000},bal:{car:3000,suv:3500,truck:4000},mount:{car:11000,suv:13500,truck:15500},
+    rf:2500,plug:2000,valve:500,tp:{install:6000,program:2000,both:8000},base:1000,rate:150,second:10,fleet:15,fleetMin:10,plan:10};
+  var ZONE_KM=100,FLEET_ZONE=10,MAXV=50,MAXQ={plug:5,valve:8,tp:8};
+  var CAT={car:{fr:'Auto',en:'Car'},suv:{fr:'VUS / fourgonnette',en:'SUV / van'},truck:{fr:'Camionnette',en:'Pickup'}};
+  var TX={
+    fr:{veh:'Véhicule',cat:'Catégorie',desc:'Modèle (facultatif)',rm:'Retirer',add:'Ajouter un véhicule',max:'Maximum de 50 véhicules par demande.',qty:'Quantité',
+      swap:'Changement de 4 pneus déjà montés sur jantes',mount:'Montage de 4 pneus neufs sur vos jantes (équilibrage inclus)',bal:'Équilibrage des 4 roues',rf:'Pneus run-flat ou profil bas (45 et moins)',
+      plug:'Réparation de crevaison (mèche), par pneu',valve:'Valve neuve, par unité',tp:'Capteur TPMS, par unité',sys:'Système TPMS complet',
+      tp_install:'Capteur TPMS, installation sans programmation',tp_program:'Capteur TPMS, programmation seule',tp_both:'Capteur TPMS, installation et programmation',tp_none:'Aucun capteur',
+      plan:'Plan annuel: deux saisons (hiver + été)',planHint:"Deux visites: pneus d'hiver à l'automne, pneus d'été au printemps. 10 % de rabais sur le changement ou le montage (équilibrage et run-flat inclus) des deux visites. Déplacement facturé à chaque visite. Non cumulable: le rabais le plus avantageux s'applique.",planOff:'Choisissez le changement de pneus ou le montage de pneus neufs.',plan2:'Plan annuel — 2e visite (saison suivante)',planDisc:'Rabais plan annuel (10 %), 2 visites',planBest:'Rabais véhicule supplémentaire retenu: plus avantageux que le plan annuel.',perVisit:'par visite',s1:'Saison 1 — cette visite',s2:'Saison 2 — visite suivante',s2d:'même service, déplacement inclus',s12:'Total des deux saisons',est2:'TOTAL ESTIMÉ, 2 SAISONS',estP2:'TOTAL ESTIMÉ, 2 SAISONS (sans le déplacement)',netvP:'Total du véhicule (2 saisons)',v2:'Deuxième visite à planifier à la saison suivante.',
+      rf1:'Avec le changement de pneus ou le montage de pneus neufs.',zoneBad:'Cette adresse est à plus de 100 km de notre point de départ, hors de notre zone de service. Les flottes de plus de 10 véhicules font exception: ajoutez vos véhicules ou contactez-nous.',zoneFleet:'Flotte de plus de 10 véhicules: adresse au-delà de 100 km, zone et déplacement confirmés par nous.',zoneFleetMsg:'Flotte de plus de 10 véhicules, adresse à plus de 100 km: zone à confirmer',dayBad:'Nous servons du lundi au samedi, de 7 h à 19 h. Choisissez une autre date (pas le dimanche).',qtyL:'Nombre de véhicules identiques',qtyH:'Même service pour chacun (max. 50 véhicules au total).',vehs:'Véhicules',each:'chacun',cpnRow:'Code promo',cpnExp:'Ce code a expiré.',refL:'Recommandé par',cpnOk:'Code {c} appliqué: rabais sur les services (déplacement exclu).',cpnBad:'Code non reconnu. Vérifiez l\'orthographe ou envoyez-le avec votre demande: nous le validerons.',cpnEmpty:'Entrez un code.',cpnMsg:'Code promo ou carte-cadeau',cpnPend:'à valider par nous',grpVeh:'Véhicule',grpMain:'Service principal (un seul choix)',grpAdd:'Ajouts',blkSvc:'Services',blkAddr:'Adresse et déplacement',dflt:'Distance par défaut: 8 km, une estimation que vous pouvez ajuster. Votre adresse n\'est pas encore validée.',barTot:'Total estimé',barGo:'Demander un rendez-vous',demoT:'Mode démo: coordonnées fictives. Aucun message n\'a été envoyé; vous pouvez copier le résumé.',demoB:'démo',ex1:'Choisissez le changement de pneus OU le montage de pneus neufs, pas les deux.',inc1:'Inclus dans le montage de pneus neufs.',
+      inc2:'Inclus dans le système TPMS complet.',onreq:'Prix sur demande',onreqS:'Sur demande',sub:'Sous-total du véhicule',
+      travel:'Déplacement',tdet:'de base + {km} km × 1,50 $',second:'Rabais véhicule supplémentaire (10 %)',fleet:'Rabais flotte (15 %)',total:'Total',none:'Choisissez au moins un service pour ce véhicule.',
+      onreqnote:'Prix sur demande, non inclus dans le total: ',
+      nm:'Nom',svc:'Services',addr:'Adresse',date:'Date souhaitée',notes:'Remarques',hello:'Bonjour Pneu Privilège, je souhaite demander un rendez-vous.',
+      oneTrip:'un seul déplacement pour tous les véhicules',tbd:'à discuter',netv:'Total du véhicule',est:'TOTAL ESTIMÉ',taxes:'taxes en sus si applicables',
+      okc:'Résumé copié.',dCalc:'Calcul en cours…',dOk:'Distance estimée (ligne droite + 20 %) depuis notre base: {km} km.',dNf:"Adresse introuvable: le déplacement sera confirmé manuellement. Vous pouvez préciser la rue et la ville, ou ajuster la distance à la main.",dErr:'Calcul indisponible pour le moment: le déplacement sera confirmé manuellement. Vous pouvez aussi ajuster la distance à la main.',dStale:"Adresse modifiée: la distance sera recalculée.",dPost:'Code postal invalide (exemple: H1V 3R2).',dGpsDenied:'Permission refusée. Entrez votre adresse à la main.',dGpsNA:'Position indisponible. Entrez votre adresse à la main.',dGpsTO:'Délai dépassé. Réessayez ou entrez votre adresse à la main.',dGpsHttps:'La position exige une connexion sécurisée (https). Entrez votre adresse à la main.',foundQ:'Adresse repérée: {a}. Est-ce la bonne adresse ?',foundOk:'Adresse confirmée: {a}.',foundGps:"Position détectée. Vérifiez ou entrez votre adresse complète, puis confirmez.",lConf:'confirmée par le client',lCheck:'à vérifier',lLinkA:"Carte de l'adresse",lLinkG:'Position actuelle (GPS), carte',dWait:'Calcul de la distance en cours. Réessayez dans un instant.',tpend:'À confirmer',tpendNote:'Déplacement non inclus: nous le confirmons manuellement avec votre adresse.',tpendMsg:'à confirmer manuellement',estP:'TOTAL ESTIMÉ (sans le déplacement)',dGps:'Position refusée ou indisponible. Entrez votre adresse.',dMan:'Distance ajustée à la main.',dNeed:"Entrez d'abord l'adresse du rendez-vous.",kmRoute:'ligne droite + 20 %',kmMan:'estimée à la main',bad:'Indiquez votre nom et l\'adresse du rendez-vous.',nosvc:'Choisissez au moins un service pour chaque véhicule.',
+      times:['Peu importe','Matin (dès 7 h)','Après-midi','Fin de journée (jusqu\'à 19 h)'],mail:'Demande de rendez-vous',timeTxt:['','le matin','en après-midi','en fin de journée']},
+    en:{veh:'Vehicle',cat:'Category',desc:'Model (optional)',rm:'Remove',add:'Add a vehicle',max:'Maximum of 50 vehicles per request.',qty:'Quantity',
+      swap:'Swap of 4 tires already mounted on wheels',mount:'Mounting of 4 new tires on your wheels (balancing included)',bal:'Balancing of all 4 wheels',rf:'Run-flat or low-profile tires (45 and under)',
+      plug:'Puncture plug repair, per tire',valve:'New valve, each',tp:'TPMS sensor, each',sys:'Complete TPMS system',
+      tp_install:'TPMS sensor, installation without programming',tp_program:'TPMS sensor, programming only',tp_both:'TPMS sensor, installation and programming',tp_none:'No sensor',
+      plan:'Annual plan: two seasons (winter + summer)',planHint:'Two visits: winter tires in the fall, summer tires in the spring. 10% off the tire swap or mounting (balancing and run-flat included) on both visits. Travel is charged on each visit. Cannot be combined: the best discount applies.',planOff:'Choose the tire swap or the mounting of new tires.',plan2:'Annual plan — 2nd visit (next season)',planDisc:'Annual plan discount (10%), 2 visits',planBest:'Additional vehicle discount kept: better than the annual plan.',perVisit:'per visit',s1:'Season 1 — this visit',s2:'Season 2 — next visit',s2d:'same service, travel included',s12:'Total for both seasons',est2:'ESTIMATED TOTAL, 2 SEASONS',estP2:'ESTIMATED TOTAL, 2 SEASONS (travel not included)',netvP:'Vehicle total (2 seasons)',v2:'Second visit to be scheduled next season.',
+      rf1:'With the tire swap or the mounting of new tires.',zoneBad:'This address is more than 100 km from our starting point, outside our service area. Fleets of more than 10 vehicles are an exception: add your vehicles or contact us.',zoneFleet:'Fleet of more than 10 vehicles: address beyond 100 km, area and travel confirmed by us.',zoneFleetMsg:'Fleet of more than 10 vehicles, address over 100 km: area to be confirmed',dayBad:'We serve Monday to Saturday, 7 a.m. to 7 p.m. Choose another date (not Sunday).',qtyL:'Number of identical vehicles',qtyH:'Same service for each (max. 50 vehicles in total).',vehs:'Vehicles',each:'each',cpnRow:'Promo code',cpnExp:'This code has expired.',refL:'Referred by',cpnOk:'Code {c} applied: discount on services (travel excluded).',cpnBad:'Code not recognized. Check the spelling or send it with your request: we will validate it.',cpnEmpty:'Enter a code.',cpnMsg:'Promo code or gift card',cpnPend:'to be validated by us',grpVeh:'Vehicle',grpMain:'Main service (choose one)',grpAdd:'Add-ons',blkSvc:'Services',blkAddr:'Address and travel',dflt:'Default distance: 8 km, an estimate you can adjust. Your address has not been validated yet.',barTot:'Estimated total',barGo:'Request an appointment',demoT:'Demo mode: fictitious contact details. No message was sent; you can copy the summary.',demoB:'demo',ex1:'Choose the tire swap OR the mounting of new tires, not both.',inc1:'Included in the mounting of new tires.',
+      inc2:'Included in the complete TPMS system.',onreq:'Price on request',onreqS:'On request',sub:'Vehicle subtotal',
+      travel:'Travel',tdet:'base + {km} km × $1.50',second:'Additional vehicle discount (10%)',fleet:'Fleet discount (15%)',total:'Total',none:'Choose at least one service for this vehicle.',
+      onreqnote:'Price on request, not included in the total: ',
+      nm:'Name',svc:'Services',addr:'Address',date:'Preferred date',notes:'Notes',hello:'Hello Pneu Privilège, I would like to request an appointment.',
+      oneTrip:'one travel fee for all vehicles',tbd:'to be discussed',netv:'Vehicle total',est:'ESTIMATED TOTAL',taxes:'plus taxes if applicable',
+      okc:'Summary copied.',dCalc:'Calculating…',dOk:'Estimated distance (straight line + 20%) from our base: {km} km.',dNf:'Address not found: travel will be confirmed manually. You can add the street and city, or adjust the distance by hand.',dErr:'Calculation unavailable right now: travel will be confirmed manually. You can also adjust the distance by hand.',dStale:'Address changed: the distance will be recalculated.',dPost:'Invalid postal code (example: H1V 3R2).',dGpsDenied:'Permission denied. Please enter your address by hand.',dGpsNA:'Location unavailable. Please enter your address by hand.',dGpsTO:'Timed out. Try again or enter your address by hand.',dGpsHttps:'Location requires a secure (https) connection. Please enter your address by hand.',foundQ:'Address found: {a}. Is this the right address?',foundOk:'Address confirmed: {a}.',foundGps:'Location detected. Check or enter your full address, then confirm.',lConf:'confirmed by the customer',lCheck:'to be verified',lLinkA:'Address map',lLinkG:'Current location (GPS), map',dWait:'Distance calculation in progress. Please try again in a moment.',tpend:'To be confirmed',tpendNote:'Travel not included: we confirm it manually with your address.',tpendMsg:'to be confirmed manually',estP:'ESTIMATED TOTAL (travel not included)',dGps:'Location denied or unavailable. Please enter your address.',dMan:'Distance adjusted by hand.',dNeed:'Enter the appointment address first.',kmRoute:'straight line + 20%',kmMan:'estimated by hand',bad:'Please enter your name and the appointment address.',nosvc:'Choose at least one service for each vehicle.',
+      times:['Any time','Morning (from 7 a.m.)','Afternoon','Late afternoon (until 7 p.m.)'],mail:'Appointment request',timeTxt:['','morning','afternoon','late afternoon']}
+  };
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function clean(v){return String(v||'').replace(/[\u0000-\u001F\u007F]/g,' ').replace(/\s+/g,' ').trim()}
+  function money(c,l){var s=(Math.abs(c)/100).toFixed(2);return l==='fr'?(c<0?'−':'')+s.replace('.',',')+' $':(c<0?'−$':'$')+s}
+  function clampQ(n,max){n=parseInt(n,10);return isNaN(n)?1:Math.max(1,Math.min(max,n))}
+
+  var coupon=null,pendingCode='',nextId=1,vehicles=[],km=8,kmSrc='manual',dstat=null,busy=false,pending=false,lastAddr='',loc=null,confirmed=false;
+  /* Point de départ: repère public dans le secteur du Village olympique (Montréal), arrondi à 0,01° (environ 1 km). Ce n'est ni une adresse ni des coordonnées exactes. */
+  var ORIGIN={lat:45.57,lon:-73.55};
+  function newVeh(){return{id:nextId++,cat:'car',desc:'',swap:true,mount:false,bal:false,rf:false,plan:false,qty:1,plug:false,plugQ:1,valve:false,valveQ:1,tp:'',tpQ:1,sys:false}}
+  /* Règles de compatibilité: appliquées à chaque changement, jamais de double facturation. */
+  function norm(v){
+    if(v.mount){v.swap=false;v.bal=false}
+    if(!v.swap&&!v.mount){v.plan=false;v.rf=false}
+    if(v.sys){v.tp='';v.valve=false}
+    v.qty=clampQ(v.qty,MAXV);v.plugQ=clampQ(v.plugQ,MAXQ.plug);v.valveQ=clampQ(v.valveQ,MAXQ.valve);v.tpQ=clampQ(v.tpQ,MAXQ.tp);
+    return v;
+  }
+  function items(v){var c=v.cat,a=[];
+    if(v.swap)a.push({k:'swap',q:1,c:P.swap[c],s:true});
+    if(v.mount)a.push({k:'mount',q:1,c:P.mount[c],s:true});
+    if(v.bal)a.push({k:'bal',q:1,c:P.bal[c],s:true});
+    if(v.rf)a.push({k:'rf',q:1,c:P.rf,s:true});
+    if(v.plug)a.push({k:'plug',q:v.plugQ,c:P.plug*v.plugQ});
+    if(v.valve)a.push({k:'valve',q:v.valveQ,c:P.valve*v.valveQ});
+    if(v.tp)a.push({k:'tp_'+v.tp,q:v.tpQ,c:P.tp[v.tp]*v.tpQ});
+    if(v.sys)a.push({k:'sys',q:1,c:null});
+    return a}
+  /* Calcul pur: sous-totaux par véhicule, rabais, déplacement (une seule fois) et total. */
+  function calc(st){
+    var pend=!!st.pending;
+    var exp=[];st.vehicles.forEach(function(v){var n=Math.max(1,Math.min(MAXV,parseInt(v.qty,10)||1));for(var k=0;k<n;k++)exp.push(v)});
+    var rows=exp.map(function(v,i){var it=items(v),sub=0;it.forEach(function(x){if(x.c!=null)sub+=x.c});var S=0;if(v.plan&&(v.swap||v.mount))it.forEach(function(x){if(x.s&&x.c!=null)S+=x.c});return{v:v,i:i,items:it,sub:sub,S:S,disc:0,kind:'',d1:0,d2:0}});
+    var priced=rows.filter(function(r){return r.sub>0});
+    if(priced.length>=P.fleetMin){priced.forEach(function(r){r.disc=Math.round(r.sub*P.fleet/100);r.kind='fleet'})}
+    else if(priced.length>=2){
+      var top=priced[0];priced.forEach(function(r){if(r.sub>top.sub)top=r});
+      priced.forEach(function(r){if(r!==top){r.disc=Math.round(r.sub*P.second/100);r.kind='second'}});
+    }
+    var kmr=Math.round((st.km||0)*10)/10,travel=pend?null:P.base+Math.round(kmr*P.rate),net=0;
+    /* Plan annuel: 10 % sur les services de saison des deux visites; non cumulable avec les rabais multi-véhicules (le plus avantageux s'applique). */
+    var s1=0,s2=0,hasPlan=false;
+    rows.forEach(function(r){
+      if(r.S>0){
+        hasPlan=true;var pd=Math.round(r.S*2*P.plan/100);
+        if(pd>r.disc){r.kind='plan';r.disc=pd;r.d1=Math.round(pd/2);r.d2=pd-r.d1}
+        else{r.d1=r.disc;r.d2=0;r.planLost=true}
+      }else r.d1=r.disc;
+      r.net1=r.sub-r.d1;r.net2=r.S>0?r.S-r.d2:0;r.net=r.net1+r.net2;s1+=r.net1;s2+=r.net2;
+    });
+    var c1=0,c2=0,cp=st.coupon||null;
+    if(cp){if(cp.pct){c1=Math.round(s1*cp.pct/100);c2=hasPlan?Math.round(s2*cp.pct/100):0}else if(cp.amt){c1=Math.min(cp.amt,s1);c2=hasPlan?Math.min(cp.amt-c1,s2):0}}
+    var t1=s1-c1+(travel||0),t2=hasPlan?s2-c2+(travel||0):0;
+    return{coupon:cp?{code:cp.code,c1:c1,c2:c2,c:c1+c2}:null,rows:rows,kmr:kmr,travel:travel,pending:pend,services:s1+s2,hasPlan:hasPlan,total1:t1,total2:t2,total:t1+t2,
+      onreq:rows.filter(function(r){return r.items.some(function(x){return x.c==null})}).map(function(r){return r.i+1})};
+  }
+  /* Regroupe les véhicules identiques (même carte, quantité n) en une seule ligne multipliée. */
+  function groupRows(rows){
+    var g=[];rows.forEach(function(r){var l=g[g.length-1];
+      if(l&&l.v===r.v){l.rows.push(r);l.n++;l.last=r.i;l.sub+=r.sub;l.S+=r.S;l.disc+=r.disc;l.net+=r.net;if(r.disc)l.kind=r.kind;if(r.planLost)l.planLost=true}
+      else g.push({v:r.v,i:r.i,first:r.i,last:r.i,n:1,rows:[r],items:r.items,unit:r.sub,sub:r.sub,S:r.S,disc:r.disc,kind:r.disc?r.kind:'',net:r.net,planLost:!!r.planLost})});
+    return g}
+  function vname(r,l){if(r.n>1){var t=TX[l];return t.vehs+' '+(r.first+1)+'–'+(r.last+1)+' (×'+r.n+') — '+CAT[r.v.cat][l]+(clean(r.v.desc)?' ('+clean(r.v.desc)+')':'')}
+    var t=TX[l];return t.veh+' '+(r.i+1)+' — '+CAT[r.v.cat][l]+(clean(r.v.desc)?' ('+clean(r.v.desc)+')':'')}
+  function iname(x,l){var t=TX[l];return(x.q>1?x.q+' × ':'')+t[x.k]}
+
+  /* ---------- Constructeur de véhicules ---------- */
+  function optRow(v,l,k,opts){
+    var t=TX[l],id='o-'+v.id+'-'+k;
+    var price=opts.priceTxt?'<span class="pr">'+opts.priceTxt+'</span>':opts.price!=null?'<span class="pr">'+(opts.price===-1?t.onreqS:money(opts.price,l))+'</span>':'<span class="pr"></span>';
+    var inp='<input type="checkbox" id="'+id+'" data-v="'+v.id+'" data-k="'+k+'"'+(v[k]?' checked':'')+(opts.off?' disabled':'')+'>';
+    var sub='';
+    if(opts.qty&&v[k]){sub='<div class="sub2"><label for="'+id+'q">'+t.qty+'</label><input type="number" id="'+id+'q" data-v="'+v.id+'" data-k="'+k+'Q" min="1" max="'+opts.qty+'" value="'+v[k+'Q']+'" inputmode="numeric"></div>'}
+    return '<div class="opt'+(opts.off?' off':'')+'"><label class="chk" for="'+id+'">'+inp+'<span>'+t[k]+(opts.hint?'<span class="hint">'+opts.hint+'</span>':'')+'</span></label>'+price+sub+'</div>';
+  }
+  function cardHTML(v,idx,l){
+    var t=TX[l],c=v.cat;
+    var cats=Object.keys(CAT).map(function(k){return'<option value="'+k+'"'+(k===c?' selected':'')+'>'+CAT[k][l]+'</option>'}).join('');
+    var tpOpts=[['',t.tp_none],['install',t.tp_install+' — '+money(P.tp.install,l)],['program',t.tp_program+' — '+money(P.tp.program,l)],['both',t.tp_both+' — '+money(P.tp.both,l)]]
+      .map(function(o){return'<option value="'+o[0]+'"'+(o[0]===v.tp?' selected':'')+'>'+o[1]+'</option>'}).join('');
+    var tpOff=v.sys;
+    var tpRow='<div class="opt'+(tpOff?' off':'')+'"><label class="chk" for="o-'+v.id+'-tp"><span style="width:24px;flex:none"></span><span>'+t.tp+(tpOff?'<span class="hint">'+t.inc2+'</span>':'')+'</span></label><span class="pr"></span>'+
+      '<div class="sub2"><select id="o-'+v.id+'-tp" data-v="'+v.id+'" data-k="tp"'+(tpOff?' disabled':'')+'>'+tpOpts+'</select>'+
+      (v.tp?'<label for="o-'+v.id+'-tpq">'+t.qty+'</label><input type="number" id="o-'+v.id+'-tpq" data-v="'+v.id+'" data-k="tpQ" min="1" max="'+MAXQ.tp+'" value="'+v.tpQ+'" inputmode="numeric">':'')+'</div></div>';
+    return '<fieldset class="veh" data-card="'+v.id+'"><legend><span>'+t.veh+' '+(idx+1)+'</span>'+
+      (vehicles.length>1?'<button type="button" class="rm" data-act="rm" data-v="'+v.id+'" aria-label="'+t.rm+' '+t.veh+' '+(idx+1)+'">'+t.rm+'</button>':'')+'</legend>'+
+      '<p class="grp"><b>'+t.grpVeh+'</b></p><div class="two"><label class="f" for="c-'+v.id+'">'+t.cat+'<select id="c-'+v.id+'" data-v="'+v.id+'" data-k="cat">'+cats+'</select></label>'+
+      '<label class="f" for="d-'+v.id+'">'+t.desc+'<input type="text" id="d-'+v.id+'" data-v="'+v.id+'" data-k="desc" maxlength="40" value="'+esc(v.desc)+'"></label></div>'+
+      '<p class="grp"><b>'+t.blkSvc+'</b> — '+t.grpMain+'</p><div class="opts">'+
+        optRow(v,l,'swap',{price:P.swap[c],hint:t.ex1})+
+        optRow(v,l,'mount',{price:P.mount[c]})+
+        '</div><p class="grp"><b>'+t.grpAdd+'</b></p><div class="opts">'+
+        optRow(v,l,'bal',{price:P.bal[c],off:v.mount,hint:v.mount?t.inc1:''})+
+        optRow(v,l,'rf',{price:P.rf,off:!v.swap&&!v.mount,hint:(!v.swap&&!v.mount)?t.rf1:''})+
+        optRow(v,l,'plan',{priceTxt:'−10 %',off:!v.swap&&!v.mount,hint:(!v.swap&&!v.mount)?t.planOff:t.planHint})+
+        optRow(v,l,'plug',{price:P.plug,qty:MAXQ.plug})+
+        optRow(v,l,'valve',{price:P.valve,qty:MAXQ.valve,off:v.sys,hint:v.sys?t.inc2:''})+
+        tpRow+
+        optRow(v,l,'sys',{price:-1})+
+      '</div>'+
+      '<div class="qty"><label class="f" for="qty-'+v.id+'">'+t.qtyL+'<input type="number" id="qty-'+v.id+'" data-v="'+v.id+'" data-k="qty" min="1" max="'+Math.max(1,MAXV-(totalV()-v.qty))+'" value="'+v.qty+'" inputmode="numeric"></label><p class="hint">'+t.qtyH+'</p></div>'+
+      '<p class="vsub"><span>'+t.netv+'</span><b data-sub="'+v.id+'"></b></p></fieldset>';
+  }
+  function renderBuilder(){
+    var l=lang(),a=document.activeElement,keep=a&&a.dataset&&a.dataset.v?{v:a.dataset.v,k:a.dataset.k,act:a.dataset.act}:null;
+    $('veh').innerHTML=vehicles.map(function(v,i){return cardHTML(v,i,l)}).join('');
+    $('addveh').textContent='+ '+TX[l].add;
+    $('addveh').disabled=totalV()>=MAXV;
+    $('addhint').textContent=totalV()>=MAXV?TX[l].max:'';
+    if(keep&&!keep.act){var el=document.querySelector('[data-v="'+keep.v+'"][data-k="'+keep.k+'"]');if(el&&!el.disabled)el.focus()}
+  }
+  /* ---------- Billet d'estimation et message ---------- */
+  function renderTicket(){
+    var l=lang(),t=TX[l],r=calc({vehicles:vehicles,km:km,pending:pending,coupon:coupon}),h='';
+    groupRows(r.rows).forEach(function(x){
+      h+='<tr><td class="vh" colspan="2">'+esc(vname(x,l))+'</td></tr>';
+      if(!x.items.length)h+='<tr><td colspan="2"><span class="d">'+t.none+'</span></td></tr>';
+      x.items.forEach(function(i){h+='<tr><td>'+esc(iname(i,l))+(x.n>1&&i.c!=null?'<span class="d">'+x.n+' × '+money(i.c,l)+'</span>':'')+'</td><td>'+(i.c==null?t.onreqS:money(i.c*x.n,l))+'</td></tr>'});
+      if(x.items.length){
+        h+='<tr class="st"><td>'+t.sub+'</td><td>'+money(x.sub,l)+'</td></tr>';
+        if(x.S>0)h+='<tr><td>'+t.plan2+'</td><td>'+money(x.S,l)+'</td></tr>';
+        if(x.disc)h+='<tr class="disc"><td>'+(x.kind==='plan'?t.planDisc:x.kind==='fleet'?t.fleet:t.second)+'</td><td>'+money(-x.disc,l)+'</td></tr>';
+        if(x.planLost)h+='<tr class="req2"><td colspan="2">'+t.planBest+'</td></tr>';
+      }
+      var sb=document.querySelector('[data-sub="'+x.v.id+'"]');if(sb)sb.textContent=money(x.net,l);
+    });
+    if(r.coupon&&r.coupon.c>0)h+='<tr class="disc"><td>'+t.cpnRow+' ('+esc(r.coupon.code)+')</td><td>'+money(-r.coupon.c,l)+'</td></tr>';
+    var kmTxt=String(r.kmr).replace('.',l==='fr'?',':'.');
+    var tl=t.travel+(r.hasPlan?' ('+t.perVisit+')':'');
+    if(r.pending)h+='<tr><td>'+tl+'<span class="d">'+t.tpendNote+'</span></td><td>'+t.tpend+'</td></tr>';
+    else h+='<tr><td>'+tl+'<span class="d">'+(l==='fr'?'10,00 $ ':'$10.00 ')+t.tdet.replace('{km}',kmTxt)+'</span></td><td>'+money(r.travel,l)+'</td></tr>';
+    if(r.hasPlan){
+      h+='<tr class="st"><td>'+t.s1+'</td><td>'+money(r.total1,l)+'</td></tr>';
+      h+='<tr class="st"><td>'+t.s2+'<span class="d">'+t.s2d+'</span></td><td>'+money(r.total2,l)+'</td></tr>';
+      h+='<tr class="total"><td>'+t.s12+'</td><td>'+money(r.total,l)+'</td></tr>';
+    }else h+='<tr class="total"><td>'+t.total+'</td><td>'+money(r.total,l)+'</td></tr>';
+    if(r.onreq.length)h+='<tr class="req2"><td colspan="2">'+t.onreqnote+r.onreq.map(function(n){return t.veh+' '+n}).join(', ')+'</td></tr>';
+    $('qrows').innerHTML=h;
+    $('kmv').textContent=$('kmv2').textContent=kmTxt;
+    $('kmmax').textContent=$('km').max;
+    $('dist-status').textContent=dstat?t[dstat[0]].replace('{km}',dstat[1]!=null?String(dstat[1]).replace('.',l==='fr'?',':'.'):''):'';
+    var zs=zoneState(),zw=$('zone-warn');if(zw){zw.textContent=!zs.over?'':(zs.fleet?t.zoneFleet:t.zoneBad);zw.hidden=!zw.textContent;zw.className='zone '+(zs.ok?'info':'bad')}
+    var dd=$('dist-default');if(dd){dd.textContent=(kmSrc==='route'||dstat)?'':t.dflt;dd.hidden=!dd.textContent}
+    var bt=$('bar-total');if(bt)bt.textContent=r.pending?money(r.total,l)+' +':money(r.total,l);
+    var bl=$('bar-lbl');if(bl)bl.textContent=t.barTot;var bg=$('bar-go');if(bg)bg.textContent=t.barGo;
+    window.PP_LAST=r;
+  }
+  function buildMessage(l){
+    var t=TX[l],r=calc({vehicles:vehicles,km:km,pending:pending,coupon:coupon}),o=[];
+    var tm=parseInt($('r-time').value,10)||0,d=$('r-date').value;
+    o.push(t.hello,'');
+    o.push(t.nm+': '+clean($('r-name').value));
+    o.push(t.addr+': '+fullAddr()+' ('+(confirmed?t.lConf:t.lCheck)+')');
+    if(loc&&(loc.src==='gps'||fullAddr()===lastAddr))o.push((loc.src==='gps'?t.lLinkG:t.lLinkA)+': https://www.google.com/maps/search/?api=1&query='+loc.lat.toFixed(5)+','+loc.lon.toFixed(5));
+    o.push(t.oneTrip.charAt(0).toUpperCase()+t.oneTrip.slice(1)+'.');
+    o.push(t.date+': '+(d||t.tbd)+(tm?', '+t.timeTxt[tm]:''));
+    groupRows(r.rows).forEach(function(x){
+      o.push('','== '+vname(x,l).toUpperCase()+' ==');
+      x.items.forEach(function(i){o.push('- '+iname(i,l)+(x.n>1&&i.c!=null?' ('+x.n+' × '+money(i.c,l)+')':'')+': '+(i.c==null?t.onreq:money(i.c*x.n,l)))});
+      o.push(t.sub+': '+money(x.sub,l));
+      if(x.S>0)o.push('- '+t.plan2+': '+money(x.S,l));
+      if(x.disc)o.push((x.kind==='plan'?t.planDisc:x.kind==='fleet'?t.fleet:t.second)+': '+money(-x.disc,l));
+      if(x.disc||x.S>0)o.push((x.S>0?t.netvP:t.netv)+': '+money(x.net,l));
+    });
+    var kmTxt=String(r.kmr).replace('.',l==='fr'?',':'.');
+    if(zoneState().over&&zoneState().fleet)o.push('',t.zoneFleetMsg);
+    if(r.coupon&&r.coupon.c>0)o.push('',t.cpnRow+' ('+r.coupon.code+'): '+money(-r.coupon.c,l));
+    else if(pendingCode)o.push('',t.cpnMsg+': '+pendingCode+' ('+t.cpnPend+')');
+    var pv=r.hasPlan?' / '+t.perVisit:'';
+    if(r.pending)o.push('',t.travel+' ('+t.oneTrip+'): '+t.tpendMsg);
+    else o.push('',t.travel+' ('+kmTxt+' km '+(kmSrc==='route'?t.kmRoute:t.kmMan)+', '+t.oneTrip+pv+'): '+money(r.travel,l));
+    if(r.hasPlan){o.push(t.s1+': '+money(r.total1,l)),o.push(t.s2+': '+money(r.total2,l)),o.push(t.v2)}
+    o.push((r.pending?(r.hasPlan?t.estP2:t.estP):(r.hasPlan?t.est2:t.est))+': '+money(r.total,l)+' ('+t.taxes+')');
+    if(r.onreq.length)o.push(t.onreqnote+r.onreq.map(function(n){return t.veh+' '+n}).join(', '));
+    var rf=clean($('r-ref').value),rp=clean($('r-refphone').value);if(rf||rp)o.push('',t.refL+': '+[rf,rp].filter(Boolean).join(' — '));
+    var n=clean($('r-notes').value);if(n)o.push('',t.notes+': '+n);
+    return o.join('\n');
+  }
+  var NUM=(document.querySelector('a[href^="https://wa.me/"]').getAttribute('href').match(/wa\.me\/(\d+)/)||[])[1];
+  var EMAIL=(document.querySelector('a[href^="mailto:"]').getAttribute('href')||'').replace('mailto:','');
+  function zoneState(){var over=!pending&&km>ZONE_KM,fleet=totalV()>FLEET_ZONE;return{over:over,fleet:fleet,ok:!over||fleet}}
+  function isSunday(){var d=$('r-date').value;if(!d)return false;var p=d.split('-');return new Date(+p[0],+p[1]-1,+p[2]).getDay()===0}
+  function ready(){
+    var okForm=clean($('r-name').value).length>1&&clean($('r-addr').value).length>3;
+    var okSvc=vehicles.every(function(v){return items(v).length>0});
+    var okZone=zoneState().ok,okDay=!isSunday();
+    return{form:okForm,svc:okSvc,zone:okZone,day:okDay,all:okForm&&okSvc&&okZone&&okDay};
+  }
+  function renderForm(){
+    var l=lang(),t=TX[l],sel=$('r-time'),v=sel.value||'0';
+    if(sel.options.length!==4){sel.innerHTML='';[0,1,2,3].forEach(function(i){var o=document.createElement('option');o.value=i;sel.appendChild(o)})}
+    [].forEach.call(sel.options,function(o,i){o.textContent=t.times[i]});sel.value=v;
+    var msg=buildMessage(l),ok=ready().all?'1':'';
+    $('r-wa').setAttribute('href','https://wa.me/'+NUM+'?text='+encodeURIComponent(msg));
+    $('r-mail').setAttribute('href','mailto:'+EMAIL+'?subject='+encodeURIComponent(t.mail)+'&body='+encodeURIComponent(msg));
+    $('r-wa').dataset.ok=ok;$('r-mail').dataset.ok=ok;
+    if(ok)$('r-status').textContent='';
+    var dt=$('r-date');if(!isSunday()){dt.classList.remove('err');dt.removeAttribute('aria-invalid')}
+    window.PP_MSG=msg;
+  }
+  function renderAll(){renderBuilder();renderTicket();renderForm();renderConfirm()}
+  function update(){syncQty();renderTicket();renderForm()}
+
+  /* ---------- Événements ---------- */
+  function totalV(){return vehicles.reduce(function(a,v){return a+(parseInt(v.qty,10)||1)},0)}
+  function syncQty(){var T=totalV();vehicles.forEach(function(v){var el=$('qty-'+v.id);if(el)el.max=Math.max(1,MAXV-(T-(parseInt(v.qty,10)||1)))});var a=$('addveh');if(a)a.disabled=T>=MAXV}
+  function vehById(id){for(var i=0;i<vehicles.length;i++)if(String(vehicles[i].id)===String(id))return vehicles[i]}
+  var box=$('veh');
+  box.addEventListener('change',function(e){
+    var el=e.target,v=vehById(el.dataset.v),k=el.dataset.k;if(!v||!k)return;
+    if(k==='qty'){v.qty=clampQ(el.value,el.max);el.value=v.qty;update();return}
+    if(el.type==='checkbox'){
+      v[k]=el.checked;
+      if(k==='swap'&&el.checked)v.mount=false;
+      if(k==='mount'&&el.checked)v.swap=false;
+      if(k==='sys'&&el.checked){v.tp='';v.valve=false}
+    }else if(el.type==='number'){v[k]=el.value}
+    else if(k==='tp'){v.tp=el.value}else if(k==='cat'){v.cat=el.value}
+    norm(v);renderBuilder();update();
+  });
+  box.addEventListener('input',function(e){
+    var el=e.target,v=vehById(el.dataset.v),k=el.dataset.k;if(!v||!k)return;
+    if(el.type==='number'){if(el.value==='')return;v[k]=clampQ(el.value,el.max);update()}
+    else if(el.type==='text'){v.desc=el.value;update()}
+  });
+  box.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-act="rm"]');if(!b)return;
+    vehicles=vehicles.filter(function(v){return String(v.id)!==b.dataset.v});
+    renderBuilder();update();$('addveh').focus();
+  });
+  $('addveh').addEventListener('click',function(){
+    if(totalV()>=MAXV)return;
+    vehicles.push(newVeh());renderBuilder();update();
+    var cards=box.querySelectorAll('.veh');var last=cards[cards.length-1];var f=last&&last.querySelector('select');if(f)f.focus();
+  });
+  $('km').addEventListener('input',function(){km=parseFloat($('km').value)||0;kmSrc='manual';pending=false;dstat=['dMan',null];update()});
+  ['r-name','r-addr','r-post','r-date','r-time','r-notes','r-ref','r-refphone'].forEach(function(i){$(i).addEventListener('input',renderForm);$(i).addEventListener('change',renderForm)});
+  function guard(e){
+    var s=ready(),t=TX[lang()];
+    if(busy){e.preventDefault();$('r-status').textContent=t.dWait;return}
+    if(!s.all){e.preventDefault();$('r-status').textContent=!s.svc?t.nosvc:!s.zone?t.zoneBad:!s.day?t.dayBad:t.bad;['r-name','r-addr'].forEach(function(id){var el=$(id);if(el){var bad=!clean(el.value);el.classList.toggle('err',bad);if(bad)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid')}});
+      if(!s.svc){var f=box.querySelector('input[type=checkbox]');if(f)f.focus()}else if(!s.zone){$('r-addr').focus()}else if(!s.day){$('r-date').setAttribute('aria-invalid','true');$('r-date').classList.add('err');$('r-date').focus()}else($('r-name').value.length>1?$('r-addr'):$('r-name')).focus()}
+    else $('r-status').textContent='';
+  }
+  $('r-wa').addEventListener('click',guard);$('r-mail').addEventListener('click',guard);
+  $('r-copy').addEventListener('click',function(){
+    var txt=window.PP_MSG||'',done=function(){$('r-status').textContent=TX[lang()].okc};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,function(){});
+    else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(x){}document.body.removeChild(ta)}
+  });
+  var dd=new Date();$('r-date').min=dd.getFullYear()+'-'+('0'+(dd.getMonth()+1)).slice(-2)+'-'+('0'+dd.getDate()).slice(-2);
+
+
+  /* ---------- Distance en ligne droite + 20 % (adresse trouvée via OpenStreetMap Nominatim), déclenchée par un clic ---------- */
+  var cache={};
+  function getJSON(url){
+    var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},12000);
+    return fetch(url,{signal:ctl.signal,headers:{'Accept':'application/json'}}).then(function(r){clearTimeout(to);if(!r.ok)throw new Error('http '+r.status);return r.json()});
+  }
+  function inCanada(lat,lon){return isFinite(lat)&&isFinite(lon)&&lat>41&&lat<84&&lon>-142&&lon<-52}
+  function geocode(q){
+    var key=q.toLowerCase();if(cache[key])return Promise.resolve(cache[key]);
+    return getJSON('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=ca&viewbox=-74.3,45.9,-73.1,45.2&q='+encodeURIComponent(q)).then(function(a){
+      if(!Array.isArray(a)||!a.length)return null;
+      var lat=parseFloat(a[0].lat),lon=parseFloat(a[0].lon);if(!inCanada(lat,lon))return null;
+      return cache[key]={lat:lat,lon:lon,label:String(a[0].display_name||'').slice(0,200)};
+    });
+  }
+  /* Règle commerciale: distance en ligne droite (formule de haversine) jusqu'au client, majorée de 20 % pour les courbes. */
+  var CURVE=1.2;
+  function straight(lat,lon){
+    var R=6371.0088,rad=Math.PI/180,dLat=(lat-ORIGIN.lat)*rad,dLon=(lon-ORIGIN.lon)*rad;
+    var h=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(ORIGIN.lat*rad)*Math.cos(lat*rad)*Math.sin(dLon/2)*Math.sin(dLon/2);
+    var d=2*R*Math.asin(Math.min(1,Math.sqrt(h)))*CURVE;
+    if(!isFinite(d)||d>1000)return Promise.reject(new Error('far'));
+    return Promise.resolve(Math.round(d*10)/10);
+  }
+  function applyKm(v){
+    km=v;kmSrc='route';pending=false;var s=$('km');s.max=Math.max(100,Math.ceil(v));s.value=v;dstat=['dOk',v];update();
+  }
+  function setBusy(b){busy=b;$('dist-go').disabled=b;$('dist-gps').disabled=b;if(b){dstat=['dCalc',null];renderTicket()}if(typeof renderConfirm==='function')renderConfirm()}
+  var POST=/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/;
+  function postal(){var p=clean($('r-post').value).toUpperCase();if(!p)return'';if(!POST.test(p))return null;return p.replace(/[ -]/g,'').replace(/^(...)(...)$/,'$1 $2')}
+  function fullAddr(){var a=clean($('r-addr').value),p=postal();return a+(p?', '+p:'')}
+  function lookup(){
+    if(busy)return;var q=clean($('r-addr').value);
+    if(q.length<4){dstat=['dNeed',null];renderTicket();$('r-addr').focus();return}
+    if(postal()===null){dstat=['dPost',null];renderTicket();$('r-post').focus();return}
+    var full=fullAddr();
+    setBusy(true);lastAddr=full;loc=null;confirmed=false;
+    geocode(full).then(function(p){if(!p){pending=true;dstat=['dNf',null];return}loc={lat:p.lat,lon:p.lon,src:'addr',label:p.label};return straight(p.lat,p.lon).then(applyKm)})
+      .catch(function(){pending=true;dstat=['dErr',null]}).then(function(){setBusy(false);renderTicket();renderForm();renderConfirm()});
+  }
+  $('dist-go').addEventListener('click',lookup);
+  /* Calcul automatique quand l'adresse est validée (sortie du champ ou touche Entrée), jamais à chaque frappe. */
+  $('r-addr').addEventListener('change',function(){var q=fullAddr();if(clean($('r-addr').value).length>=4&&q!==lastAddr)lookup()});
+  $('r-post').addEventListener('change',function(){if(clean($('r-addr').value).length>=4&&fullAddr()!==lastAddr)lookup()});
+  function onAddrInput(){confirmed=confirmed&&fullAddr()===lastAddr;if(kmSrc==='route'){dstat=fullAddr()!==lastAddr?['dStale',null]:['dOk',km]}renderTicket();renderConfirm()}
+  $('r-addr').addEventListener('input',onAddrInput);$('r-post').addEventListener('input',onAddrInput);
+  /* Position actuelle: lecture unique (getCurrentPosition, jamais watchPosition), sur clic, sans stockage. */
+  $('dist-gps').addEventListener('click',function(){
+    if(busy)return;
+    if(!window.isSecureContext||!navigator.geolocation){dstat=[window.isSecureContext===false?'dGpsHttps':'dGpsNA',null];renderTicket();$('r-addr').focus();return}
+    setBusy(true);
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var lat=pos.coords.latitude,lon=pos.coords.longitude;
+      if(!inCanada(lat,lon)){dstat=['dGpsNA',null];setBusy(false);renderTicket();$('r-addr').focus();return}
+      loc={lat:lat,lon:lon,src:'gps',label:''};confirmed=false;lastAddr='';
+      straight(lat,lon).then(applyKm).catch(function(){pending=true;dstat=['dErr',null]}).then(function(){
+        setBusy(false);renderTicket();renderForm();renderConfirm();
+        if(!clean($('r-addr').value)){
+          getJSON('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&lat='+lat+'&lon='+lon).then(function(a){
+            if(a&&a.display_name&&loc&&loc.src==='gps'&&!clean($('r-addr').value)){
+              var ad=a.address||{},pc=ad.postcode||'';
+              $('r-addr').value=String(a.display_name).replace(/,?\s*[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d\s*,?/,', ').replace(/,\s*Canada\s*$/,'').slice(0,160);
+              if(pc&&POST.test(String(pc).trim())&&!clean($('r-post').value))$('r-post').value=String(pc).trim().toUpperCase();
+              loc.label=String(a.display_name).slice(0,200);lastAddr=fullAddr();renderForm();renderConfirm();
+            }
+          }).catch(function(){});
+        }
+      });
+    },function(err){
+      var c=err&&err.code;dstat=[c===1?'dGpsDenied':c===3?'dGpsTO':'dGpsNA',null];setBusy(false);renderTicket();
+      if(c===1||c===2||c===3)$('r-addr').focus();
+    },{enableHighAccuracy:false,timeout:15000,maximumAge:0});
+  });
+  /* Confirmation ou correction de l'adresse repérée */
+  function renderConfirm(){
+    var l=lang(),t=TX[l],box=$('addr-confirm');
+    if(!loc||busy){box.hidden=true;return}
+    var stale=fullAddr()!==lastAddr&&loc.src==='addr';
+    if(stale){box.hidden=true;return}
+    box.hidden=false;
+    var a=loc.label||fullAddr();
+    $('addr-found').textContent=loc.src==='gps'&&!loc.label?t.foundGps:(confirmed?t.foundOk:t.foundQ).replace('{a}',a);
+    $('addr-ok').style.display=confirmed?'none':'';
+    $('addr-ok').disabled=!clean($('r-addr').value);
+  }
+  $('addr-ok').addEventListener('click',function(){
+    if(!clean($('r-addr').value)){$('r-addr').focus();return}
+    confirmed=true;lastAddr=fullAddr();renderConfirm();renderForm();
+  });
+  $('addr-fix').addEventListener('click',function(){confirmed=false;renderConfirm();renderForm();$('r-addr').focus();$('r-addr').select&&$('r-addr').select()});
+
+  window.PP_TEST={calc:calc,straight:straight,P:P,newVeh:newVeh,norm:norm};
+
+  /* ---------- Code promo / carte-cadeau ----------
+     Site statique: les codes sont visibles dans cette page. Format: CODE:{pct:10} (pourcentage sur les services)
+     ou CODE:{amt:2500} (montant fixe en cents, carte-cadeau). À remplir avec les vrais codes. Le déplacement est exclu. */
+  var COUPONS=window.PP_CODES||{};
+  if(document.getElementById('testbar'))COUPONS.DEMO10={pct:10}; /* code de démonstration, actif seulement avec le bandeau de test */
+  function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  /* Retourne {pct,amt} actif aujourd'hui, ou null si expiré. steps = rabais cumulatifs, chacun avec sa propre date de fin. */
+  function activeDef(c){
+    var td=today();
+    if(c.until&&td>c.until)return null;
+    if(c.steps){var p=0;c.steps.forEach(function(x){if(!x.until||td<=x.until)p+=x.pct||0});return p>0?{pct:Math.min(p,c.max||100),amt:0}:null}
+    return{pct:c.pct||0,amt:c.amt||0};
+  }
+  function cpnMsg(k,c){var t=TX[lang()];return t[k].replace('{c}',c||'')}
+  function applyCoupon(){
+    var raw=($('cpn-code').value||'').toUpperCase().replace(/[^A-Z0-9_-]/g,''),st=$('cpn-status');
+    $('cpn-code').value=raw;
+    if(!raw){coupon=null;pendingCode='';st.textContent=cpnMsg('cpnEmpty');$('cpn-rm').hidden=true;update();return}
+    var c=COUPONS[raw],a=c?activeDef(c):null;
+    if(c&&!a){coupon=null;pendingCode='';st.textContent=cpnMsg('cpnExp');$('cpn-rm').hidden=true}
+    else if(c){coupon={code:raw,pct:a.pct,amt:a.amt};pendingCode='';st.textContent=cpnMsg('cpnOk',raw);$('cpn-rm').hidden=false}
+    else{coupon=null;pendingCode=raw;st.textContent=cpnMsg('cpnBad');$('cpn-rm').hidden=true}
+    update();
+  }
+  $('cpn-apply').addEventListener('click',applyCoupon);
+  $('cpn-code').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();applyCoupon()}});
+  $('cpn-rm').addEventListener('click',function(){coupon=null;pendingCode='';$('cpn-code').value='';$('cpn-status').textContent='';$('cpn-rm').hidden=true;update()});
+  vehicles=[newVeh()];
+  var saved=null;try{saved=localStorage.getItem('pp-lang')}catch(e){}
+  setLang(saved||((navigator.language||'fr').slice(0,2)==='en'?'en':'fr'));
+})();
+</script>
+<script>
+(function(){
+  var html=document.documentElement,$=function(i){return document.getElementById(i)};
+  function m(v,l){var s=v.toFixed(2);return l==='fr'?s.replace('.',',')+' $':'$'+s}
+  function r(){
+    var l=html.lang==='en'?'en':'fr',km=Math.max(0,+$('a-km').value||0),mn=Math.max(0,+$('a-min').value||0),h=Math.max(0,+$('a-h').value||0);
+    var f=km*.15,t=mn/60*h;
+    $('a-fuel').textContent=m(f,'fr');$('a-time').textContent=m(t,'fr');$('a-tot').textContent=m(f+t,'fr');
+    $('a-fuel2').textContent=m(f,'en');$('a-time2').textContent=m(t,'en');$('a-tot2').textContent=m(f+t,'en');
+  }
+  ['a-km','a-min','a-h'].forEach(function(i){$(i).addEventListener('input',r)});r();
+})();
+</script>
+<script>
+(function(){var b=document.getElementById('burger'),n=document.getElementById('mnav');if(!b||!n)return;
+function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+b.addEventListener('click',function(){set(!n.classList.contains('open'))});
+n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+document.addEventListener('click',function(e){if(!e.target.closest('header'))set(false)});
+window.addEventListener('resize',function(){if(window.innerWidth>=900)set(false)});
+})();
+</script>
+<script>
+/* Mode démo: actif tant que le bandeau de test est présent (coordonnées fictives). Aucun contact n'est déclenché. */
+(function(){
+  var bar=document.getElementById('testbar');if(!bar)return;
+  var L=function(){return document.documentElement.lang==='en'?'en':'fr'};
+  var MSG={fr:"Mode démo: coordonnées fictives. Aucun message n'a été envoyé; vous pouvez copier le résumé.",en:'Demo mode: fictitious contact details. No message was sent; you can copy the summary.'};
+  var sel='a[href^="tel:"],a[href^="mailto:"],a[href^="https://wa.me/"]';
+  document.querySelectorAll(sel).forEach(function(a){
+    var b=document.createElement('span');b.className='demo-badge';
+    b.innerHTML='<span class="fr">démo</span><span class="en">demo</span>';a.appendChild(b);a.setAttribute('data-demo','1');
+  });
+  var tt;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest(sel);if(!a)return;
+    e.preventDefault();
+    var t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}
+    t.textContent=MSG[L()];t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},5000);
+  },true);
+})();
+/* Barre mobile: se masque pendant la saisie (clavier ouvert). */
+(function(){
+  var f='input,select,textarea';
+  document.addEventListener('focusin',function(e){if(e.target.matches(f))document.body.classList.add('kbd')});
+  var kt;document.addEventListener('focusout',function(e){if(e.target.matches(f)){clearTimeout(kt);kt=setTimeout(function(){if(!document.activeElement||!document.activeElement.matches(f))document.body.classList.remove('kbd')},350)}});
+})();
+</script>
+<script>
+/* Réseaux sociaux: renseignez les adresses dans codes.js (PP_SOCIAL). Sans adresse, l'icône affiche « bientôt ». */
+(function(){
+  var S=window.PP_SOCIAL||{},tt;
+  var M={fr:'Cette page sera bientôt disponible.',en:'This page will be available soon.'};
+  document.querySelectorAll('a[data-social]').forEach(function(a){
+    var u=S[a.getAttribute('data-social')];
+    if(u&&/^https:\/\//.test(u)){a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.removeAttribute('data-soon')}
+    else a.setAttribute('data-soon','1');
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[data-soon]');if(!a)return;e.preventDefault();
+    var t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}
+    t.textContent=M[document.documentElement.lang==='en'?'en':'fr'];t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},3500);
+  });
+})();
+</script>
+<script>
+/* Club Privilège: prépare un message d'inscription WhatsApp. Aucune donnée n'est enregistrée par le site. */
+(function(){
+  var $=function(i){return document.getElementById(i)},html=document.documentElement;
+  var wa=document.querySelector('a[href^="https://wa.me/"]');var NUM=(wa&&wa.getAttribute('href').match(/wa\.me\/(\d+)/)||[])[1];
+  var T={fr:{h:'Bonjour Pneu Privilège, je veux rejoindre le Club Privilège.',nm:'Nom',ph:'Téléphone',veh:'Véhicule',sz:'Pneus',yes:'Oui',no:'Non',ok:'J\'accepte la conservation de mes renseignements pour ma fiche de services',rem:'J\'autorise les rappels de printemps et d\'automne par WhatsApp',bad:'Entrez votre nom et votre téléphone, et acceptez la conservation de votre fiche.',okc:'Message copié.'},
+         en:{h:'Hello Pneu Privilège, I would like to join Club Privilège.',nm:'Name',ph:'Phone',veh:'Vehicle',sz:'Tires',yes:'Yes',no:'No',ok:'I agree to the keeping of my information for my service record',rem:'I allow spring and fall reminders on WhatsApp',bad:'Enter your name and phone, and agree to the keeping of your record.',okc:'Message copied.'}};
+  function L(){return html.lang==='en'?'en':'fr'}
+  function c(v){return String(v||'').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,100)}
+  function msg(){var t=T[L()],o=[t.h,'',t.nm+': '+c($('cl-name').value),t.ph+': '+c($('cl-phone').value)];
+    if(c($('cl-veh').value))o.push(t.veh+': '+c($('cl-veh').value));if(c($('cl-size').value))o.push(t.sz+': '+c($('cl-size').value));
+    o.push('',t.ok+': '+(($('cl-ok').checked)?t.yes:t.no),t.rem+': '+(($('cl-rem').checked)?t.yes:t.no));return o.join('\n')}
+  function ok(){return c($('cl-name').value).length>1&&c($('cl-phone').value).replace(/\D/g,'').length>=10&&$('cl-ok').checked}
+  function sync(){var m=msg();$('cl-wa').setAttribute('href','https://wa.me/'+NUM+'?text='+encodeURIComponent(m));window.PP_CLUB_MSG=m;if(ok())$('cl-status').textContent=''}
+  ['cl-name','cl-phone','cl-veh','cl-size','cl-ok','cl-rem'].forEach(function(i){$(i).addEventListener('input',sync);$(i).addEventListener('change',sync)});
+  new MutationObserver(sync).observe(html,{attributes:true,attributeFilter:['lang']});
+  $('cl-wa').addEventListener('click',function(e){if(!ok()){e.preventDefault();$('cl-status').textContent=T[L()].bad;var f=!c($('cl-name').value)?'cl-name':(c($('cl-phone').value).replace(/\D/g,'').length<10?'cl-phone':'cl-ok');$(f).focus()}});
+  $('cl-copy').addEventListener('click',function(){var m=window.PP_CLUB_MSG||'',d=function(){$('cl-status').textContent=T[L()].okc};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(m).then(d,function(){});else{var ta=document.createElement('textarea');ta.value=m;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');d()}catch(x){}document.body.removeChild(ta)}});
+  sync();
+})();
+</script>
+<div class="ver" style="text-align:center;font-size:12px;color:var(--muted);padding:6px 0 0">v2026-12-21c</div>
+</body>
+</html>

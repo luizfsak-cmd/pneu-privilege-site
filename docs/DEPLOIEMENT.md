@@ -25,3 +25,7 @@ Si un domaine propre est ajouté, retirer `NEXT_PUBLIC_BASE_PATH` et mettre à j
 ## Passage en production réelle
 
 Retirer `testMode` et `demoMode`, renseigner les vrais contacts (voir `PENDANT-PROPRIETAIRE.md`), puis vérifier `robots.txt`, `sitemap.xml` et la balise `robots`.
+
+## Transition (temporaire)
+
+`index.html`, `codes.js` et `img/` sont gardés à la racine de `main` uniquement pour que l'ancien site reste en ligne tant que *Settings → Pages → Source* n'est pas sur **GitHub Actions**. Une fois la source changée et le nouveau site vérifié, ces trois éléments peuvent être supprimés.
