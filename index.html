@@ -319,11 +319,9 @@ select,input[type=number],input[type=text],input[type=date],textarea{border-colo
 .err{border-color:#ff8a80!important;box-shadow:0 0 0 2px #ff8a80}
 .errmsg{color:#ffb4ab;font-weight:600}
 .cpn{background:var(--graphite);border:1px solid var(--line);border-radius:4px;padding:18px;display:grid;gap:12px}
-.dup{border-top:1px dashed #444;padding-top:12px;display:grid;gap:8px}
-.dup .dl{font-weight:700;font-size:15px}
-.dup .dr{display:flex;gap:10px;align-items:center}
-.dup input{width:88px;flex:none}
-.dup .btn{min-height:48px;font-size:17px}
+.qty{border-top:1px dashed #444;padding-top:12px;display:grid;gap:6px}
+.qty input{max-width:120px}
+.qty .hint{margin:0;font-size:14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .refbox{border:1px solid var(--line);border-radius:4px;padding:14px;display:grid;gap:12px}
 .refbox legend{padding:0 6px}
@@ -720,7 +718,7 @@ details p{line-height:1.6}
       plug:'Réparation de crevaison (mèche), par pneu',valve:'Valve neuve, par unité',tp:'Capteur TPMS, par unité',sys:'Système TPMS complet',
       tp_install:'Capteur TPMS, installation sans programmation',tp_program:'Capteur TPMS, programmation seule',tp_both:'Capteur TPMS, installation et programmation',tp_none:'Aucun capteur',
       plan:'Plan annuel: deux saisons (hiver + été)',planHint:"Deux visites: pneus d'hiver à l'automne, pneus d'été au printemps. 10 % de rabais sur le changement ou le montage (équilibrage et run-flat inclus) des deux visites. Déplacement facturé à chaque visite. Non cumulable: le rabais le plus avantageux s'applique.",planOff:'Choisissez le changement de pneus ou le montage de pneus neufs.',plan2:'Plan annuel — 2e visite (saison suivante)',planDisc:'Rabais plan annuel (10 %), 2 visites',planBest:'Rabais véhicule supplémentaire retenu: plus avantageux que le plan annuel.',perVisit:'par visite',s1:'Saison 1 — cette visite',s2:'Saison 2 — visite suivante',s2d:'même service, déplacement inclus',s12:'Total des deux saisons',est2:'TOTAL ESTIMÉ, 2 SAISONS',estP2:'TOTAL ESTIMÉ, 2 SAISONS (sans le déplacement)',netvP:'Total du véhicule (2 saisons)',v2:'Deuxième visite à planifier à la saison suivante.',
-      rf1:'Avec le changement de pneus ou le montage de pneus neufs.',dupL:'Ajouter des véhicules identiques',dupN:'Nombre à ajouter',dupB:'Ajouter',dupOk:'{n} véhicule(s) identique(s) ajouté(s).',dupMax:'Maximum de 20 véhicules atteint.',cpnRow:'Code promo',cpnExp:'Ce code a expiré.',refL:'Recommandé par',cpnOk:'Code {c} appliqué: rabais sur les services (déplacement exclu).',cpnBad:'Code non reconnu. Vérifiez l\'orthographe ou envoyez-le avec votre demande: nous le validerons.',cpnEmpty:'Entrez un code.',cpnMsg:'Code promo ou carte-cadeau',cpnPend:'à valider par nous',grpVeh:'Véhicule',grpMain:'Service principal (un seul choix)',grpAdd:'Ajouts',blkSvc:'Services',blkAddr:'Adresse et déplacement',dflt:'Distance par défaut: 8 km, une estimation que vous pouvez ajuster. Votre adresse n\'est pas encore validée.',barTot:'Total estimé',barGo:'Demander un rendez-vous',demoT:'Mode démo: coordonnées fictives. Aucun message n\'a été envoyé; vous pouvez copier le résumé.',demoB:'démo',ex1:'Choisissez le changement de pneus OU le montage de pneus neufs, pas les deux.',inc1:'Inclus dans le montage de pneus neufs.',
+      rf1:'Avec le changement de pneus ou le montage de pneus neufs.',qtyL:'Nombre de véhicules identiques',qtyH:'Même service pour chacun (max. 20 véhicules au total).',vehs:'Véhicules',each:'chacun',cpnRow:'Code promo',cpnExp:'Ce code a expiré.',refL:'Recommandé par',cpnOk:'Code {c} appliqué: rabais sur les services (déplacement exclu).',cpnBad:'Code non reconnu. Vérifiez l\'orthographe ou envoyez-le avec votre demande: nous le validerons.',cpnEmpty:'Entrez un code.',cpnMsg:'Code promo ou carte-cadeau',cpnPend:'à valider par nous',grpVeh:'Véhicule',grpMain:'Service principal (un seul choix)',grpAdd:'Ajouts',blkSvc:'Services',blkAddr:'Adresse et déplacement',dflt:'Distance par défaut: 8 km, une estimation que vous pouvez ajuster. Votre adresse n\'est pas encore validée.',barTot:'Total estimé',barGo:'Demander un rendez-vous',demoT:'Mode démo: coordonnées fictives. Aucun message n\'a été envoyé; vous pouvez copier le résumé.',demoB:'démo',ex1:'Choisissez le changement de pneus OU le montage de pneus neufs, pas les deux.',inc1:'Inclus dans le montage de pneus neufs.',
       inc2:'Inclus dans le système TPMS complet.',onreq:'Prix sur demande',onreqS:'Sur demande',sub:'Sous-total du véhicule',
       travel:'Déplacement',tdet:'de base + {km} km × 1,50 $',second:'Rabais véhicule supplémentaire (10 %)',fleet:'Rabais flotte (15 %)',total:'Total',none:'Choisissez au moins un service pour ce véhicule.',
       onreqnote:'Prix sur demande, non inclus dans le total: ',
@@ -733,7 +731,7 @@ details p{line-height:1.6}
       plug:'Puncture plug repair, per tire',valve:'New valve, each',tp:'TPMS sensor, each',sys:'Complete TPMS system',
       tp_install:'TPMS sensor, installation without programming',tp_program:'TPMS sensor, programming only',tp_both:'TPMS sensor, installation and programming',tp_none:'No sensor',
       plan:'Annual plan: two seasons (winter + summer)',planHint:'Two visits: winter tires in the fall, summer tires in the spring. 10% off the tire swap or mounting (balancing and run-flat included) on both visits. Travel is charged on each visit. Cannot be combined: the best discount applies.',planOff:'Choose the tire swap or the mounting of new tires.',plan2:'Annual plan — 2nd visit (next season)',planDisc:'Annual plan discount (10%), 2 visits',planBest:'Additional vehicle discount kept: better than the annual plan.',perVisit:'per visit',s1:'Season 1 — this visit',s2:'Season 2 — next visit',s2d:'same service, travel included',s12:'Total for both seasons',est2:'ESTIMATED TOTAL, 2 SEASONS',estP2:'ESTIMATED TOTAL, 2 SEASONS (travel not included)',netvP:'Vehicle total (2 seasons)',v2:'Second visit to be scheduled next season.',
-      rf1:'With the tire swap or the mounting of new tires.',dupL:'Add identical vehicles',dupN:'Number to add',dupB:'Add',dupOk:'{n} identical vehicle(s) added.',dupMax:'Maximum of 20 vehicles reached.',cpnRow:'Promo code',cpnExp:'This code has expired.',refL:'Referred by',cpnOk:'Code {c} applied: discount on services (travel excluded).',cpnBad:'Code not recognized. Check the spelling or send it with your request: we will validate it.',cpnEmpty:'Enter a code.',cpnMsg:'Promo code or gift card',cpnPend:'to be validated by us',grpVeh:'Vehicle',grpMain:'Main service (choose one)',grpAdd:'Add-ons',blkSvc:'Services',blkAddr:'Address and travel',dflt:'Default distance: 8 km, an estimate you can adjust. Your address has not been validated yet.',barTot:'Estimated total',barGo:'Request an appointment',demoT:'Demo mode: fictitious contact details. No message was sent; you can copy the summary.',demoB:'demo',ex1:'Choose the tire swap OR the mounting of new tires, not both.',inc1:'Included in the mounting of new tires.',
+      rf1:'With the tire swap or the mounting of new tires.',qtyL:'Number of identical vehicles',qtyH:'Same service for each (max. 20 vehicles in total).',vehs:'Vehicles',each:'each',cpnRow:'Promo code',cpnExp:'This code has expired.',refL:'Referred by',cpnOk:'Code {c} applied: discount on services (travel excluded).',cpnBad:'Code not recognized. Check the spelling or send it with your request: we will validate it.',cpnEmpty:'Enter a code.',cpnMsg:'Promo code or gift card',cpnPend:'to be validated by us',grpVeh:'Vehicle',grpMain:'Main service (choose one)',grpAdd:'Add-ons',blkSvc:'Services',blkAddr:'Address and travel',dflt:'Default distance: 8 km, an estimate you can adjust. Your address has not been validated yet.',barTot:'Estimated total',barGo:'Request an appointment',demoT:'Demo mode: fictitious contact details. No message was sent; you can copy the summary.',demoB:'demo',ex1:'Choose the tire swap OR the mounting of new tires, not both.',inc1:'Included in the mounting of new tires.',
       inc2:'Included in the complete TPMS system.',onreq:'Price on request',onreqS:'On request',sub:'Vehicle subtotal',
       travel:'Travel',tdet:'base + {km} km × $1.50',second:'Additional vehicle discount (10%)',fleet:'Fleet discount (15%)',total:'Total',none:'Choose at least one service for this vehicle.',
       onreqnote:'Price on request, not included in the total: ',
@@ -750,13 +748,13 @@ details p{line-height:1.6}
   var coupon=null,pendingCode='',nextId=1,vehicles=[],km=8,kmSrc='manual',dstat=null,busy=false,pending=false,lastAddr='',loc=null,confirmed=false;
   /* Point de départ: repère public dans le secteur du Village olympique (Montréal), arrondi à 0,01° (environ 1 km). Ce n'est ni une adresse ni des coordonnées exactes. */
   var ORIGIN={lat:45.57,lon:-73.55};
-  function newVeh(){return{id:nextId++,cat:'car',desc:'',swap:true,mount:false,bal:false,rf:false,plan:false,plug:false,plugQ:1,valve:false,valveQ:1,tp:'',tpQ:1,sys:false}}
+  function newVeh(){return{id:nextId++,cat:'car',desc:'',swap:true,mount:false,bal:false,rf:false,plan:false,qty:1,plug:false,plugQ:1,valve:false,valveQ:1,tp:'',tpQ:1,sys:false}}
   /* Règles de compatibilité: appliquées à chaque changement, jamais de double facturation. */
   function norm(v){
     if(v.mount){v.swap=false;v.bal=false}
     if(!v.swap&&!v.mount){v.plan=false;v.rf=false}
     if(v.sys){v.tp='';v.valve=false}
-    v.plugQ=clampQ(v.plugQ,MAXQ.plug);v.valveQ=clampQ(v.valveQ,MAXQ.valve);v.tpQ=clampQ(v.tpQ,MAXQ.tp);
+    v.qty=clampQ(v.qty,MAXV);v.plugQ=clampQ(v.plugQ,MAXQ.plug);v.valveQ=clampQ(v.valveQ,MAXQ.valve);v.tpQ=clampQ(v.tpQ,MAXQ.tp);
     return v;
   }
   function items(v){var c=v.cat,a=[];
@@ -772,7 +770,8 @@ details p{line-height:1.6}
   /* Calcul pur: sous-totaux par véhicule, rabais, déplacement (une seule fois) et total. */
   function calc(st){
     var pend=!!st.pending;
-    var rows=st.vehicles.map(function(v,i){var it=items(v),sub=0;it.forEach(function(x){if(x.c!=null)sub+=x.c});var S=0;if(v.plan&&(v.swap||v.mount))it.forEach(function(x){if(x.s&&x.c!=null)S+=x.c});return{v:v,i:i,items:it,sub:sub,S:S,disc:0,kind:'',d1:0,d2:0}});
+    var exp=[];st.vehicles.forEach(function(v){var n=Math.max(1,Math.min(MAXV,parseInt(v.qty,10)||1));for(var k=0;k<n;k++)exp.push(v)});
+    var rows=exp.map(function(v,i){var it=items(v),sub=0;it.forEach(function(x){if(x.c!=null)sub+=x.c});var S=0;if(v.plan&&(v.swap||v.mount))it.forEach(function(x){if(x.s&&x.c!=null)S+=x.c});return{v:v,i:i,items:it,sub:sub,S:S,disc:0,kind:'',d1:0,d2:0}});
     var priced=rows.filter(function(r){return r.sub>0});
     if(priced.length>=P.fleetMin){priced.forEach(function(r){r.disc=Math.round(r.sub*P.fleet/100);r.kind='fleet'})}
     else if(priced.length>=2){
@@ -796,7 +795,14 @@ details p{line-height:1.6}
     return{coupon:cp?{code:cp.code,c1:c1,c2:c2,c:c1+c2}:null,rows:rows,kmr:kmr,travel:travel,pending:pend,services:s1+s2,hasPlan:hasPlan,total1:t1,total2:t2,total:t1+t2,
       onreq:rows.filter(function(r){return r.items.some(function(x){return x.c==null})}).map(function(r){return r.i+1})};
   }
-  function vname(r,l){var t=TX[l];return t.veh+' '+(r.i+1)+' — '+CAT[r.v.cat][l]+(clean(r.v.desc)?' ('+clean(r.v.desc)+')':'')}
+  /* Regroupe les véhicules identiques (même carte, quantité n) en une seule ligne multipliée. */
+  function groupRows(rows){
+    var g=[];rows.forEach(function(r){var l=g[g.length-1];
+      if(l&&l.v===r.v){l.rows.push(r);l.n++;l.last=r.i;l.sub+=r.sub;l.S+=r.S;l.disc+=r.disc;l.net+=r.net;if(r.disc)l.kind=r.kind;if(r.planLost)l.planLost=true}
+      else g.push({v:r.v,i:r.i,first:r.i,last:r.i,n:1,rows:[r],items:r.items,unit:r.sub,sub:r.sub,S:r.S,disc:r.disc,kind:r.disc?r.kind:'',net:r.net,planLost:!!r.planLost})});
+    return g}
+  function vname(r,l){if(r.n>1){var t=TX[l];return t.vehs+' '+(r.first+1)+'–'+(r.last+1)+' (×'+r.n+') — '+CAT[r.v.cat][l]+(clean(r.v.desc)?' ('+clean(r.v.desc)+')':'')}
+    var t=TX[l];return t.veh+' '+(r.i+1)+' — '+CAT[r.v.cat][l]+(clean(r.v.desc)?' ('+clean(r.v.desc)+')':'')}
   function iname(x,l){var t=TX[l];return(x.q>1?x.q+' × ':'')+t[x.k]}
 
   /* ---------- Constructeur de véhicules ---------- */
@@ -832,23 +838,25 @@ details p{line-height:1.6}
         optRow(v,l,'valve',{price:P.valve,qty:MAXQ.valve,off:v.sys,hint:v.sys?t.inc2:''})+
         tpRow+
         optRow(v,l,'sys',{price:-1})+
-      '</div><div class="dup"><span class="dl" id="dl-'+v.id+'">'+t.dupL+'</span><div class="dr"><label class="sr" for="dq-'+v.id+'">'+t.dupN+'</label><input type="number" id="dq-'+v.id+'" min="1" max="19" value="1" inputmode="numeric" aria-describedby="dl-'+v.id+'"><button type="button" class="btn line" data-act="dup" data-v="'+v.id+'">'+t.dupB+'</button></div></div><p class="vsub"><span>'+t.netv+'</span><b data-sub="'+v.id+'"></b></p></fieldset>';
+      '</div>'+
+      '<div class="qty"><label class="f" for="qty-'+v.id+'">'+t.qtyL+'<input type="number" id="qty-'+v.id+'" data-v="'+v.id+'" data-k="qty" min="1" max="'+Math.max(1,MAXV-(totalV()-v.qty))+'" value="'+v.qty+'" inputmode="numeric"></label><p class="hint">'+t.qtyH+'</p></div>'+
+      '<p class="vsub"><span>'+t.netv+'</span><b data-sub="'+v.id+'"></b></p></fieldset>';
   }
   function renderBuilder(){
     var l=lang(),a=document.activeElement,keep=a&&a.dataset&&a.dataset.v?{v:a.dataset.v,k:a.dataset.k,act:a.dataset.act}:null;
     $('veh').innerHTML=vehicles.map(function(v,i){return cardHTML(v,i,l)}).join('');
     $('addveh').textContent='+ '+TX[l].add;
-    $('addveh').disabled=vehicles.length>=MAXV;
-    $('addhint').textContent=vehicles.length>=MAXV?TX[l].max:'';
+    $('addveh').disabled=totalV()>=MAXV;
+    $('addhint').textContent=totalV()>=MAXV?TX[l].max:'';
     if(keep&&!keep.act){var el=document.querySelector('[data-v="'+keep.v+'"][data-k="'+keep.k+'"]');if(el&&!el.disabled)el.focus()}
   }
   /* ---------- Billet d'estimation et message ---------- */
   function renderTicket(){
     var l=lang(),t=TX[l],r=calc({vehicles:vehicles,km:km,pending:pending,coupon:coupon}),h='';
-    r.rows.forEach(function(x){
+    groupRows(r.rows).forEach(function(x){
       h+='<tr><td class="vh" colspan="2">'+esc(vname(x,l))+'</td></tr>';
       if(!x.items.length)h+='<tr><td colspan="2"><span class="d">'+t.none+'</span></td></tr>';
-      x.items.forEach(function(i){h+='<tr><td>'+esc(iname(i,l))+'</td><td>'+(i.c==null?t.onreqS:money(i.c,l))+'</td></tr>'});
+      x.items.forEach(function(i){h+='<tr><td>'+esc(iname(i,l))+(x.n>1&&i.c!=null?'<span class="d">'+x.n+' × '+money(i.c,l)+'</span>':'')+'</td><td>'+(i.c==null?t.onreqS:money(i.c*x.n,l))+'</td></tr>'});
       if(x.items.length){
         h+='<tr class="st"><td>'+t.sub+'</td><td>'+money(x.sub,l)+'</td></tr>';
         if(x.S>0)h+='<tr><td>'+t.plan2+'</td><td>'+money(x.S,l)+'</td></tr>';
@@ -886,9 +894,9 @@ details p{line-height:1.6}
     if(loc&&(loc.src==='gps'||fullAddr()===lastAddr))o.push((loc.src==='gps'?t.lLinkG:t.lLinkA)+': https://www.google.com/maps/search/?api=1&query='+loc.lat.toFixed(5)+','+loc.lon.toFixed(5));
     o.push(t.oneTrip.charAt(0).toUpperCase()+t.oneTrip.slice(1)+'.');
     o.push(t.date+': '+(d||t.tbd)+(tm?', '+t.timeTxt[tm]:''));
-    r.rows.forEach(function(x){
+    groupRows(r.rows).forEach(function(x){
       o.push('','== '+vname(x,l).toUpperCase()+' ==');
-      x.items.forEach(function(i){o.push('- '+iname(i,l)+': '+(i.c==null?t.onreq:money(i.c,l)))});
+      x.items.forEach(function(i){o.push('- '+iname(i,l)+(x.n>1&&i.c!=null?' ('+x.n+' × '+money(i.c,l)+')':'')+': '+(i.c==null?t.onreq:money(i.c*x.n,l)))});
       o.push(t.sub+': '+money(x.sub,l));
       if(x.S>0)o.push('- '+t.plan2+': '+money(x.S,l));
       if(x.disc)o.push((x.kind==='plan'?t.planDisc:x.kind==='fleet'?t.fleet:t.second)+': '+money(-x.disc,l));
@@ -926,13 +934,16 @@ details p{line-height:1.6}
     window.PP_MSG=msg;
   }
   function renderAll(){renderBuilder();renderTicket();renderForm();renderConfirm()}
-  function update(){renderTicket();renderForm()}
+  function update(){syncQty();renderTicket();renderForm()}
 
   /* ---------- Événements ---------- */
+  function totalV(){return vehicles.reduce(function(a,v){return a+(parseInt(v.qty,10)||1)},0)}
+  function syncQty(){var T=totalV();vehicles.forEach(function(v){var el=$('qty-'+v.id);if(el)el.max=Math.max(1,MAXV-(T-(parseInt(v.qty,10)||1)))});var a=$('addveh');if(a)a.disabled=T>=MAXV}
   function vehById(id){for(var i=0;i<vehicles.length;i++)if(String(vehicles[i].id)===String(id))return vehicles[i]}
   var box=$('veh');
   box.addEventListener('change',function(e){
     var el=e.target,v=vehById(el.dataset.v),k=el.dataset.k;if(!v||!k)return;
+    if(k==='qty'){v.qty=clampQ(el.value,el.max);el.value=v.qty;update();return}
     if(el.type==='checkbox'){
       v[k]=el.checked;
       if(k==='swap'&&el.checked)v.mount=false;
@@ -948,22 +959,12 @@ details p{line-height:1.6}
     else if(el.type==='text'){v.desc=el.value;update()}
   });
   box.addEventListener('click',function(e){
-    var d=e.target.closest&&e.target.closest('[data-act="dup"]');
-    if(d){
-      var src=vehById(d.dataset.v),inp=$('dq-'+d.dataset.v),l=lang(),t=TX[l];if(!src)return;
-      var want=Math.max(1,Math.min(19,parseInt(inp&&inp.value,10)||1)),room=MAXV-vehicles.length,n=Math.min(want,room);
-      if(n<=0){$('addhint').textContent=t.dupMax;return}
-      for(var i=0;i<n;i++){var c=Object.assign(newVeh(),src);c.id=nextId++;vehicles.push(norm(c))}
-      renderBuilder();update();
-      $('addhint').textContent=t.dupOk.replace('{n}',n)+(n<want?' '+t.dupMax:'');
-      return;
-    }
     var b=e.target.closest&&e.target.closest('[data-act="rm"]');if(!b)return;
     vehicles=vehicles.filter(function(v){return String(v.id)!==b.dataset.v});
     renderBuilder();update();$('addveh').focus();
   });
   $('addveh').addEventListener('click',function(){
-    if(vehicles.length>=MAXV)return;
+    if(totalV()>=MAXV)return;
     vehicles.push(newVeh());renderBuilder();update();
     var cards=box.querySelectorAll('.veh');var last=cards[cards.length-1];var f=last&&last.querySelector('select');if(f)f.focus();
   });
@@ -1176,6 +1177,6 @@ window.addEventListener('resize',function(){if(window.innerWidth>=900)set(false)
   });
 })();
 </script>
-<div class="ver" style="text-align:center;font-size:12px;color:var(--muted);padding:6px 0 0">v2026-12-20n</div>
+<div class="ver" style="text-align:center;font-size:12px;color:var(--muted);padding:6px 0 0">v2026-12-20o</div>
 </body>
 </html>
