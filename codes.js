@@ -26,3 +26,11 @@ window.PP_CODES={
   */
 
 };
+
+/* Réseaux sociaux. Collez l'adresse complète (https://...) de chaque page; laissez '' tant qu'elle n'existe pas.
+   Exemple: facebook:'https://www.facebook.com/votrepage' */
+window.PP_SOCIAL={
+  facebook:'',
+  instagram:'',
+  tiktok:''
+};
