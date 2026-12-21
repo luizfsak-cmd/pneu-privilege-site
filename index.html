@@ -106,16 +106,36 @@ table.rates tr.one td[colspan]{text-align:right}
 @media(min-width:900px){.pics{grid-template-columns:1fr}}
 .pics img{width:100%;border:1px solid var(--line);border-radius:6px}
 
-/* demande par WhatsApp */
-.req{margin-top:30px;display:grid;gap:16px;max-width:720px}
-.req .two{display:grid;gap:16px}
-@media(min-width:700px){.req .two{grid-template-columns:1fr 1fr}}
+/* calculateur multi-véhicules et demande WhatsApp */
+.builder{display:grid;gap:18px}
+.veh{border:1px solid #444;border-left:6px solid var(--yellow);border-radius:4px;padding:16px;background:var(--ink2);display:grid;gap:14px;min-width:0}
+.veh legend{float:left;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;font:800 22px/1.1 var(--display);font-style:italic;text-transform:uppercase;padding:0;margin:0 0 2px}
+.veh legend+*{clear:both}
+.veh .two,.req .two{display:grid;gap:14px}
+@media(min-width:700px){.veh .two,.req .two{grid-template-columns:1fr 1fr}}
+.opts{display:grid;gap:4px}
+.opt{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:start;padding:8px 0;border-top:1px dashed #444}
+.opt .pr{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;padding-top:2px}
+.opt .sub2{grid-column:1/-1;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-left:36px}
+.opt .sub2 input,.opt .sub2 select{width:auto;min-height:44px;min-width:84px}
+.opt label.chk{align-items:flex-start}
+.opt label.chk input{margin-top:1px}
+.opt .hint{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:2px}
+.opt.off{opacity:.6}
+.hint{color:var(--muted);font-size:14px;margin:0}
+.vsub{margin:0;font-weight:700;display:flex;justify-content:space-between;border-top:2px solid #555;padding-top:10px}
+.rm{min-height:40px;padding:6px 12px;font:600 14px var(--body);color:var(--text);background:transparent;border:1px solid #666;border-radius:4px;cursor:pointer;text-transform:none;font-style:normal}
+.trip{border-top:1px solid #444;padding-top:16px}
+.ticket td.vh{font:800 18px/1.1 var(--display);font-style:italic;text-transform:uppercase;padding-top:14px;border-bottom:2px solid #999}
+.ticket tr.st td{font-weight:700}
+.ticket tr.req2 td:last-child{font-weight:400;color:#555}
+@media(min-width:900px){.ticket{position:sticky;top:88px}}
+.req{margin-top:34px;display:grid;gap:16px;max-width:720px}
 textarea{min-height:84px;resize:vertical}
 .req h3{font-size:26px}
 .req .status{min-height:1.4em;color:var(--yellow);font-weight:600;margin:0}
 .req .fineprint{font-size:14px;color:var(--muted);margin:0}
 .req .btns{display:flex;flex-wrap:wrap;gap:12px}
-#calc-wa{margin-top:16px;width:100%}
 /* calculateur */
 .calc{display:grid;gap:26px}
 @media(min-width:900px){.calc{grid-template-columns:1fr 1fr;gap:40px;align-items:start}}
@@ -299,26 +319,42 @@ details p a,ul.adv a{color:var(--yellow)}
 
 <section id="calculateur">
   <div class="wrap">
-    <h2 class="rib"><span><span class="fr">Calculateur de prix</span><span class="en">Price calculator</span></span></h2>
-    <p class="sub"><span class="fr">Choisissez votre véhicule et la distance. C'est une estimation : nous confirmons le prix exact avec votre adresse avant le rendez-vous.</span><span class="en">Choose your vehicle and the distance. It is an estimate: we confirm the exact price with your address before the appointment.</span></p>
+    <h2 class="rib"><span><span class="fr">Calculateur et demande de rendez-vous</span><span class="en">Calculator and appointment request</span></span></h2>
+    <p class="sub"><span class="fr">Ajoutez vos véhicules et choisissez les services de chacun. Le prix se calcule seul. C'est une estimation : nous confirmons le prix exact avec votre adresse avant le rendez-vous.</span><span class="en">Add your vehicles and choose each one's services. The price is calculated for you. It is an estimate: we confirm the exact price with your address before the appointment.</span></p>
     <div class="calc">
-      <form id="estf" onsubmit="return false">
-        <fieldset>
-          <label class="f" for="cat"><span class="fr">Catégorie de véhicule</span><span class="en">Vehicle category</span><select id="cat"><option value="car"></option><option value="suv"></option><option value="truck"></option></select></label>
-          <label class="f" for="qty"><span class="fr">Véhicules à la même adresse</span><span class="en">Vehicles at the same address</span><input id="qty" type="number" min="1" max="12" value="1" inputmode="numeric"></label>
-          <label class="chk" for="bal"><input id="bal" type="checkbox"><span><span class="fr">Équilibrage des 4 roues</span><span class="en">Balancing of all 4 wheels</span></span></label>
-          <label class="chk" for="rf"><input id="rf" type="checkbox"><span><span class="fr">Pneus run-flat ou profil bas (45 et moins)</span><span class="en">Run-flat or low-profile tires (45 and under)</span></span></label>
+      <div class="builder">
+        <div id="veh"></div>
+        <button type="button" class="btn line" id="addveh"></button>
+        <p class="hint" id="addhint"></p>
+        <fieldset class="trip">
           <label class="f" for="km"><span class="fr">Distance de déplacement : <b id="kmv">8</b> km</span><span class="en">Travel distance: <b id="kmv2">8</b> km</span><input id="km" type="range" min="0" max="40" step="0.5" value="8"></label>
           <div class="rr"><span>0 km</span><span>40 km</span></div>
+          <p class="hint"><span class="fr">Tous les véhicules sont à la même adresse: un seul déplacement. Pour une autre adresse, faites une demande séparée.</span><span class="en">All vehicles are at the same address: one travel fee only. For another address, send a separate request.</span></p>
         </fieldset>
-      </form>
+      </div>
       <div class="ticket" aria-live="polite">
         <h3><span class="fr">Estimation</span><span class="en">Estimate</span></h3>
         <table><tbody id="qrows"></tbody></table>
-        <a class="btn fill" id="calc-wa" href="#reserver" target="_blank" rel="noopener"><span class="fr">Demander ce rendez-vous sur WhatsApp</span><span class="en">Request this appointment on WhatsApp</span></a>
         <p><span class="fr">Un seul déplacement, même avec plusieurs véhicules. Estimation non contractuelle, taxes en sus si applicables.</span><span class="en">One travel fee only, even with several vehicles. Estimate only, plus taxes if applicable.</span></p>
       </div>
     </div>
+    <form class="req" id="req" onsubmit="return false" novalidate aria-labelledby="req-h">
+      <h3 id="req-h"><span class="fr">Demander ce rendez-vous par WhatsApp</span><span class="en">Request this appointment on WhatsApp</span></h3>
+      <p class="fineprint"><span class="fr">Votre estimation est jointe automatiquement. Le formulaire prépare un message à envoyer dans WhatsApp. Rien n'est enregistré sur ce site. Nous confirmons l'heure et le prix total par message.</span><span class="en">Your estimate is attached automatically. The form prepares a message to send in WhatsApp. Nothing is stored on this site. We confirm the time and total price by message.</span></p>
+      <label class="f" for="r-name"><span class="fr">Votre nom</span><span class="en">Your name</span><input id="r-name" type="text" maxlength="80" autocomplete="name" required></label>
+      <label class="f" for="r-addr"><span class="fr">Adresse du rendez-vous (rue, ville)</span><span class="en">Appointment address (street, city)</span><input id="r-addr" type="text" maxlength="160" autocomplete="street-address" required></label>
+      <div class="two">
+        <label class="f" for="r-date"><span class="fr">Date souhaitée</span><span class="en">Preferred date</span><input id="r-date" type="date"></label>
+        <label class="f" for="r-time"><span class="fr">Moment de la journée</span><span class="en">Time of day</span><select id="r-time"></select></label>
+      </div>
+      <label class="f" for="r-notes"><span class="fr">Remarques (facultatif)</span><span class="en">Notes (optional)</span><textarea id="r-notes" maxlength="300"></textarea></label>
+      <p class="status" id="r-status" role="status" aria-live="polite"></p>
+      <div class="btns">
+        <a class="btn fill" id="r-wa" href="#req" target="_blank" rel="noopener"><span class="fr">Envoyer sur WhatsApp</span><span class="en">Send on WhatsApp</span></a>
+        <a class="btn line" id="r-mail" href="#req"><span class="fr">Ou par courriel</span><span class="en">Or by email</span></a>
+        <button class="btn line" id="r-copy" type="button"><span class="fr">Copier le résumé</span><span class="en">Copy summary</span></button>
+      </div>
+    </form>
   </div>
 </section>
 
@@ -355,32 +391,10 @@ details p a,ul.adv a{color:var(--yellow)}
   <div class="wrap">
     <h2 class="rib"><span><span class="fr">Comment réserver</span><span class="en">How to book</span></span></h2>
     <ol class="how">
-      <li><span class="fr"><b>Écrivez-nous</b> votre adresse, le type et le nombre de véhicules, et la date voulue.</span><span class="en"><b>Send us</b> your address, vehicle type and number of vehicles, and the date you want.</span></li>
+      <li><span class="fr"><b>Composez votre estimation</b> dans le calculateur: véhicules, services, adresse et date voulue. Envoyez-la sur WhatsApp.</span><span class="en"><b>Build your estimate</b> in the calculator: vehicles, services, address and the date you want. Send it on WhatsApp.</span></li>
       <li><span class="fr"><b>Nous confirmons</b> l'heure et le prix total, taxes en sus si applicables.</span><span class="en"><b>We confirm</b> the time and the total price, plus taxes if applicable.</span></li>
       <li><span class="fr"><b>Nous venons</b> changer vos roues à votre adresse.</span><span class="en"><b>We come</b> and swap your wheels at your address.</span></li>
     </ol>
-    <form class="req" id="req" onsubmit="return false" novalidate aria-labelledby="req-h">
-      <h3 id="req-h"><span class="fr">Demander un rendez-vous par WhatsApp</span><span class="en">Request an appointment on WhatsApp</span></h3>
-      <p class="fineprint"><span class="fr">Remplissez ce formulaire: il prépare un message à envoyer dans WhatsApp. Rien n'est enregistré sur ce site. Nous confirmons l'heure et le prix total par message.</span><span class="en">Fill in this form: it prepares a message to send in WhatsApp. Nothing is stored on this site. We confirm the time and total price by message.</span></p>
-      <label class="f" for="r-svc"><span class="fr">Service</span><span class="en">Service</span><select id="r-svc"></select></label>
-      <div class="two">
-        <label class="f" for="r-cat"><span class="fr">Catégorie de véhicule</span><span class="en">Vehicle category</span><select id="r-cat"></select></label>
-        <label class="f" for="r-qty"><span class="fr">Nombre de véhicules</span><span class="en">Number of vehicles</span><input id="r-qty" type="number" min="1" max="50" value="1" inputmode="numeric"></label>
-      </div>
-      <label class="f" for="r-addr"><span class="fr">Adresse du rendez-vous (rue, ville)</span><span class="en">Appointment address (street, city)</span><input id="r-addr" type="text" maxlength="160" autocomplete="street-address" required></label>
-      <div class="two">
-        <label class="f" for="r-date"><span class="fr">Date souhaitée</span><span class="en">Preferred date</span><input id="r-date" type="date"></label>
-        <label class="f" for="r-time"><span class="fr">Moment de la journée</span><span class="en">Time of day</span><select id="r-time"></select></label>
-      </div>
-      <label class="f" for="r-name"><span class="fr">Votre nom</span><span class="en">Your name</span><input id="r-name" type="text" maxlength="80" autocomplete="name" required></label>
-      <label class="f" for="r-notes"><span class="fr">Remarques (facultatif)</span><span class="en">Notes (optional)</span><textarea id="r-notes" maxlength="300"></textarea></label>
-      <label class="chk" for="r-est"><input id="r-est" type="checkbox" checked><span><span class="fr">Joindre l'estimation de mon calculateur de prix</span><span class="en">Include my price calculator estimate</span></span></label>
-      <p class="status" id="r-status" role="status" aria-live="polite"></p>
-      <div class="btns">
-        <a class="btn fill" id="r-wa" href="#req" target="_blank" rel="noopener"><span class="fr">Envoyer sur WhatsApp</span><span class="en">Send on WhatsApp</span></a>
-        <a class="btn line" id="r-mail" href="#req"><span class="fr">Ou par courriel</span><span class="en">Or by email</span></a>
-      </div>
-    </form>
   </div>
 </section>
 
@@ -454,29 +468,234 @@ details p a,ul.adv a{color:var(--yellow)}
 <script>
 (function(){
   var html=document.documentElement,bf=document.getElementById('b-fr'),be=document.getElementById('b-en');
-  function setLang(l){html.lang=l;bf.setAttribute('aria-pressed',l==='fr');be.setAttribute('aria-pressed',l==='en');try{localStorage.setItem('pp-lang',l)}catch(e){}render()}
-  bf.onclick=function(){setLang('fr')};be.onclick=function(){setLang('en')};
-  var PRICE={car:[8500,3000],suv:[9500,3500],truck:[11000,4000]},RF=2500,BASE=1000,RATE=150;
-  var NAME={car:{fr:'Auto',en:'Car'},suv:{fr:'VUS / fourgonnette',en:'SUV / van'},truck:{fr:'Camionnette',en:'Pickup'}};
   var $=function(i){return document.getElementById(i)};
+  function lang(){return html.lang==='en'?'en':'fr'}
+  function setLang(l){html.lang=l;bf.setAttribute('aria-pressed',l==='fr');be.setAttribute('aria-pressed',l==='en');try{localStorage.setItem('pp-lang',l)}catch(e){}renderAll()}
+  bf.onclick=function(){setLang('fr')};be.onclick=function(){setLang('en')};
+
+  /* Prix approuvés (en cents), identiques au tableau « Tarifs ». */
+  var P={swap:{car:8500,suv:9500,truck:11000},bal:{car:3000,suv:3500,truck:4000},mount:{car:11000,suv:13500,truck:15500},
+    rf:2500,plug:2000,valve:500,tp:{install:6000,program:2000,both:8000},base:1000,rate:150,second:10,fleet:15,fleetMin:10};
+  var MAXV=20,MAXQ={plug:5,valve:8,tp:8};
+  var CAT={car:{fr:'Auto',en:'Car'},suv:{fr:'VUS / fourgonnette',en:'SUV / van'},truck:{fr:'Camionnette',en:'Pickup'}};
+  var TX={
+    fr:{veh:'Véhicule',cat:'Catégorie',desc:'Modèle (facultatif)',rm:'Retirer',add:'Ajouter un véhicule',max:'Maximum de 20 véhicules par demande.',qty:'Quantité',
+      swap:'Changement de 4 pneus déjà montés sur jantes',mount:'Montage de 4 pneus neufs sur vos jantes (équilibrage inclus)',bal:'Équilibrage des 4 roues',rf:'Pneus run-flat ou profil bas (45 et moins)',
+      plug:'Réparation de crevaison (mèche), par pneu',valve:'Valve neuve, par unité',tp:'Capteur TPMS, par unité',sys:'Système TPMS complet',
+      tp_install:'Capteur TPMS, installation sans programmation',tp_program:'Capteur TPMS, programmation seule',tp_both:'Capteur TPMS, installation et programmation',tp_none:'Aucun capteur',
+      ex1:'Choisissez le changement de pneus OU le montage de pneus neufs, pas les deux.',inc1:'Inclus dans le montage de pneus neufs.',rf1:'Avec le changement de pneus seulement. Pour le montage de pneus neufs, nous confirmons le prix par message.',
+      inc2:'Inclus dans le système TPMS complet.',onreq:'Prix sur demande',onreqS:'Sur demande',sub:'Sous-total du véhicule',
+      travel:'Déplacement',tdet:'de base + {km} km × 1,50 $',second:'Rabais véhicule supplémentaire (10 %)',fleet:'Rabais flotte (15 %)',total:'Total',none:'Choisissez au moins un service pour ce véhicule.',
+      onreqnote:'Prix sur demande, non inclus dans le total: ',
+      nm:'Nom',svc:'Services',addr:'Adresse',date:'Date souhaitée',notes:'Remarques',hello:'Bonjour Pneu Privilège, je souhaite demander un rendez-vous.',
+      oneTrip:'un seul déplacement pour tous les véhicules',tbd:'à discuter',netv:'Total du véhicule',est:'TOTAL ESTIMÉ',taxes:'taxes en sus si applicables',
+      okc:'Résumé copié.',bad:'Indiquez votre nom et l\'adresse du rendez-vous.',nosvc:'Choisissez au moins un service pour chaque véhicule.',
+      times:['Peu importe','Matin','Après-midi','Fin de journée'],mail:'Demande de rendez-vous',timeTxt:['','le matin','en après-midi','en fin de journée']},
+    en:{veh:'Vehicle',cat:'Category',desc:'Model (optional)',rm:'Remove',add:'Add a vehicle',max:'Maximum of 20 vehicles per request.',qty:'Quantity',
+      swap:'Swap of 4 tires already mounted on wheels',mount:'Mounting of 4 new tires on your wheels (balancing included)',bal:'Balancing of all 4 wheels',rf:'Run-flat or low-profile tires (45 and under)',
+      plug:'Puncture plug repair, per tire',valve:'New valve, each',tp:'TPMS sensor, each',sys:'Complete TPMS system',
+      tp_install:'TPMS sensor, installation without programming',tp_program:'TPMS sensor, programming only',tp_both:'TPMS sensor, installation and programming',tp_none:'No sensor',
+      ex1:'Choose the tire swap OR the mounting of new tires, not both.',inc1:'Included in the mounting of new tires.',rf1:'With the tire swap only. For mounting new tires, we confirm the price by message.',
+      inc2:'Included in the complete TPMS system.',onreq:'Price on request',onreqS:'On request',sub:'Vehicle subtotal',
+      travel:'Travel',tdet:'base + {km} km × $1.50',second:'Additional vehicle discount (10%)',fleet:'Fleet discount (15%)',total:'Total',none:'Choose at least one service for this vehicle.',
+      onreqnote:'Price on request, not included in the total: ',
+      nm:'Name',svc:'Services',addr:'Address',date:'Preferred date',notes:'Notes',hello:'Hello Pneu Privilège, I would like to request an appointment.',
+      oneTrip:'one travel fee for all vehicles',tbd:'to be discussed',netv:'Vehicle total',est:'ESTIMATED TOTAL',taxes:'plus taxes if applicable',
+      okc:'Summary copied.',bad:'Please enter your name and the appointment address.',nosvc:'Choose at least one service for each vehicle.',
+      times:['Any time','Morning','Afternoon','Late afternoon'],mail:'Appointment request',timeTxt:['','morning','afternoon','late afternoon']}
+  };
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function clean(v){return String(v||'').replace(/[\u0000-\u001F\u007F]/g,' ').replace(/\s+/g,' ').trim()}
   function money(c,l){var s=(Math.abs(c)/100).toFixed(2);return l==='fr'?(c<0?'−':'')+s.replace('.',',')+' $':(c<0?'−$':'$')+s}
-  function render(){
-    var l=html.lang==='en'?'en':'fr';
-    [].forEach.call($('cat').options,function(o){o.textContent=NAME[o.value][l]+' — '+money(PRICE[o.value][0],l)});
-    var cat=$('cat').value,n=Math.max(1,Math.min(12,parseInt($('qty').value,10)||1)),km=parseFloat($('km').value)||0;
-    $('kmv').textContent=$('kmv2').textContent=String(km).replace('.',l==='fr'?',':'.');
-    var one=PRICE[cat][0]+($('bal').checked?PRICE[cat][1]:0)+($('rf').checked?RF:0),service=one*n,disc=0,dl='';
-    if(n>=10){disc=Math.round(service*.15);dl=l==='fr'?'Rabais flotte (15 %)':'Fleet discount (15%)'}
-    else if(n>=2){disc=Math.round((service-one)*.10);dl=l==='fr'?'Rabais véhicules supplémentaires (10 %)':'Additional vehicle discount (10%)'}
-    var kmr=Math.round(km*10)/10,travel=BASE+Math.round(kmr*RATE),base=service-disc+travel,total=base;
-    var det=n+' × '+NAME[cat][l]+($('bal').checked?(l==='fr'?' + équilibrage':' + balancing'):'')+($('rf').checked?' + run-flat':'');
-    var rows=[[l==='fr'?'Service':'Service',service,det,''],[l==='fr'?'Déplacement':'Travel',travel,l==='fr'?'10,00 $ de base + '+String(kmr).replace('.',',')+' km × 1,50 $':'$10.00 base + '+kmr+' km × $1.50','']];
-    if(disc)rows.push([dl,-disc,'','disc']);
-    
-    window.PP_EST={cat:cat,n:n,bal:$('bal').checked,rf:$('rf').checked,km:kmr,total:total};if(window.PP_WA)window.PP_WA();
-    $('qrows').innerHTML=rows.map(function(r){return '<tr class="'+r[3]+'"><td>'+r[0]+(r[2]?'<span class="d">'+r[2]+'</span>':'')+'</td><td>'+money(r[1],l)+'</td></tr>'}).join('')+'<tr class="total"><td>Total</td><td>'+money(total,l)+'</td></tr>';
+  function clampQ(n,max){n=parseInt(n,10);return isNaN(n)?1:Math.max(1,Math.min(max,n))}
+
+  var nextId=1,vehicles=[],km=8;
+  function newVeh(){return{id:nextId++,cat:'car',desc:'',swap:true,mount:false,bal:false,rf:false,plug:false,plugQ:1,valve:false,valveQ:1,tp:'',tpQ:1,sys:false}}
+  /* Règles de compatibilité: appliquées à chaque changement, jamais de double facturation. */
+  function norm(v){
+    if(v.mount){v.swap=false;v.bal=false;v.rf=false}
+    if(!v.swap)v.rf=false;
+    if(v.sys){v.tp='';v.valve=false}
+    v.plugQ=clampQ(v.plugQ,MAXQ.plug);v.valveQ=clampQ(v.valveQ,MAXQ.valve);v.tpQ=clampQ(v.tpQ,MAXQ.tp);
+    return v;
   }
-  ['cat','qty','bal','rf','km'].forEach(function(i){$(i).addEventListener('input',render)});
+  function items(v){var c=v.cat,a=[];
+    if(v.swap)a.push({k:'swap',q:1,c:P.swap[c]});
+    if(v.mount)a.push({k:'mount',q:1,c:P.mount[c]});
+    if(v.bal)a.push({k:'bal',q:1,c:P.bal[c]});
+    if(v.rf)a.push({k:'rf',q:1,c:P.rf});
+    if(v.plug)a.push({k:'plug',q:v.plugQ,c:P.plug*v.plugQ});
+    if(v.valve)a.push({k:'valve',q:v.valveQ,c:P.valve*v.valveQ});
+    if(v.tp)a.push({k:'tp_'+v.tp,q:v.tpQ,c:P.tp[v.tp]*v.tpQ});
+    if(v.sys)a.push({k:'sys',q:1,c:null});
+    return a}
+  /* Calcul pur: sous-totaux par véhicule, rabais, déplacement (une seule fois) et total. */
+  function calc(st){
+    var rows=st.vehicles.map(function(v,i){var it=items(v),sub=0;it.forEach(function(x){if(x.c!=null)sub+=x.c});return{v:v,i:i,items:it,sub:sub,disc:0,kind:''}});
+    var priced=rows.filter(function(r){return r.sub>0});
+    if(priced.length>=P.fleetMin){priced.forEach(function(r){r.disc=Math.round(r.sub*P.fleet/100);r.kind='fleet'})}
+    else if(priced.length>=2){
+      var top=priced[0];priced.forEach(function(r){if(r.sub>top.sub)top=r});
+      priced.forEach(function(r){if(r!==top){r.disc=Math.round(r.sub*P.second/100);r.kind='second'}});
+    }
+    var kmr=Math.round((st.km||0)*10)/10,travel=P.base+Math.round(kmr*P.rate),net=0;
+    rows.forEach(function(r){r.net=r.sub-r.disc;net+=r.net});
+    return{rows:rows,kmr:kmr,travel:travel,services:net,total:net+travel,
+      onreq:rows.filter(function(r){return r.items.some(function(x){return x.c==null})}).map(function(r){return r.i+1})};
+  }
+  function vname(r,l){var t=TX[l];return t.veh+' '+(r.i+1)+' — '+CAT[r.v.cat][l]+(clean(r.v.desc)?' ('+clean(r.v.desc)+')':'')}
+  function iname(x,l){var t=TX[l];return(x.q>1?x.q+' × ':'')+t[x.k]}
+
+  /* ---------- Constructeur de véhicules ---------- */
+  function optRow(v,l,k,opts){
+    var t=TX[l],id='o-'+v.id+'-'+k;
+    var price=opts.price!=null?'<span class="pr">'+(opts.price===-1?t.onreqS:money(opts.price,l))+'</span>':'<span class="pr"></span>';
+    var inp='<input type="checkbox" id="'+id+'" data-v="'+v.id+'" data-k="'+k+'"'+(v[k]?' checked':'')+(opts.off?' disabled':'')+'>';
+    var sub='';
+    if(opts.qty&&v[k]){sub='<div class="sub2"><label for="'+id+'q">'+t.qty+'</label><input type="number" id="'+id+'q" data-v="'+v.id+'" data-k="'+k+'Q" min="1" max="'+opts.qty+'" value="'+v[k+'Q']+'" inputmode="numeric"></div>'}
+    return '<div class="opt'+(opts.off?' off':'')+'"><label class="chk" for="'+id+'">'+inp+'<span>'+t[k]+(opts.hint?'<span class="hint">'+opts.hint+'</span>':'')+'</span></label>'+price+sub+'</div>';
+  }
+  function cardHTML(v,idx,l){
+    var t=TX[l],c=v.cat;
+    var cats=Object.keys(CAT).map(function(k){return'<option value="'+k+'"'+(k===c?' selected':'')+'>'+CAT[k][l]+'</option>'}).join('');
+    var tpOpts=[['',t.tp_none],['install',t.tp_install+' — '+money(P.tp.install,l)],['program',t.tp_program+' — '+money(P.tp.program,l)],['both',t.tp_both+' — '+money(P.tp.both,l)]]
+      .map(function(o){return'<option value="'+o[0]+'"'+(o[0]===v.tp?' selected':'')+'>'+o[1]+'</option>'}).join('');
+    var tpOff=v.sys;
+    var tpRow='<div class="opt'+(tpOff?' off':'')+'"><label class="chk" for="o-'+v.id+'-tp"><span style="width:24px;flex:none"></span><span>'+t.tp+(tpOff?'<span class="hint">'+t.inc2+'</span>':'')+'</span></label><span class="pr"></span>'+
+      '<div class="sub2"><select id="o-'+v.id+'-tp" data-v="'+v.id+'" data-k="tp"'+(tpOff?' disabled':'')+'>'+tpOpts+'</select>'+
+      (v.tp?'<label for="o-'+v.id+'-tpq">'+t.qty+'</label><input type="number" id="o-'+v.id+'-tpq" data-v="'+v.id+'" data-k="tpQ" min="1" max="'+MAXQ.tp+'" value="'+v.tpQ+'" inputmode="numeric">':'')+'</div></div>';
+    return '<fieldset class="veh" data-card="'+v.id+'"><legend><span>'+t.veh+' '+(idx+1)+'</span>'+
+      (vehicles.length>1?'<button type="button" class="rm" data-act="rm" data-v="'+v.id+'" aria-label="'+t.rm+' '+t.veh+' '+(idx+1)+'">'+t.rm+'</button>':'')+'</legend>'+
+      '<div class="two"><label class="f" for="c-'+v.id+'">'+t.cat+'<select id="c-'+v.id+'" data-v="'+v.id+'" data-k="cat">'+cats+'</select></label>'+
+      '<label class="f" for="d-'+v.id+'">'+t.desc+'<input type="text" id="d-'+v.id+'" data-v="'+v.id+'" data-k="desc" maxlength="40" value="'+esc(v.desc)+'"></label></div>'+
+      '<div class="opts">'+
+        optRow(v,l,'swap',{price:P.swap[c],hint:t.ex1})+
+        optRow(v,l,'mount',{price:P.mount[c]})+
+        optRow(v,l,'bal',{price:P.bal[c],off:v.mount,hint:v.mount?t.inc1:''})+
+        optRow(v,l,'rf',{price:P.rf,off:!v.swap,hint:!v.swap?t.rf1:''})+
+        optRow(v,l,'plug',{price:P.plug,qty:MAXQ.plug})+
+        optRow(v,l,'valve',{price:P.valve,qty:MAXQ.valve,off:v.sys,hint:v.sys?t.inc2:''})+
+        tpRow+
+        optRow(v,l,'sys',{price:-1})+
+      '</div><p class="vsub"><span>'+t.netv+'</span><b data-sub="'+v.id+'"></b></p></fieldset>';
+  }
+  function renderBuilder(){
+    var l=lang(),a=document.activeElement,keep=a&&a.dataset&&a.dataset.v?{v:a.dataset.v,k:a.dataset.k,act:a.dataset.act}:null;
+    $('veh').innerHTML=vehicles.map(function(v,i){return cardHTML(v,i,l)}).join('');
+    $('addveh').textContent='+ '+TX[l].add;
+    $('addveh').disabled=vehicles.length>=MAXV;
+    $('addhint').textContent=vehicles.length>=MAXV?TX[l].max:'';
+    if(keep&&!keep.act){var el=document.querySelector('[data-v="'+keep.v+'"][data-k="'+keep.k+'"]');if(el&&!el.disabled)el.focus()}
+  }
+  /* ---------- Billet d'estimation et message ---------- */
+  function renderTicket(){
+    var l=lang(),t=TX[l],r=calc({vehicles:vehicles,km:km}),h='';
+    r.rows.forEach(function(x){
+      h+='<tr><td class="vh" colspan="2">'+esc(vname(x,l))+'</td></tr>';
+      if(!x.items.length)h+='<tr><td colspan="2"><span class="d">'+t.none+'</span></td></tr>';
+      x.items.forEach(function(i){h+='<tr><td>'+esc(iname(i,l))+'</td><td>'+(i.c==null?t.onreqS:money(i.c,l))+'</td></tr>'});
+      if(x.items.length){
+        h+='<tr class="st"><td>'+t.sub+'</td><td>'+money(x.sub,l)+'</td></tr>';
+        if(x.disc)h+='<tr class="disc"><td>'+(x.kind==='fleet'?t.fleet:t.second)+'</td><td>'+money(-x.disc,l)+'</td></tr>';
+      }
+      var sb=document.querySelector('[data-sub="'+x.v.id+'"]');if(sb)sb.textContent=money(x.net,l);
+    });
+    var kmTxt=String(r.kmr).replace('.',l==='fr'?',':'.');
+    h+='<tr><td>'+t.travel+'<span class="d">'+(l==='fr'?'10,00 $ ':'$10.00 ')+t.tdet.replace('{km}',kmTxt)+'</span></td><td>'+money(r.travel,l)+'</td></tr>';
+    h+='<tr class="total"><td>'+t.total+'</td><td>'+money(r.total,l)+'</td></tr>';
+    if(r.onreq.length)h+='<tr class="req2"><td colspan="2">'+t.onreqnote+r.onreq.map(function(n){return t.veh+' '+n}).join(', ')+'</td></tr>';
+    $('qrows').innerHTML=h;
+    $('kmv').textContent=$('kmv2').textContent=kmTxt;
+    window.PP_LAST=r;
+  }
+  function buildMessage(l){
+    var t=TX[l],r=calc({vehicles:vehicles,km:km}),o=[];
+    var tm=parseInt($('r-time').value,10)||0,d=$('r-date').value;
+    o.push(t.hello,'');
+    o.push(t.nm+': '+clean($('r-name').value));
+    o.push(t.addr+': '+clean($('r-addr').value)+' ('+t.oneTrip+')');
+    o.push(t.date+': '+(d||t.tbd)+(tm?', '+t.timeTxt[tm]:''));
+    r.rows.forEach(function(x){
+      o.push('','== '+vname(x,l).toUpperCase()+' ==');
+      x.items.forEach(function(i){o.push('- '+iname(i,l)+': '+(i.c==null?t.onreq:money(i.c,l)))});
+      o.push(t.sub+': '+money(x.sub,l));
+      if(x.disc)o.push((x.kind==='fleet'?t.fleet:t.second)+': '+money(-x.disc,l)),o.push(t.netv+': '+money(x.net,l));
+    });
+    var kmTxt=String(r.kmr).replace('.',l==='fr'?',':'.');
+    o.push('',t.travel+' ('+kmTxt+' km, '+t.oneTrip+'): '+money(r.travel,l));
+    o.push(t.est+': '+money(r.total,l)+' ('+t.taxes+')');
+    if(r.onreq.length)o.push(t.onreqnote+r.onreq.map(function(n){return t.veh+' '+n}).join(', '));
+    var n=clean($('r-notes').value);if(n)o.push('',t.notes+': '+n);
+    return o.join('\n');
+  }
+  var NUM=(document.querySelector('a[href^="https://wa.me/"]').getAttribute('href').match(/wa\.me\/(\d+)/)||[])[1];
+  var EMAIL=(document.querySelector('a[href^="mailto:"]').getAttribute('href')||'').replace('mailto:','');
+  function ready(){
+    var okForm=clean($('r-name').value).length>1&&clean($('r-addr').value).length>3;
+    var okSvc=vehicles.every(function(v){return items(v).length>0});
+    return{form:okForm,svc:okSvc,all:okForm&&okSvc};
+  }
+  function renderForm(){
+    var l=lang(),t=TX[l],sel=$('r-time'),v=sel.value||'0';
+    if(sel.options.length!==4){sel.innerHTML='';[0,1,2,3].forEach(function(i){var o=document.createElement('option');o.value=i;sel.appendChild(o)})}
+    [].forEach.call(sel.options,function(o,i){o.textContent=t.times[i]});sel.value=v;
+    var msg=buildMessage(l),ok=ready().all?'1':'';
+    $('r-wa').setAttribute('href','https://wa.me/'+NUM+'?text='+encodeURIComponent(msg));
+    $('r-mail').setAttribute('href','mailto:'+EMAIL+'?subject='+encodeURIComponent(t.mail)+'&body='+encodeURIComponent(msg));
+    $('r-wa').dataset.ok=ok;$('r-mail').dataset.ok=ok;
+    if(ok)$('r-status').textContent='';
+    window.PP_MSG=msg;
+  }
+  function renderAll(){renderBuilder();renderTicket();renderForm()}
+  function update(){renderTicket();renderForm()}
+
+  /* ---------- Événements ---------- */
+  function vehById(id){for(var i=0;i<vehicles.length;i++)if(String(vehicles[i].id)===String(id))return vehicles[i]}
+  var box=$('veh');
+  box.addEventListener('change',function(e){
+    var el=e.target,v=vehById(el.dataset.v),k=el.dataset.k;if(!v||!k)return;
+    if(el.type==='checkbox'){
+      v[k]=el.checked;
+      if(k==='swap'&&el.checked)v.mount=false;
+      if(k==='mount'&&el.checked)v.swap=false;
+      if(k==='sys'&&el.checked){v.tp='';v.valve=false}
+    }else if(el.type==='number'){v[k]=el.value}
+    else if(k==='tp'){v.tp=el.value}else if(k==='cat'){v.cat=el.value}
+    norm(v);renderBuilder();update();
+  });
+  box.addEventListener('input',function(e){
+    var el=e.target,v=vehById(el.dataset.v),k=el.dataset.k;if(!v||!k)return;
+    if(el.type==='number'){if(el.value==='')return;v[k]=clampQ(el.value,el.max);update()}
+    else if(el.type==='text'){v.desc=el.value;update()}
+  });
+  box.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-act="rm"]');if(!b)return;
+    vehicles=vehicles.filter(function(v){return String(v.id)!==b.dataset.v});
+    renderBuilder();update();$('addveh').focus();
+  });
+  $('addveh').addEventListener('click',function(){
+    if(vehicles.length>=MAXV)return;
+    vehicles.push(newVeh());renderBuilder();update();
+    var cards=box.querySelectorAll('.veh');var last=cards[cards.length-1];var f=last&&last.querySelector('select');if(f)f.focus();
+  });
+  $('km').addEventListener('input',function(){km=parseFloat($('km').value)||0;update()});
+  ['r-name','r-addr','r-date','r-time','r-notes'].forEach(function(i){$(i).addEventListener('input',renderForm);$(i).addEventListener('change',renderForm)});
+  function guard(e){
+    var s=ready(),t=TX[lang()];
+    if(!s.all){e.preventDefault();$('r-status').textContent=s.svc?t.bad:t.nosvc;
+      if(!s.svc){var f=box.querySelector('input[type=checkbox]');if(f)f.focus()}else($('r-name').value.length>1?$('r-addr'):$('r-name')).focus()}
+    else $('r-status').textContent='';
+  }
+  $('r-wa').addEventListener('click',guard);$('r-mail').addEventListener('click',guard);
+  $('r-copy').addEventListener('click',function(){
+    var txt=window.PP_MSG||'',done=function(){$('r-status').textContent=TX[lang()].okc};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,function(){});
+    else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(x){}document.body.removeChild(ta)}
+  });
+  var dd=new Date();$('r-date').min=dd.getFullYear()+'-'+('0'+(dd.getMonth()+1)).slice(-2)+'-'+('0'+dd.getDate()).slice(-2);
+
+  window.PP_TEST={calc:calc,P:P,newVeh:newVeh,norm:norm};
+  vehicles=[newVeh()];
   var saved=null;try{saved=localStorage.getItem('pp-lang')}catch(e){}
   setLang(saved||((navigator.language||'fr').slice(0,2)==='en'?'en':'fr'));
 })();
@@ -492,66 +711,6 @@ details p a,ul.adv a{color:var(--yellow)}
     $('a-fuel2').textContent=m(f,'en');$('a-time2').textContent=m(t,'en');$('a-tot2').textContent=m(f+t,'en');
   }
   ['a-km','a-min','a-h'].forEach(function(i){$(i).addEventListener('input',r)});r();
-})();
-</script>
-<script>
-(function(){
-  var html=document.documentElement,$=function(i){return document.getElementById(i)};
-  var NUM=(document.querySelector('a[href^="https://wa.me/"]').getAttribute('href').match(/wa\.me\/(\d+)/)||[])[1];
-  var EMAIL=(document.querySelector('a[href^="mailto:"]').getAttribute('href')||'').replace('mailto:','');
-  var SVC=[['swap','Changement de 4 pneus déjà montés sur jantes','Swap of 4 tires already mounted on wheels'],['balance','Équilibrage des 4 roues','Balancing of all 4 wheels'],['mount','Montage de pneus neufs sur vos jantes','New tires mounted on your wheels'],['plug','Réparation de crevaison (mèche)','Puncture plug repair'],['tpms','Valve ou capteur TPMS','TPMS valve or sensor'],['tpmsfull','Système TPMS complet (prix sur demande)','Complete TPMS system (price on request)']];
-  var CAT=[['car','Auto','Car'],['suv','VUS / fourgonnette','SUV / van'],['truck','Camionnette','Pickup']];
-  var TIME=[['','Peu importe','Any time'],['le matin','Matin','Morning'],['en après-midi','Après-midi','Afternoon'],['en fin de journée','Fin de journée','Late afternoon']];
-  var TIME_EN={'le matin':'morning','en après-midi':'afternoon','en fin de journée':'late afternoon'};
-  function lang(){return html.lang==='en'?'en':'fr'}
-  function fill(id,list){var sel=$(id),v=sel.value,l=lang()==='en'?2:1;if(!sel.options.length)list.forEach(function(o){var e=document.createElement('option');e.value=o[0];sel.appendChild(e)});[].forEach.call(sel.options,function(e,i){e.textContent=list[i][l]});if(v)sel.value=v}
-  function lab(list,v,l){for(var i=0;i<list.length;i++)if(list[i][0]===v)return list[i][l==='en'?2:1];return v}
-  function money(c,l){var s=(c/100).toFixed(2);return l==='fr'?s.replace('.',',')+' $':'$'+s}
-  function clean(v){return String(v||'').replace(/[\u0000-\u001F\u007F]/g,' ').replace(/\s+/g,' ').trim()}
-  function body(withForm){
-    var l=lang(),L=function(a,b){return l==='fr'?a:b},t=[];
-    t.push(L('Bonjour Pneu Privilège, je souhaite demander un rendez-vous.','Hello Pneu Privilège, I would like to request an appointment.'));
-    if(withForm){
-      var d=$('r-date').value,tm=$('r-time').value;
-      t.push('');
-      t.push(L('Nom: ','Name: ')+clean($('r-name').value));
-      t.push('Service: '+lab(SVC,$('r-svc').value,l));
-      t.push(L('Véhicule: ','Vehicle: ')+(parseInt($('r-qty').value,10)||1)+' × '+lab(CAT,$('r-cat').value,l));
-      t.push(L('Adresse: ','Address: ')+clean($('r-addr').value));
-      if(d||tm)t.push(L('Date souhaitée: ','Preferred date: ')+(d||L('à discuter','to be discussed'))+(tm?', '+(l==='fr'?tm:TIME_EN[tm]):''));
-      var n=clean($('r-notes').value);if(n)t.push(L('Remarques: ','Notes: ')+n);
-    }
-    var e=window.PP_EST;
-    if(e&&(!withForm||$('r-est').checked)){
-      t.push('');
-      t.push(L('Estimation du calculateur: ','Calculator estimate: ')+e.n+' × '+lab(CAT,e.cat,l)+(e.bal?L(' + équilibrage',' + balancing'):'')+(e.rf?' + run-flat':'')+', '+String(e.km).replace('.',l==='fr'?',':'.')+' km, total '+money(e.total,l)+L(' (taxes en sus si applicables)',' (plus taxes if applicable)'));
-    }
-    return t.join('\n');
-  }
-  function wa(text){return 'https://wa.me/'+NUM+'?text='+encodeURIComponent(text)}
-  function refresh(){
-    var l=lang();
-    fill('r-svc',SVC);fill('r-cat',CAT);fill('r-time',TIME);
-    var ok=clean($('r-name').value).length>1&&clean($('r-addr').value).length>3;
-    var txt=body(true);
-    $('r-wa').setAttribute('href',wa(txt));
-    $('r-mail').setAttribute('href','mailto:'+EMAIL+'?subject='+encodeURIComponent(l==='fr'?'Demande de rendez-vous':'Appointment request')+'&body='+encodeURIComponent(txt));
-    $('r-wa').dataset.ok=ok?'1':'';$('r-mail').dataset.ok=ok?'1':'';if(ok)$('r-status').textContent='';
-    var cw=$('calc-wa');if(cw)cw.setAttribute('href',wa(body(false)));
-  }
-  function guard(e){
-    if(!e.currentTarget.dataset.ok){
-      e.preventDefault();var l=lang();
-      $('r-status').textContent=l==='fr'?"Indiquez votre nom et l'adresse du rendez-vous.":'Please enter your name and the appointment address.';
-      ($('r-name').value.length>1?$('r-addr'):$('r-name')).focus();
-    }else $('r-status').textContent='';
-  }
-  window.PP_WA=refresh;
-  $('r-wa').addEventListener('click',guard);$('r-mail').addEventListener('click',guard);
-  ['r-svc','r-cat','r-qty','r-addr','r-date','r-time','r-name','r-notes','r-est'].forEach(function(i){$(i).addEventListener('input',refresh);$(i).addEventListener('change',refresh)});
-  ['b-fr','b-en'].forEach(function(i){$(i).addEventListener('click',function(){setTimeout(refresh,0)})});
-  var d=new Date();$('r-date').min=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
-  refresh();
 })();
 </script>
 </body>
