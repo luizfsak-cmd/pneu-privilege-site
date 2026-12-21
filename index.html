@@ -541,7 +541,7 @@ img,video{max-width:100%;height:auto}
       swap:'Changement de 4 pneus déjà montés sur jantes',mount:'Montage de 4 pneus neufs sur vos jantes (équilibrage inclus)',bal:'Équilibrage des 4 roues',rf:'Pneus run-flat ou profil bas (45 et moins)',
       plug:'Réparation de crevaison (mèche), par pneu',valve:'Valve neuve, par unité',tp:'Capteur TPMS, par unité',sys:'Système TPMS complet',
       tp_install:'Capteur TPMS, installation sans programmation',tp_program:'Capteur TPMS, programmation seule',tp_both:'Capteur TPMS, installation et programmation',tp_none:'Aucun capteur',
-      plan:'Plan annuel: deux saisons (hiver + été)',planHint:"Deux visites: pneus d'hiver à l'automne, pneus d'été au printemps. 10 % de rabais sur le changement (équilibrage et run-flat inclus) des deux visites. Déplacement facturé à chaque visite. Non cumulable: le rabais le plus avantageux s'applique.",planOff:'Avec le changement de pneus seulement.',plan2:'Plan annuel — 2e visite (saison suivante)',planDisc:'Rabais plan annuel (10 %), 2 visites',planBest:'Rabais véhicule supplémentaire retenu: plus avantageux que le plan annuel.',perVisit:'par visite',s1:'Saison 1 — cette visite',s2:'Saison 2 — visite suivante',s2d:'même service, déplacement inclus',s12:'Total des deux saisons',est2:'TOTAL ESTIMÉ, 2 SAISONS',estP2:'TOTAL ESTIMÉ, 2 SAISONS (sans le déplacement)',netvP:'Total du véhicule (2 saisons)',v2:'Deuxième visite à planifier à la saison suivante.',
+      plan:'Plan annuel: deux saisons (hiver + été)',planHint:"Deux visites: pneus d'hiver à l'automne, pneus d'été au printemps. 10 % de rabais sur le changement ou le montage (équilibrage et run-flat inclus) des deux visites. Déplacement facturé à chaque visite. Non cumulable: le rabais le plus avantageux s'applique.",planOff:'Choisissez le changement de pneus ou le montage de pneus neufs.',plan2:'Plan annuel — 2e visite (saison suivante)',planDisc:'Rabais plan annuel (10 %), 2 visites',planBest:'Rabais véhicule supplémentaire retenu: plus avantageux que le plan annuel.',perVisit:'par visite',s1:'Saison 1 — cette visite',s2:'Saison 2 — visite suivante',s2d:'même service, déplacement inclus',s12:'Total des deux saisons',est2:'TOTAL ESTIMÉ, 2 SAISONS',estP2:'TOTAL ESTIMÉ, 2 SAISONS (sans le déplacement)',netvP:'Total du véhicule (2 saisons)',v2:'Deuxième visite à planifier à la saison suivante.',
       rf1:'Avec le changement de pneus ou le montage de pneus neufs.',ex1:'Choisissez le changement de pneus OU le montage de pneus neufs, pas les deux.',inc1:'Inclus dans le montage de pneus neufs.',
       inc2:'Inclus dans le système TPMS complet.',onreq:'Prix sur demande',onreqS:'Sur demande',sub:'Sous-total du véhicule',
       travel:'Déplacement',tdet:'de base + {km} km × 1,50 $',second:'Rabais véhicule supplémentaire (10 %)',fleet:'Rabais flotte (15 %)',total:'Total',none:'Choisissez au moins un service pour ce véhicule.',
@@ -554,7 +554,7 @@ img,video{max-width:100%;height:auto}
       swap:'Swap of 4 tires already mounted on wheels',mount:'Mounting of 4 new tires on your wheels (balancing included)',bal:'Balancing of all 4 wheels',rf:'Run-flat or low-profile tires (45 and under)',
       plug:'Puncture plug repair, per tire',valve:'New valve, each',tp:'TPMS sensor, each',sys:'Complete TPMS system',
       tp_install:'TPMS sensor, installation without programming',tp_program:'TPMS sensor, programming only',tp_both:'TPMS sensor, installation and programming',tp_none:'No sensor',
-      plan:'Annual plan: two seasons (winter + summer)',planHint:'Two visits: winter tires in the fall, summer tires in the spring. 10% off the tire swap (balancing and run-flat included) on both visits. Travel is charged on each visit. Cannot be combined: the best discount applies.',planOff:'With the tire swap only.',plan2:'Annual plan — 2nd visit (next season)',planDisc:'Annual plan discount (10%), 2 visits',planBest:'Additional vehicle discount kept: better than the annual plan.',perVisit:'per visit',s1:'Season 1 — this visit',s2:'Season 2 — next visit',s2d:'same service, travel included',s12:'Total for both seasons',est2:'ESTIMATED TOTAL, 2 SEASONS',estP2:'ESTIMATED TOTAL, 2 SEASONS (travel not included)',netvP:'Vehicle total (2 seasons)',v2:'Second visit to be scheduled next season.',
+      plan:'Annual plan: two seasons (winter + summer)',planHint:'Two visits: winter tires in the fall, summer tires in the spring. 10% off the tire swap or mounting (balancing and run-flat included) on both visits. Travel is charged on each visit. Cannot be combined: the best discount applies.',planOff:'Choose the tire swap or the mounting of new tires.',plan2:'Annual plan — 2nd visit (next season)',planDisc:'Annual plan discount (10%), 2 visits',planBest:'Additional vehicle discount kept: better than the annual plan.',perVisit:'per visit',s1:'Season 1 — this visit',s2:'Season 2 — next visit',s2d:'same service, travel included',s12:'Total for both seasons',est2:'ESTIMATED TOTAL, 2 SEASONS',estP2:'ESTIMATED TOTAL, 2 SEASONS (travel not included)',netvP:'Vehicle total (2 seasons)',v2:'Second visit to be scheduled next season.',
       rf1:'With the tire swap or the mounting of new tires.',ex1:'Choose the tire swap OR the mounting of new tires, not both.',inc1:'Included in the mounting of new tires.',
       inc2:'Included in the complete TPMS system.',onreq:'Price on request',onreqS:'On request',sub:'Vehicle subtotal',
       travel:'Travel',tdet:'base + {km} km × $1.50',second:'Additional vehicle discount (10%)',fleet:'Fleet discount (15%)',total:'Total',none:'Choose at least one service for this vehicle.',
@@ -576,16 +576,16 @@ img,video{max-width:100%;height:auto}
   /* Règles de compatibilité: appliquées à chaque changement, jamais de double facturation. */
   function norm(v){
     if(v.mount){v.swap=false;v.bal=false}
-    if(!v.swap)v.plan=false;if(!v.swap&&!v.mount)v.rf=false
+    if(!v.swap&&!v.mount){v.plan=false;v.rf=false}
     if(v.sys){v.tp='';v.valve=false}
     v.plugQ=clampQ(v.plugQ,MAXQ.plug);v.valveQ=clampQ(v.valveQ,MAXQ.valve);v.tpQ=clampQ(v.tpQ,MAXQ.tp);
     return v;
   }
   function items(v){var c=v.cat,a=[];
     if(v.swap)a.push({k:'swap',q:1,c:P.swap[c],s:true});
-    if(v.mount)a.push({k:'mount',q:1,c:P.mount[c]});
+    if(v.mount)a.push({k:'mount',q:1,c:P.mount[c],s:true});
     if(v.bal)a.push({k:'bal',q:1,c:P.bal[c],s:true});
-    if(v.rf)a.push({k:'rf',q:1,c:P.rf,s:!!v.swap});
+    if(v.rf)a.push({k:'rf',q:1,c:P.rf,s:true});
     if(v.plug)a.push({k:'plug',q:v.plugQ,c:P.plug*v.plugQ});
     if(v.valve)a.push({k:'valve',q:v.valveQ,c:P.valve*v.valveQ});
     if(v.tp)a.push({k:'tp_'+v.tp,q:v.tpQ,c:P.tp[v.tp]*v.tpQ});
@@ -594,7 +594,7 @@ img,video{max-width:100%;height:auto}
   /* Calcul pur: sous-totaux par véhicule, rabais, déplacement (une seule fois) et total. */
   function calc(st){
     var pend=!!st.pending;
-    var rows=st.vehicles.map(function(v,i){var it=items(v),sub=0;it.forEach(function(x){if(x.c!=null)sub+=x.c});var S=0;if(v.plan&&v.swap)it.forEach(function(x){if(x.s&&x.c!=null)S+=x.c});return{v:v,i:i,items:it,sub:sub,S:S,disc:0,kind:'',d1:0,d2:0}});
+    var rows=st.vehicles.map(function(v,i){var it=items(v),sub=0;it.forEach(function(x){if(x.c!=null)sub+=x.c});var S=0;if(v.plan&&(v.swap||v.mount))it.forEach(function(x){if(x.s&&x.c!=null)S+=x.c});return{v:v,i:i,items:it,sub:sub,S:S,disc:0,kind:'',d1:0,d2:0}});
     var priced=rows.filter(function(r){return r.sub>0});
     if(priced.length>=P.fleetMin){priced.forEach(function(r){r.disc=Math.round(r.sub*P.fleet/100);r.kind='fleet'})}
     else if(priced.length>=2){
@@ -646,7 +646,7 @@ img,video{max-width:100%;height:auto}
         optRow(v,l,'mount',{price:P.mount[c]})+
         optRow(v,l,'bal',{price:P.bal[c],off:v.mount,hint:v.mount?t.inc1:''})+
         optRow(v,l,'rf',{price:P.rf,off:!v.swap&&!v.mount,hint:(!v.swap&&!v.mount)?t.rf1:''})+
-        optRow(v,l,'plan',{priceTxt:'−10 %',off:!v.swap,hint:!v.swap?t.planOff:t.planHint})+
+        optRow(v,l,'plan',{priceTxt:'−10 %',off:!v.swap&&!v.mount,hint:(!v.swap&&!v.mount)?t.planOff:t.planHint})+
         optRow(v,l,'plug',{price:P.plug,qty:MAXQ.plug})+
         optRow(v,l,'valve',{price:P.valve,qty:MAXQ.valve,off:v.sys,hint:v.sys?t.inc2:''})+
         tpRow+
@@ -908,6 +908,6 @@ document.addEventListener('click',function(e){if(!e.target.closest('header'))set
 window.addEventListener('resize',function(){if(window.innerWidth>=900)set(false)});
 })();
 </script>
-<div class="ver" style="text-align:center;font-size:12px;color:var(--muted);padding:6px 0 0">v2026-12-20c</div>
+<div class="ver" style="text-align:center;font-size:12px;color:var(--muted);padding:6px 0 0">v2026-12-20d</div>
 </body>
 </html>
