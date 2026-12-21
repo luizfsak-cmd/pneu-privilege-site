@@ -14,8 +14,8 @@
 /* Plan: noir de camionnette, jaune sécurité, textes blancs. Titres sur bandes jaunes inclinées (comme sur les affiches de la marque).
    Tarifs en tableau de garage; calculateur en bon de travail. Pas de cartes répétées. */
 :root{
-  --ink:#0a0a0a; --ink2:#121212; --line:#2b2b2b; --text:#f2f0ea; --muted:#aaa79d;
-  --yellow:#ffd21f; --ice:#7fd4ff;
+  --ink:#0B0B0C; --ink2:#17191C; --graphite:#17191C; --line:#2f3236; --text:#F4F1E8; --muted:#B4B5BA;
+  --yellow:#FFD326; --ice:#69C8F5;
   --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif; --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:dark;
 }
@@ -24,7 +24,9 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 body{margin:0;background:var(--ink);color:var(--text);font:400 17px/1.55 var(--body)}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+.ticket :focus-visible{outline-color:#0b3f5c}
+a:not(.btn){color:var(--ice)}
 html[lang=fr] .en,html[lang=en] .fr{display:none}
 .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
 .wrap>*{min-width:0}
@@ -33,7 +35,9 @@ h1{font-size:clamp(46px,8.5vw,84px)}
 p{margin:0 0 14px}
 .rib{display:inline-block;background:var(--yellow);color:#111;transform:skewX(-9deg);padding:4px 20px 6px;margin:0 0 16px}
 .rib>*{display:inline-block;transform:skewX(9deg)}
-h2.rib{font-size:clamp(28px,5vw,40px)}
+h2.rib{font-size:clamp(30px,5vw,42px);background:none;color:var(--text);transform:none;padding:0 0 12px;margin:0 0 14px;position:relative}
+h2.rib>*{transform:none}
+h2.rib::after{content:"";display:block;width:84px;height:6px;background:var(--yellow);transform:skewX(-20deg);margin-top:10px}
 .sub{color:var(--muted);max-width:62ch;margin-bottom:24px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border:2px solid var(--yellow);border-radius:4px;font:800 19px/1 var(--display);font-style:italic;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;cursor:pointer}
 .btn.fill{background:var(--yellow);color:#111}
@@ -65,6 +69,9 @@ nav.scroll a{text-decoration:none;color:var(--muted)}
 
 .hero p.lead{font-size:19px;color:var(--muted);max-width:42ch}
 .hero .van{border:1px solid var(--line);border-radius:6px;width:100%}
+.btn{max-width:100%;text-align:center;overflow-wrap:anywhere}
+.hero p.lead{margin-top:16px}
+@media(max-width:560px){.hero .cta .btn{width:100%}}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .hero .small{font-size:14px;color:var(--muted);margin-top:14px}
 .facts{margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink2)}
@@ -255,6 +262,59 @@ img,video{max-width:100%;height:auto}
   nav.scroll a{display:block;padding:15px 2px;font-size:18px;border-bottom:1px solid var(--line);color:var(--text)}
   nav.scroll a:last-child{border-bottom:0}
 }
+
+/* ---- redesign: hero, services, calculator blocks, demo mode ---- */
+.hero{padding:40px 0 0}
+.hero-grid{display:grid;gap:28px;align-items:center}
+@media(min-width:900px){.hero{padding:56px 0 0}.hero-grid{grid-template-columns:1.15fr .85fr;gap:56px}}
+.hero-card{background:var(--graphite);border:1px solid var(--line);border-top:6px solid var(--yellow);border-radius:4px;padding:24px}
+.hero-card img{width:96px;height:96px;margin-bottom:12px;border-radius:8px}
+.hero-card h2{font-size:26px;margin-bottom:10px}
+.hero-card ul{list-style:none;margin:0 0 12px;padding:0}
+.hero-card li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.hero-card li b{font:800 24px/1 var(--display);font-style:italic;color:var(--yellow);white-space:nowrap}
+.hero-card p{font-size:14px;color:var(--muted);margin:0}
+.facts ul{grid-template-columns:1fr}
+.facts li{border-left:0;border-top:1px solid var(--line);text-align:left;padding:14px 16px}
+.facts li:first-child{border-top:0}
+.facts li a{text-decoration:none;color:var(--text);display:block}
+.facts li a:hover{text-decoration:underline;text-decoration-color:var(--yellow)}
+@media(min-width:800px){.facts ul{grid-template-columns:repeat(3,1fr)}.facts li{border-top:0!important;border-left:1px solid var(--line)!important;text-align:center}.facts li:first-child{border-left:0!important}}
+.svc{display:grid;gap:16px}
+@media(min-width:800px){.svc{grid-template-columns:repeat(3,1fr);gap:24px}}
+.svc article{background:var(--graphite);border:1px solid var(--line);border-radius:4px;padding:22px}
+.svc h3{font-size:25px;margin-bottom:6px}
+.svc .price{font:800 22px/1 var(--display);font-style:italic;color:var(--yellow);margin-bottom:12px}
+.svc p:last-child{margin:0;color:var(--muted)}
+.how{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:14px}
+@media(min-width:800px){.how{grid-template-columns:repeat(3,1fr);gap:24px}}
+.how li{counter-increment:s;background:var(--graphite);border:1px solid var(--line);border-radius:4px;padding:18px 18px 18px 64px;position:relative}
+.how li::before{content:counter(s);position:absolute;left:16px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--yellow);color:#111;font:800 22px/36px var(--display);text-align:center}
+/* calculateur: blocs */
+.blk{font:800 21px/1.1 var(--display);font-style:italic;text-transform:uppercase;margin:0 0 4px;padding:0}
+.grp{font:700 15px/1.3 var(--body);color:var(--muted);margin:6px 0 0;padding-top:4px}
+.grp b{color:var(--text)}
+fieldset.trip>legend.blk{margin-bottom:12px}
+.trip{background:var(--graphite);border:1px solid var(--line)!important;border-radius:4px;padding:18px!important}
+.dflt{font-size:14px;color:var(--muted);margin:0;border-left:4px solid var(--ice);padding-left:10px}
+@media(min-width:900px){.ticket{position:sticky;top:96px;align-self:start}}
+.req{background:var(--graphite);border:1px solid var(--line);border-radius:4px;padding:20px;max-width:none}
+.req>h3{font-size:26px}
+/* modo demo */
+.demo-badge{display:inline-block;margin-left:8px;padding:2px 7px;border:1px solid currentColor;border-radius:3px;font:700 11px/1.3 var(--body);font-style:normal;text-transform:none;letter-spacing:.02em}
+.toast{position:fixed;left:12px;right:12px;bottom:92px;z-index:50;max-width:520px;margin:0 auto;background:#fff;color:#111;border-left:6px solid var(--yellow);padding:12px 14px;border-radius:4px;font:600 15px/1.4 var(--body);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+/* barre mobile: total + action */
+.wabar{align-items:center;justify-content:space-between}
+.wabar .tot{display:grid;line-height:1.15;font-weight:700}
+.wabar .tot small{font-weight:500;color:var(--muted);font-size:12px}
+.wabar .tot b{font:800 24px/1 var(--display);font-style:italic;white-space:nowrap}
+.wabar{gap:8px;width:100%;max-width:100vw}
+.wabar .tot{min-width:0}
+.wabar a{flex:1 1 auto!important;min-width:0;padding:8px 12px;font-size:17px;line-height:1.1;white-space:normal}
+body.kbd .wabar{display:none!important}
+select,input[type=number],input[type=text],input[type=date],textarea{border-color:#6b6f75}
+.err{border-color:#ff8a80!important;box-shadow:0 0 0 2px #ff8a80}
+.errmsg{color:#ffb4ab;font-weight:600}
 </style>
 </head>
 <body>
@@ -267,59 +327,71 @@ img,video{max-width:100%;height:auto}
       <img src="img/logo-sm.webp" alt="" width="46" height="46">
       <span class="brand">Pneu Privilège</span>
       <nav class="main" aria-label="Menu">
-        <a href="#tarifs"><span class="fr">Tarifs</span><span class="en">Prices</span></a><a href="#calculateur"><span class="fr">Calculateur</span><span class="en">Calculator</span></a><a href="#deplacement"><span class="fr">Déplacement</span><span class="en">Travel</span></a><a href="#rabais"><span class="fr">Rabais</span><span class="en">Discounts</span></a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+        <a href="#tarifs"><span class="fr">Tarifs</span><span class="en">Prices</span></a><a href="#calculateur"><span class="fr">Calculateur</span><span class="en">Calculator</span></a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
       </nav>
       <div class="lang" role="group" aria-label="Langue / Language"><button type="button" id="b-fr" aria-pressed="true">FR</button><button type="button" id="b-en" aria-pressed="false">EN</button></div>
       <a class="btn fill tel" href="tel:+15145550100">(514) 555-0100</a>
       <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
     </div>
   </div>
-  <nav class="scroll" id="mnav" aria-label="Menu"><a href="#tarifs"><span class="fr">Tarifs</span><span class="en">Prices</span></a><a href="#calculateur"><span class="fr">Calculateur</span><span class="en">Calculator</span></a><a href="#deplacement"><span class="fr">Déplacement</span><span class="en">Travel</span></a><a href="#rabais"><span class="fr">Rabais</span><span class="en">Discounts</span></a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <nav class="scroll" id="mnav" aria-label="Menu"><a href="#tarifs"><span class="fr">Tarifs</span><span class="en">Prices</span></a><a href="#calculateur"><span class="fr">Calculateur</span><span class="en">Calculator</span></a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
 </header>
 
 <main>
 <section class="hero">
-  <div class="wrap">
-    <div>
-      <h1><span class="fr">Vos pneus changés chez vous.</span><span class="en">Your tires changed at your place.</span></h1>
-      <div class="rib" style="margin-top:18px;font:800 clamp(22px,4vw,30px)/1.1 var(--display);font-style:italic;text-transform:uppercase"><span><span class="fr">Toutes saisons. À votre porte.</span><span class="en">All seasons. At your door.</span></span></div>
-      <p class="lead"><span class="fr">Écrivez-nous par WhatsApp, téléphone ou courriel. Vous recevez le prix total avant le rendez-vous.</span><span class="en">Message us on WhatsApp, phone or email. You get the total price before the appointment.</span></p>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1><span class="fr">Vos pneus changés chez vous.</span><span class="en">Tire changes at your door.</span></h1>
+      <p class="lead"><span class="fr">Changement de pneus à domicile à Montréal. Calculez votre estimation en ligne. Le prix total est confirmé avant le rendez-vous.</span><span class="en">Mobile tire changes in Montréal. Get an estimate online. We'll confirm the total before your appointment.</span></p>
       <div class="cta">
-        <a class="btn fill" href="https://wa.me/15145550100"><span class="fr">Réserver par WhatsApp</span><span class="en">Book on WhatsApp</span></a>
-        <a class="btn line" href="#calculateur"><span class="fr">Calculer mon prix</span><span class="en">Work out my price</span></a>
+        <a class="btn fill" href="#calculateur"><span class="fr">Calculer mon prix</span><span class="en">Get an estimate</span></a>
+        <a class="btn line" href="#tarifs"><span class="fr">Voir les tarifs</span><span class="en">View pricing</span></a>
       </div>
-      <p class="small"><span class="fr">Le prix total est confirmé avant le rendez-vous.</span><span class="en">The total price is confirmed before the appointment.</span></p>
     </div>
+    <!-- Emplacement photo: remplacer ce bloc par une vraie photo autorisée du service (WebP, width/height déclarés, fetchpriority="high", sans lazy loading). -->
+    <aside class="hero-card" aria-labelledby="hc-h">
+      <img src="img/logo.webp" alt="Pneu Privilège" width="160" height="160" decoding="async" fetchpriority="high">
+      <h2 id="hc-h"><span class="fr">Prix de départ</span><span class="en">Starting prices</span></h2>
+      <ul>
+        <li><span><span class="fr">Changement sur roues, auto</span><span class="en">Tires on wheels, car</span></span><b><span class="fr">85 $</span><span class="en">$85</span></b></li>
+        <li><span><span class="fr">Montage et équilibrage, auto</span><span class="en">Mount and balance, car</span></span><b><span class="fr">110 $</span><span class="en">$110</span></b></li>
+        <li><span><span class="fr">Réparation de crevaison</span><span class="en">Puncture repair</span></span><b><span class="fr">20 $</span><span class="en">$20</span></b></li>
+      </ul>
+      <p><span class="fr">Déplacement en sus selon la distance. Taxes en sus si applicables.</span><span class="en">Travel extra, based on distance. Plus taxes if applicable.</span></p>
+    </aside>
   </div>
   <div class="facts"><div class="wrap"><ul>
-    <li><span class="fr">Prix total annoncé avant le rendez-vous</span><span class="en">Total price given before the appointment</span></li>
-    <li><span class="fr">Un seul déplacement par adresse</span><span class="en">One trip per address</span></li>
-    <li><span class="fr">Rabais dès le 2e véhicule</span><span class="en">Discount from the 2nd vehicle</span></li>
-    <li><span class="fr">Français et anglais</span><span class="en">French and English</span></li>
+    <li><span class="fr">Service à domicile, Montréal</span><span class="en">At-home service, Montréal</span></li>
+    <li><a href="#deplacement"><span class="fr">Un seul déplacement par adresse</span><span class="en">One trip per address</span></a></li>
+    <li><a href="#rabais"><span class="fr">Rabais dès le 2e véhicule</span><span class="en">Discount from the 2nd vehicle</span></a></li>
   </ul></div></div>
 </section>
 
-<section id="avantages">
+<section id="services">
   <div class="wrap">
-    <h2 class="rib"><span><span class="fr">Pourquoi chez vous</span><span class="en">Why at home</span></span></h2>
-    <p class="sub"><span class="fr">Aller au garage coûte du temps et de l'essence, avant même le prix des pneus. Chez vous, ces coûts disparaissent.</span><span class="en">Going to a garage costs time and fuel before you even pay for the tires. At home, those costs disappear.</span></p>
-    <ul class="adv">
-      <li><b class="fr">Votre temps</b><b class="en">Your time</b><span class="fr">Pas d'aller-retour, pas de salle d'attente, pas de congé à prendre. Vous gardez votre journée.</span><span class="en">No round trip, no waiting room, no time off work. You keep your day.</span></li>
-      <li><b class="fr">Zéro déplacement</b><b class="en">No driving</b><span class="fr">Pas d'essence, pas de stationnement, pas de roulage sur des pneus usés ou crevés pour vous rendre au garage.</span><span class="en">No fuel, no parking, and no driving on worn or flat tires to reach a garage.</span></li>
-      <li><b class="fr">Votre argent</b><b class="en">Your money</b><span class="fr">Un seul déplacement par adresse, 10 % de moins dès le 2e véhicule, 15 % dès 10 véhicules. Le prix total est confirmé avant le rendez-vous.</span><span class="en">One trip per address, 10% off from the 2nd vehicle, 15% from 10 vehicles. The total price is confirmed before the appointment.</span></li>
-    </ul>
-    <form id="adv-f" class="advf" onsubmit="return false">
-      <h3><span class="fr">Combien coûte un aller-retour au garage ?</span><span class="en">What does a trip to the garage cost?</span></h3>
-      <div class="advg">
-        <label class="f" for="a-km"><span class="fr">Distance aller-retour (km)</span><span class="en">Round-trip distance (km)</span><input id="a-km" type="number" min="0" max="200" value="20" inputmode="numeric"></label>
-        <label class="f" for="a-min"><span class="fr">Temps total perdu (min)</span><span class="en">Total time lost (min)</span><input id="a-min" type="number" min="0" max="600" value="90" inputmode="numeric"></label>
-        <label class="f" for="a-h"><span class="fr">Valeur de votre heure ($)</span><span class="en">Value of your hour ($)</span><input id="a-h" type="number" min="0" max="500" value="25" inputmode="numeric"></label>
-      </div>
-      <p class="advr"><span class="fr">Essence et usure ≈ <b id="a-fuel">3,00 $</b> · Temps ≈ <b id="a-time">37,50 $</b> · Total ≈ <b id="a-tot">40,50 $</b></span><span class="en">Fuel and wear ≈ <b id="a-fuel2">$3.00</b> · Time ≈ <b id="a-time2">$37.50</b> · Total ≈ <b id="a-tot2">$40.50</b></span></p>
-      <p class="fineprint"><span class="fr">Estimation à titre indicatif: essence calculée à 0,15 $/km; modifiez les chiffres selon votre situation. Ce coût s'ajoute au prix du service en garage.</span><span class="en">Indicative estimate: fuel at $0.15/km; change the numbers to fit your situation. This cost is on top of the garage's service price.</span></p>
-    </form>
+    <h2 class="rib"><span><span class="fr">Nos services</span><span class="en">Our services</span></span></h2>
+    <p class="sub"><span class="fr">Le changement sur roues remplace vos pneus déjà montés sur leurs jantes. Le montage s'adresse aux pneus neufs que nous installons sur vos jantes, équilibrage inclus.</span><span class="en">The tire change swaps tires that are already mounted on their wheels. Mounting is for new tires that we fit on your wheels, balancing included.</span></p>
+    <div class="svc">
+      <article>
+        <h3><span class="fr">Changement sur roues</span><span class="en">Tires on wheels</span></h3>
+        <p class="price"><span class="fr">dès 85 $</span><span class="en">from $85</span></p>
+        <p><span class="fr">Vos pneus d'hiver ou d'été sont déjà sur leurs jantes. Nous les changeons à votre adresse. Équilibrage en option.</span><span class="en">Your winter or summer tires are already on their wheels. We swap them at your address. Balancing is optional.</span></p>
+      </article>
+      <article>
+        <h3><span class="fr">Montage et équilibrage</span><span class="en">Mounting and balancing</span></h3>
+        <p class="price"><span class="fr">dès 110 $</span><span class="en">from $110</span></p>
+        <p><span class="fr">Vous fournissez des pneus neufs et vos jantes. Nous montons les pneus et équilibrons les 4 roues.</span><span class="en">You supply new tires and your wheels. We mount the tires and balance all 4 wheels.</span></p>
+      </article>
+      <article>
+        <h3><span class="fr">Réparation et TPMS</span><span class="en">Repair and TPMS</span></h3>
+        <p class="price"><span class="fr">dès 5 $</span><span class="en">from $5</span></p>
+        <p><span class="fr">Mèche pour une crevaison, valves et capteurs de pression TPMS, avec ou sans programmation.</span><span class="en">Plug repair for a puncture, valves and TPMS pressure sensors, with or without programming.</span></p>
+      </article>
+    </div>
   </div>
 </section>
+
+
 
 <section id="tarifs">
   <div class="wrap">
@@ -353,10 +425,7 @@ img,video{max-width:100%;height:auto}
         <p class="notice"><b><span class="fr">Pneus périmés refusés.</span><span class="en">Expired tires refused.</span></b> <span class="fr">Nous n'installons pas de pneus ayant dépassé leur date de validité. L'âge d'un pneu se lit sur son flanc, dans le code DOT (4 chiffres: semaine et année de fabrication). Un pneu trop vieux est dangereux, même s'il paraît neuf.</span><span class="en">We do not install tires that are past their expiry date. A tire's age is printed on its sidewall in the DOT code (4 digits: week and year of manufacture). A tire that is too old is unsafe, even if it looks new.</span></p>
 
       </div>
-      <div class="pics">
-        <img src="img/swap.webp" alt="Changement de pneus à domicile" loading="lazy" width="720" height="720">
-        <img src="img/balance.webp" alt="Équilibrage des roues" loading="lazy" width="720" height="720">
-      </div>
+      
     </div>
   </div>
 </section>
@@ -371,7 +440,8 @@ img,video{max-width:100%;height:auto}
         <button type="button" class="btn line" id="addveh"></button>
         <p class="hint" id="addhint"></p>
         <fieldset class="trip">
-          <label class="f" for="r-addr"><span class="fr">Adresse complète (numéro, rue, ville)</span><span class="en">Full address (number, street, city)</span><input id="r-addr" type="text" maxlength="160" autocomplete="street-address" required></label>
+          <legend class="blk"><span class="fr">Adresse et déplacement</span><span class="en">Address and travel</span></legend>
+          <label class="f" for="r-addr"><span class="fr">Adresse complète (numéro, rue, ville)</span><span class="en">Full address (number, street, city)</span><input id="r-addr" type="text" maxlength="160" autocomplete="street-address" required aria-describedby="dist-status"></label>
           <label class="f" for="r-post"><span class="fr">Code postal</span><span class="en">Postal code</span><input id="r-post" type="text" maxlength="7" autocomplete="postal-code" placeholder="H1V 3R2" autocapitalize="characters"></label>
           <div class="btns2">
             <button type="button" class="btn line" id="dist-go"><span class="fr">Calculer la distance</span><span class="en">Calculate the distance</span></button>
@@ -385,6 +455,7 @@ img,video{max-width:100%;height:auto}
             </div>
           </div>
           <p class="status" id="dist-status" role="status" aria-live="polite"></p>
+          <p class="dflt" id="dist-default"></p>
           <p class="hint"><span class="fr">Distance en ligne droite jusqu'à votre adresse, plus 20 % pour les courbes. Pour trouver l'adresse, elle est envoyée à OpenStreetMap (Nominatim) seulement quand vous la validez ou cliquez; ce site ne l'enregistre pas. « Utiliser ma position actuelle » lit votre position une seule fois, avec votre permission, sans suivi; la distance se calcule dans votre navigateur et seule l'adresse affichée est retrouvée via OpenStreetMap. Un lien vers l'adresse repérée est ajouté à votre message WhatsApp.</span><span class="en">Straight-line distance to your address, plus 20% for the curves. To find the address, it is sent to OpenStreetMap (Nominatim) only when you confirm it or click; this site does not store it. "Use my current location" reads your position once, with your permission, with no tracking; the distance is calculated in your browser and only the displayed address is looked up via OpenStreetMap. A link to the located address is added to your WhatsApp message.</span></p>
           <label class="f" for="km"><span class="fr">Distance de déplacement : <b id="kmv">8</b> km</span><span class="en">Travel distance: <b id="kmv2">8</b> km</span><input id="km" type="range" min="0" max="40" step="0.5" value="8"></label>
           <div class="rr"><span>0 km</span><span><span id="kmmax">40</span> km</span></div>
@@ -398,9 +469,9 @@ img,video{max-width:100%;height:auto}
       </div>
     </div>
     <form class="req" id="req" onsubmit="return false" novalidate aria-labelledby="req-h">
-      <h3 id="req-h"><span class="fr">Demander ce rendez-vous par WhatsApp</span><span class="en">Request this appointment on WhatsApp</span></h3>
+      <h3 id="req-h"><span class="fr">Votre demande de rendez-vous</span><span class="en">Your appointment request</span></h3>
       <p class="fineprint"><span class="fr">Votre estimation est jointe automatiquement. Le formulaire prépare un message à envoyer dans WhatsApp. Rien n'est enregistré sur ce site. Nous confirmons l'heure et le prix total par message.</span><span class="en">Your estimate is attached automatically. The form prepares a message to send in WhatsApp. Nothing is stored on this site. We confirm the time and total price by message.</span></p>
-      <label class="f" for="r-name"><span class="fr">Votre nom</span><span class="en">Your name</span><input id="r-name" type="text" maxlength="80" autocomplete="name" required></label>
+      <label class="f" for="r-name"><span class="fr">Votre nom</span><span class="en">Your name</span><input id="r-name" type="text" maxlength="80" autocomplete="name" required aria-describedby="r-status"></label>
       <div class="two">
         <label class="f" for="r-date"><span class="fr">Date souhaitée</span><span class="en">Preferred date</span><input id="r-date" type="date"></label>
         <label class="f" for="r-time"><span class="fr">Moment de la journée</span><span class="en">Time of day</span><select id="r-time"></select></label>
@@ -408,7 +479,7 @@ img,video{max-width:100%;height:auto}
       <label class="f" for="r-notes"><span class="fr">Remarques (facultatif)</span><span class="en">Notes (optional)</span><textarea id="r-notes" maxlength="300"></textarea></label>
       <p class="status" id="r-status" role="status" aria-live="polite"></p>
       <div class="btns">
-        <a class="btn fill" id="r-wa" href="#req" target="_blank" rel="noopener"><span class="fr">Envoyer sur WhatsApp</span><span class="en">Send on WhatsApp</span></a>
+        <a class="btn fill" id="r-wa" href="#req" target="_blank" rel="noopener"><span class="fr">Demander un rendez-vous (WhatsApp)</span><span class="en">Request an appointment (WhatsApp)</span></a>
         <a class="btn line" id="r-mail" href="#req"><span class="fr">Ou par courriel</span><span class="en">Or by email</span></a>
         <button class="btn line" id="r-copy" type="button"><span class="fr">Copier le résumé</span><span class="en">Copy summary</span></button>
       </div>
@@ -447,12 +518,36 @@ img,video{max-width:100%;height:auto}
 
 <section id="reserver">
   <div class="wrap">
-    <h2 class="rib"><span><span class="fr">Comment réserver</span><span class="en">How to book</span></span></h2>
+    <h2 class="rib"><span><span class="fr">Comment ça marche</span><span class="en">How it works</span></span></h2>
     <ol class="how">
-      <li><span class="fr"><b>Composez votre estimation</b> dans le calculateur: véhicules, services, adresse et date voulue. Envoyez-la sur WhatsApp.</span><span class="en"><b>Build your estimate</b> in the calculator: vehicles, services, address and the date you want. Send it on WhatsApp.</span></li>
-      <li><span class="fr"><b>Nous confirmons</b> l'heure et le prix total, taxes en sus si applicables.</span><span class="en"><b>We confirm</b> the time and the total price, plus taxes if applicable.</span></li>
-      <li><span class="fr"><b>Nous venons</b> changer vos roues à votre adresse.</span><span class="en"><b>We come</b> and swap your wheels at your address.</span></li>
+      <li><span class="fr"><b>Calculez</b> votre estimation: véhicules, services, adresse et date voulue.</span><span class="en"><b>Calculate</b> your estimate: vehicles, services, address and preferred date.</span></li>
+      <li><span class="fr"><b>Envoyez</b> votre demande de rendez-vous. Le message est préparé pour vous.</span><span class="en"><b>Send</b> your appointment request. The message is prepared for you.</span></li>
+      <li><span class="fr"><b>Recevez</b> la confirmation de l'heure et du prix total, taxes en sus si applicables.</span><span class="en"><b>Get</b> the confirmation of the time and total price, plus taxes if applicable.</span></li>
     </ol>
+  </div>
+</section>
+
+
+
+<section id="avantages">
+  <div class="wrap">
+    <h2 class="rib"><span><span class="fr">Pourquoi chez vous</span><span class="en">Why at home</span></span></h2>
+    <p class="sub"><span class="fr">Aller au garage coûte du temps et de l'essence, avant même le prix des pneus. Chez vous, ces coûts disparaissent.</span><span class="en">Going to a garage costs time and fuel before you even pay for the tires. At home, those costs disappear.</span></p>
+    <ul class="adv">
+      <li><b class="fr">Votre temps</b><b class="en">Your time</b><span class="fr">Pas d'aller-retour, pas de salle d'attente, pas de congé à prendre. Vous gardez votre journée.</span><span class="en">No round trip, no waiting room, no time off work. You keep your day.</span></li>
+      <li><b class="fr">Zéro déplacement</b><b class="en">No driving</b><span class="fr">Pas d'essence, pas de stationnement, pas de roulage sur des pneus usés ou crevés pour vous rendre au garage.</span><span class="en">No fuel, no parking, and no driving on worn or flat tires to reach a garage.</span></li>
+      <li><b class="fr">Votre argent</b><b class="en">Your money</b><span class="fr">Un seul déplacement par adresse, 10 % de moins dès le 2e véhicule, 15 % dès 10 véhicules. Le prix total est confirmé avant le rendez-vous.</span><span class="en">One trip per address, 10% off from the 2nd vehicle, 15% from 10 vehicles. The total price is confirmed before the appointment.</span></li>
+    </ul>
+    <form id="adv-f" class="advf" onsubmit="return false">
+      <h3><span class="fr">Combien coûte un aller-retour au garage ?</span><span class="en">What does a trip to the garage cost?</span></h3>
+      <div class="advg">
+        <label class="f" for="a-km"><span class="fr">Distance aller-retour (km)</span><span class="en">Round-trip distance (km)</span><input id="a-km" type="number" min="0" max="200" value="20" inputmode="numeric"></label>
+        <label class="f" for="a-min"><span class="fr">Temps total perdu (min)</span><span class="en">Total time lost (min)</span><input id="a-min" type="number" min="0" max="600" value="90" inputmode="numeric"></label>
+        <label class="f" for="a-h"><span class="fr">Valeur de votre heure ($)</span><span class="en">Value of your hour ($)</span><input id="a-h" type="number" min="0" max="500" value="25" inputmode="numeric"></label>
+      </div>
+      <p class="advr"><span class="fr">Essence et usure ≈ <b id="a-fuel">3,00 $</b> · Temps ≈ <b id="a-time">37,50 $</b> · Total ≈ <b id="a-tot">40,50 $</b></span><span class="en">Fuel and wear ≈ <b id="a-fuel2">$3.00</b> · Time ≈ <b id="a-time2">$37.50</b> · Total ≈ <b id="a-tot2">$40.50</b></span></p>
+      <p class="fineprint"><span class="fr">Estimation à titre indicatif: essence calculée à 0,15 $/km; modifiez les chiffres selon votre situation. Ce coût s'ajoute au prix du service en garage.</span><span class="en">Indicative estimate: fuel at $0.15/km; change the numbers to fit your situation. This cost is on top of the garage's service price.</span></p>
+    </form>
   </div>
 </section>
 
@@ -522,6 +617,8 @@ img,video{max-width:100%;height:auto}
     <div><span class="fr">Prix en dollars canadiens, taxes en sus si applicables. Ce site ne collecte aucune donnée personnelle.</span><span class="en">Prices in Canadian dollars, plus taxes if applicable. This site does not collect any personal data.</span></div>
   </div>
 </footer>
+<div class="wabar"><div class="tot"><small id="bar-lbl"></small><b id="bar-total"></b></div><a class="btn fill" id="bar-go" href="#req"></a></div>
+
 
 <script>
 (function(){
@@ -542,7 +639,7 @@ img,video{max-width:100%;height:auto}
       plug:'Réparation de crevaison (mèche), par pneu',valve:'Valve neuve, par unité',tp:'Capteur TPMS, par unité',sys:'Système TPMS complet',
       tp_install:'Capteur TPMS, installation sans programmation',tp_program:'Capteur TPMS, programmation seule',tp_both:'Capteur TPMS, installation et programmation',tp_none:'Aucun capteur',
       plan:'Plan annuel: deux saisons (hiver + été)',planHint:"Deux visites: pneus d'hiver à l'automne, pneus d'été au printemps. 10 % de rabais sur le changement ou le montage (équilibrage et run-flat inclus) des deux visites. Déplacement facturé à chaque visite. Non cumulable: le rabais le plus avantageux s'applique.",planOff:'Choisissez le changement de pneus ou le montage de pneus neufs.',plan2:'Plan annuel — 2e visite (saison suivante)',planDisc:'Rabais plan annuel (10 %), 2 visites',planBest:'Rabais véhicule supplémentaire retenu: plus avantageux que le plan annuel.',perVisit:'par visite',s1:'Saison 1 — cette visite',s2:'Saison 2 — visite suivante',s2d:'même service, déplacement inclus',s12:'Total des deux saisons',est2:'TOTAL ESTIMÉ, 2 SAISONS',estP2:'TOTAL ESTIMÉ, 2 SAISONS (sans le déplacement)',netvP:'Total du véhicule (2 saisons)',v2:'Deuxième visite à planifier à la saison suivante.',
-      rf1:'Avec le changement de pneus ou le montage de pneus neufs.',ex1:'Choisissez le changement de pneus OU le montage de pneus neufs, pas les deux.',inc1:'Inclus dans le montage de pneus neufs.',
+      rf1:'Avec le changement de pneus ou le montage de pneus neufs.',grpVeh:'Véhicule',grpMain:'Service principal (un seul choix)',grpAdd:'Ajouts',blkSvc:'Services',blkAddr:'Adresse et déplacement',dflt:'Distance par défaut: 8 km, une estimation que vous pouvez ajuster. Votre adresse n\'est pas encore validée.',barTot:'Total estimé',barGo:'Demander un rendez-vous',demoT:'Mode démo: coordonnées fictives. Aucun message n\'a été envoyé; vous pouvez copier le résumé.',demoB:'démo',ex1:'Choisissez le changement de pneus OU le montage de pneus neufs, pas les deux.',inc1:'Inclus dans le montage de pneus neufs.',
       inc2:'Inclus dans le système TPMS complet.',onreq:'Prix sur demande',onreqS:'Sur demande',sub:'Sous-total du véhicule',
       travel:'Déplacement',tdet:'de base + {km} km × 1,50 $',second:'Rabais véhicule supplémentaire (10 %)',fleet:'Rabais flotte (15 %)',total:'Total',none:'Choisissez au moins un service pour ce véhicule.',
       onreqnote:'Prix sur demande, non inclus dans le total: ',
@@ -555,7 +652,7 @@ img,video{max-width:100%;height:auto}
       plug:'Puncture plug repair, per tire',valve:'New valve, each',tp:'TPMS sensor, each',sys:'Complete TPMS system',
       tp_install:'TPMS sensor, installation without programming',tp_program:'TPMS sensor, programming only',tp_both:'TPMS sensor, installation and programming',tp_none:'No sensor',
       plan:'Annual plan: two seasons (winter + summer)',planHint:'Two visits: winter tires in the fall, summer tires in the spring. 10% off the tire swap or mounting (balancing and run-flat included) on both visits. Travel is charged on each visit. Cannot be combined: the best discount applies.',planOff:'Choose the tire swap or the mounting of new tires.',plan2:'Annual plan — 2nd visit (next season)',planDisc:'Annual plan discount (10%), 2 visits',planBest:'Additional vehicle discount kept: better than the annual plan.',perVisit:'per visit',s1:'Season 1 — this visit',s2:'Season 2 — next visit',s2d:'same service, travel included',s12:'Total for both seasons',est2:'ESTIMATED TOTAL, 2 SEASONS',estP2:'ESTIMATED TOTAL, 2 SEASONS (travel not included)',netvP:'Vehicle total (2 seasons)',v2:'Second visit to be scheduled next season.',
-      rf1:'With the tire swap or the mounting of new tires.',ex1:'Choose the tire swap OR the mounting of new tires, not both.',inc1:'Included in the mounting of new tires.',
+      rf1:'With the tire swap or the mounting of new tires.',grpVeh:'Vehicle',grpMain:'Main service (choose one)',grpAdd:'Add-ons',blkSvc:'Services',blkAddr:'Address and travel',dflt:'Default distance: 8 km, an estimate you can adjust. Your address has not been validated yet.',barTot:'Estimated total',barGo:'Request an appointment',demoT:'Demo mode: fictitious contact details. No message was sent; you can copy the summary.',demoB:'demo',ex1:'Choose the tire swap OR the mounting of new tires, not both.',inc1:'Included in the mounting of new tires.',
       inc2:'Included in the complete TPMS system.',onreq:'Price on request',onreqS:'On request',sub:'Vehicle subtotal',
       travel:'Travel',tdet:'base + {km} km × $1.50',second:'Additional vehicle discount (10%)',fleet:'Fleet discount (15%)',total:'Total',none:'Choose at least one service for this vehicle.',
       onreqnote:'Price on request, not included in the total: ',
@@ -639,11 +736,12 @@ img,video{max-width:100%;height:auto}
       (v.tp?'<label for="o-'+v.id+'-tpq">'+t.qty+'</label><input type="number" id="o-'+v.id+'-tpq" data-v="'+v.id+'" data-k="tpQ" min="1" max="'+MAXQ.tp+'" value="'+v.tpQ+'" inputmode="numeric">':'')+'</div></div>';
     return '<fieldset class="veh" data-card="'+v.id+'"><legend><span>'+t.veh+' '+(idx+1)+'</span>'+
       (vehicles.length>1?'<button type="button" class="rm" data-act="rm" data-v="'+v.id+'" aria-label="'+t.rm+' '+t.veh+' '+(idx+1)+'">'+t.rm+'</button>':'')+'</legend>'+
-      '<div class="two"><label class="f" for="c-'+v.id+'">'+t.cat+'<select id="c-'+v.id+'" data-v="'+v.id+'" data-k="cat">'+cats+'</select></label>'+
+      '<p class="grp"><b>'+t.grpVeh+'</b></p><div class="two"><label class="f" for="c-'+v.id+'">'+t.cat+'<select id="c-'+v.id+'" data-v="'+v.id+'" data-k="cat">'+cats+'</select></label>'+
       '<label class="f" for="d-'+v.id+'">'+t.desc+'<input type="text" id="d-'+v.id+'" data-v="'+v.id+'" data-k="desc" maxlength="40" value="'+esc(v.desc)+'"></label></div>'+
-      '<div class="opts">'+
+      '<p class="grp"><b>'+t.blkSvc+'</b> — '+t.grpMain+'</p><div class="opts">'+
         optRow(v,l,'swap',{price:P.swap[c],hint:t.ex1})+
         optRow(v,l,'mount',{price:P.mount[c]})+
+        '</div><p class="grp"><b>'+t.grpAdd+'</b></p><div class="opts">'+
         optRow(v,l,'bal',{price:P.bal[c],off:v.mount,hint:v.mount?t.inc1:''})+
         optRow(v,l,'rf',{price:P.rf,off:!v.swap&&!v.mount,hint:(!v.swap&&!v.mount)?t.rf1:''})+
         optRow(v,l,'plan',{priceTxt:'−10 %',off:!v.swap&&!v.mount,hint:(!v.swap&&!v.mount)?t.planOff:t.planHint})+
@@ -690,6 +788,9 @@ img,video{max-width:100%;height:auto}
     $('kmv').textContent=$('kmv2').textContent=kmTxt;
     $('kmmax').textContent=$('km').max;
     $('dist-status').textContent=dstat?t[dstat[0]].replace('{km}',dstat[1]!=null?String(dstat[1]).replace('.',l==='fr'?',':'.'):''):'';
+    var dd=$('dist-default');if(dd){dd.textContent=(kmSrc==='route'||dstat)?'':t.dflt;dd.hidden=!dd.textContent}
+    var bt=$('bar-total');if(bt)bt.textContent=r.pending?money(r.total,l)+' +':money(r.total,l);
+    var bl=$('bar-lbl');if(bl)bl.textContent=t.barTot;var bg=$('bar-go');if(bg)bg.textContent=t.barGo;
     window.PP_LAST=r;
   }
   function buildMessage(l){
@@ -774,7 +875,7 @@ img,video{max-width:100%;height:auto}
   function guard(e){
     var s=ready(),t=TX[lang()];
     if(busy){e.preventDefault();$('r-status').textContent=t.dWait;return}
-    if(!s.all){e.preventDefault();$('r-status').textContent=s.svc?t.bad:t.nosvc;
+    if(!s.all){e.preventDefault();$('r-status').textContent=s.svc?t.bad:t.nosvc;['r-name','r-addr'].forEach(function(id){var el=$(id);if(el){var bad=!clean(el.value);el.classList.toggle('err',bad);if(bad)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid')}});
       if(!s.svc){var f=box.querySelector('input[type=checkbox]');if(f)f.focus()}else($('r-name').value.length>1?$('r-addr'):$('r-name')).focus()}
     else $('r-status').textContent='';
   }
@@ -897,7 +998,6 @@ img,video{max-width:100%;height:auto}
   ['a-km','a-min','a-h'].forEach(function(i){$(i).addEventListener('input',r)});r();
 })();
 </script>
-<div class="wabar"><a class="btn fill" href="https://wa.me/15145550100"><span class="fr">Réserver par WhatsApp</span><span class="en">Book on WhatsApp</span></a></div>
 <script>
 (function(){var b=document.getElementById('burger'),n=document.getElementById('mnav');if(!b||!n)return;
 function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}
@@ -906,6 +1006,32 @@ n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
 document.addEventListener('click',function(e){if(!e.target.closest('header'))set(false)});
 window.addEventListener('resize',function(){if(window.innerWidth>=900)set(false)});
+})();
+</script>
+<script>
+/* Mode démo: actif tant que le bandeau de test est présent (coordonnées fictives). Aucun contact n'est déclenché. */
+(function(){
+  var bar=document.getElementById('testbar');if(!bar)return;
+  var L=function(){return document.documentElement.lang==='en'?'en':'fr'};
+  var MSG={fr:"Mode démo: coordonnées fictives. Aucun message n'a été envoyé; vous pouvez copier le résumé.",en:'Demo mode: fictitious contact details. No message was sent; you can copy the summary.'};
+  var sel='a[href^="tel:"],a[href^="mailto:"],a[href^="https://wa.me/"]';
+  document.querySelectorAll(sel).forEach(function(a){
+    var b=document.createElement('span');b.className='demo-badge';
+    b.innerHTML='<span class="fr">démo</span><span class="en">demo</span>';a.appendChild(b);a.setAttribute('data-demo','1');
+  });
+  var tt;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest(sel);if(!a)return;
+    e.preventDefault();
+    var t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}
+    t.textContent=MSG[L()];t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},5000);
+  },true);
+})();
+/* Barre mobile: se masque pendant la saisie (clavier ouvert). */
+(function(){
+  var f='input,select,textarea';
+  document.addEventListener('focusin',function(e){if(e.target.matches(f))document.body.classList.add('kbd')});
+  document.addEventListener('focusout',function(e){if(e.target.matches(f))document.body.classList.remove('kbd')});
 })();
 </script>
 <div class="ver" style="text-align:center;font-size:12px;color:var(--muted);padding:6px 0 0">v2026-12-20d</div>
