@@ -352,13 +352,17 @@ details p{line-height:1.6}
 .follow{display:grid;gap:10px}
 .follow p{margin:0;font-weight:700}
 .contact .follow{grid-column:1/-1}
+.hero-card p.zonehours{margin-top:12px;color:var(--text);font-size:14px}
+.zone{margin:0;padding:10px 12px;border-left:4px solid #ff8a80;background:#2a1a1a;color:#ffd7d2;font-weight:600;border-radius:2px}
+.zone.info{border-left-color:var(--ice);background:#12222c;color:#d6f0ff}
+.zone[hidden]{display:none}
 </style>
 </head>
 <body>
 <div id="testbar" style="background:#ffd21f;color:#111;text-align:center;font:700 14px/1.4 system-ui;padding:6px 10px">SITE DE TEST / TEST SITE: coordonnées fictives, ne pas appeler. / fictitious contact details.</div>
 
 <aside class="promobar" aria-label="Promotions"><div class="wrap">
-  <a href="#nouveau-client"><span class="fr"><b>Nouveau client: −20 %</b> avec le code BIENVENUE20</span><span class="en"><b>New customer: 20% off</b> with code BIENVENUE20</span></a>
+  <a href="#nouveau-client"><span class="fr"><b>Nouveau client: −10 %</b> avec le code BIENVENUE10</span><span class="en"><b>New customer: 10% off</b> with code BIENVENUE10</span></a>
   <a href="#recommandation"><span class="fr"><b>Recommandez-nous: −5 %</b> par client recommandé</span><span class="en"><b>Refer a friend: 5% off</b> per referred customer</span></a>
 </div></aside>
 <div class="stripe" aria-hidden="true"></div>
@@ -399,7 +403,8 @@ details p{line-height:1.6}
         <li><span><span class="fr">Réparation de crevaison</span><span class="en">Puncture repair</span></span><b><span class="fr">20 $</span><span class="en">$20</span></b></li>
       </ul>
       <p><span class="fr">Déplacement en sus selon la distance. Taxes en sus si applicables.</span><span class="en">Travel extra, based on distance. Plus taxes if applicable.</span></p>
-      <p class="promo"><a href="#nouveau-client"><span class="fr">Nouveau client? <b>−20 %</b> avec le code BIENVENUE20</span><span class="en">New customer? <b>20% off</b> with code BIENVENUE20</span></a></p>
+      <p class="zonehours"><span class="fr">Zone de service: jusqu'à 100 km de notre point de départ. Du lundi au samedi, de 7 h à 19 h.</span><span class="en">Service area: up to 100 km from our starting point. Monday to Saturday, 7 a.m. to 7 p.m.</span></p>
+      <p class="promo"><a href="#nouveau-client"><span class="fr">Nouveau client? <b>−10 %</b> avec le code BIENVENUE10</span><span class="en">New customer? <b>10% off</b> with code BIENVENUE10</span></a></p>
     </aside>
   </div>
   <div class="facts"><div class="wrap"><ul>
@@ -498,9 +503,10 @@ details p{line-height:1.6}
           </div>
           <p class="status" id="dist-status" role="status" aria-live="polite"></p>
           <p class="dflt" id="dist-default"></p>
+          <p class="zone" id="zone-warn" role="alert" hidden></p>
           <p class="hint"><span class="fr">Distance en ligne droite jusqu'à votre adresse, plus 20 % pour les courbes. Pour trouver l'adresse, elle est envoyée à OpenStreetMap (Nominatim) seulement quand vous la validez ou cliquez; ce site ne l'enregistre pas. « Utiliser ma position actuelle » lit votre position une seule fois, avec votre permission, sans suivi; la distance se calcule dans votre navigateur et seule l'adresse affichée est retrouvée via OpenStreetMap. Un lien vers l'adresse repérée est ajouté à votre message WhatsApp.</span><span class="en">Straight-line distance to your address, plus 20% for the curves. To find the address, it is sent to OpenStreetMap (Nominatim) only when you confirm it or click; this site does not store it. "Use my current location" reads your position once, with your permission, with no tracking; the distance is calculated in your browser and only the displayed address is looked up via OpenStreetMap. A link to the located address is added to your WhatsApp message.</span></p>
-          <label class="f" for="km"><span class="fr">Distance de déplacement : <b id="kmv">8</b> km</span><span class="en">Travel distance: <b id="kmv2">8</b> km</span><input id="km" type="range" min="0" max="40" step="0.5" value="8"></label>
-          <div class="rr"><span>0 km</span><span><span id="kmmax">40</span> km</span></div>
+          <label class="f" for="km"><span class="fr">Distance de déplacement : <b id="kmv">8</b> km</span><span class="en">Travel distance: <b id="kmv2">8</b> km</span><input id="km" type="range" min="0" max="100" step="0.5" value="8"></label>
+          <div class="rr"><span>0 km</span><span><span id="kmmax">100</span> km</span></div>
           <p class="hint"><span class="fr">Vous pouvez aussi ajuster la distance à la main. Tous les véhicules sont à la même adresse: un seul déplacement. Pour une autre adresse, faites une demande séparée.</span><span class="en">You can also adjust the distance by hand. All vehicles are at the same address: one travel fee only. For another address, send a separate request.</span></p>
         </fieldset>
         <fieldset class="cpn">
@@ -510,7 +516,7 @@ details p{line-height:1.6}
             <button type="button" class="btn line" id="cpn-apply"><span class="fr">Appliquer</span><span class="en">Apply</span></button>
             <button type="button" class="btn line" id="cpn-rm" hidden><span class="fr">Retirer</span><span class="en">Remove</span></button>
           </div>
-          <p class="hint"><span class="fr">Nouveau client? Essayez BIENVENUE20. Programme de recommandation: voir « Rabais ».</span><span class="en">New customer? Try BIENVENUE20. Referral program: see “Discounts”.</span></p>
+          <p class="hint"><span class="fr">Nouveau client? Essayez BIENVENUE10. Programme de recommandation: voir « Rabais ».</span><span class="en">New customer? Try BIENVENUE10. Referral program: see “Discounts”.</span></p>
           <p class="status" id="cpn-status" role="status" aria-live="polite"></p>
         </fieldset>
       </div>
@@ -525,7 +531,7 @@ details p{line-height:1.6}
       <p class="fineprint"><span class="fr">Votre estimation est jointe automatiquement. Le formulaire prépare un message à envoyer dans WhatsApp. Rien n'est enregistré sur ce site. Nous confirmons l'heure et le prix total par message.</span><span class="en">Your estimate is attached automatically. The form prepares a message to send in WhatsApp. Nothing is stored on this site. We confirm the time and total price by message.</span></p>
       <label class="f" for="r-name"><span class="fr">Votre nom</span><span class="en">Your name</span><input id="r-name" type="text" maxlength="80" autocomplete="name" required aria-describedby="r-status"></label>
       <div class="two">
-        <label class="f" for="r-date"><span class="fr">Date souhaitée</span><span class="en">Preferred date</span><input id="r-date" type="date"></label>
+        <label class="f" for="r-date"><span class="fr">Date souhaitée</span><span class="en">Preferred date</span><input id="r-date" type="date" aria-describedby="r-datenote"></label>
         <label class="f" for="r-time"><span class="fr">Moment de la journée</span><span class="en">Time of day</span><select id="r-time"></select></label>
       </div>
       <fieldset class="refbox"><legend class="blk"><span class="fr">Recommandé par un ami? (facultatif)</span><span class="en">Referred by a friend? (optional)</span></legend>
@@ -536,6 +542,7 @@ details p{line-height:1.6}
         <p class="fineprint" id="r-refnote"><span class="fr">Indiquez-le seulement avec l'accord de cette personne. Il sert à lui attribuer son rabais de recommandation; rien n'est enregistré sur ce site.</span><span class="en">Enter it only with this person's consent. It is used to credit their referral discount; nothing is stored on this site.</span></p>
       </fieldset>
       <label class="f" for="r-notes"><span class="fr">Remarques (facultatif)</span><span class="en">Notes (optional)</span><textarea id="r-notes" maxlength="300"></textarea></label>
+      <p class="fineprint" id="r-datenote"><span class="fr">Rendez-vous du lundi au samedi, de 7 h à 19 h, sur confirmation. Fermé le dimanche.</span><span class="en">Appointments Monday to Saturday, 7 a.m. to 7 p.m., subject to confirmation. Closed on Sundays.</span></p>
       <p class="status" id="r-status" role="status" aria-live="polite"></p>
       <div class="btns">
         <a class="btn fill" id="r-wa" href="#req" target="_blank" rel="noopener"><span class="fr">Demander un rendez-vous (WhatsApp)</span><span class="en">Request an appointment (WhatsApp)</span></a>
@@ -567,8 +574,8 @@ details p{line-height:1.6}
   <div class="wrap">
     <h2 class="rib"><span><span class="fr">Rabais</span><span class="en">Discounts</span></span></h2>
     <ul class="deals">
-      <li id="nouveau-client"><span class="n">−20 %</span><div><b><span class="fr">Nouveau client</span><span class="en">New customer</span></b><span><span class="fr">Sur les services de votre premier rendez-vous, avec le code <b class="code">BIENVENUE20</b>. Entrez-le dans le calculateur: le rabais s'applique aux services, pas au déplacement.</span><span class="en">On the services of your first appointment, with the code <b class="code">BIENVENUE20</b>. Enter it in the calculator: the discount applies to services, not to travel.</span></span></div></li>
       <li><span class="n">−15 %</span><div><b><span class="fr">Flotte de 10 véhicules et plus</span><span class="en">Fleet of 10 vehicles or more</span></b><span><span class="fr">Sur chaque véhicule, au même endroit, pour les entreprises et les stationnements d'entreprise.</span><span class="en">On every vehicle at the same location, for businesses and company parking lots.</span></span></div></li>
+      <li id="nouveau-client"><span class="n">−10 %</span><div><b><span class="fr">Nouveau client</span><span class="en">New customer</span></b><span><span class="fr">Sur les services de votre premier rendez-vous, avec le code <b class="code">BIENVENUE10</b>. Entrez-le dans le calculateur: le rabais s'applique aux services, pas au déplacement.</span><span class="en">On the services of your first appointment, with the code <b class="code">BIENVENUE10</b>. Enter it in the calculator: the discount applies to services, not to travel.</span></span></div></li>
       <li><span class="n">−10 %</span><div><b><span class="fr">Deuxième véhicule</span><span class="en">Second vehicle</span></b><span><span class="fr">Sur le service du deuxième véhicule à la même adresse. Le véhicule le plus cher paie le plein prix.</span><span class="en">On the second vehicle's service at the same address. The most expensive vehicle pays full price.</span></span></div></li>
       <li><span class="n">−10 %</span><div><b><span class="fr">Plan annuel: deux saisons</span><span class="en">Annual plan: two seasons</span></b><span><span class="fr">Réservez vos deux changements de l'année, pneus d'hiver à l'automne et pneus d'été au printemps, pour le même véhicule: 10 % de rabais sur le service des deux visites. Déplacement facturé normalement; non cumulable avec les autres rabais (le plus avantageux s'applique).</span><span class="en">Book both changes of the year for the same vehicle, winter tires in fall and summer tires in spring: 10% off the service on both visits. Travel is charged as usual; cannot be combined with other discounts (the best one applies).</span></span></div></li>
       <li id="recommandation"><span class="n">−5 %</span><div><b><span class="fr">Recommandez-nous</span><span class="en">Refer a friend</span></b><span><span class="fr">5 % de rabais sur votre prochain service pour chaque client recommandé qui effectue le service. Les rabais s'additionnent pendant un an. Votre ami indique votre nom dans « Recommandé par » en demandant son rendez-vous; nous vous remettons ensuite votre code personnel.</span><span class="en">5% off your next service for each referred customer who completes a service. Discounts add up for one year. Your friend enters your name in “Referred by” when requesting an appointment; we then give you your personal code.</span></span></div></li>
@@ -668,7 +675,8 @@ details p{line-height:1.6}
     <details><summary><span class="fr">Combien de temps dure un changement de pneus à domicile ?</span><span class="en">How long does a mobile tire change take?</span></summary><p><span class="fr">La durée dépend du nombre de véhicules et des services choisis (changement, équilibrage, réparation, capteurs). Nous ne garantissons pas de durée fixe à l'avance: lors de la confirmation, nous vous précisons l'horaire et le temps à prévoir pour votre demande.</span><span class="en">The duration depends on the number of vehicles and the services chosen (swap, balancing, repair, sensors). We do not guarantee a fixed duration in advance: when we confirm, we tell you the schedule and the time to plan for your request.</span></p></details>
     <details><summary><span class="fr">Comment le rendez-vous est-il confirmé ?</span><span class="en">How is the appointment confirmed?</span></summary><p><span class="fr">Le calculateur prépare un message avec votre estimation, votre adresse et la date souhaitée. Vous l'envoyez par WhatsApp (ou par courriel). Nous répondons pour confirmer l'heure et le prix total, taxes en sus si applicables. L'estimation n'est pas contractuelle: le prix final est confirmé avant le rendez-vous. Rien n'est enregistré sur ce site.</span><span class="en">The calculator prepares a message with your estimate, your address and your preferred date. You send it on WhatsApp (or by email). We reply to confirm the time and the total price, plus taxes if applicable. The estimate is not binding: the final price is confirmed before the appointment. Nothing is stored on this site.</span></p></details>
     <details><summary><span class="fr">Dois-je être présent ?</span><span class="en">Do I need to be there?</span></summary><p><span class="fr">Contactez-nous pour convenir de l'accès à votre stationnement et de votre présence selon votre situation.</span><span class="en">Contact us to agree on parking access and whether you need to be present, based on your situation.</span></p></details>
-    <details><summary><span class="fr">Quels secteurs desservez-vous ?</span><span class="en">Which areas do you serve?</span></summary><p><span class="fr">Montréal et les environs. Envoyez-nous votre adresse et nous confirmons si nous pouvons vous servir.</span><span class="en">Montréal and surrounding areas. Send us your address and we will confirm whether we can serve you.</span></p></details>
+    <details><summary><span class="fr">Quels sont vos jours et heures de service ?</span><span class="en">What are your service days and hours?</span></summary><p><span class="fr">Nous prenons les rendez-vous du lundi au samedi, de 7 h à 19 h. Nous ne servons pas le dimanche. L'heure exacte est confirmée avec vous avant le rendez-vous.</span><span class="en">We take appointments Monday to Saturday, from 7 a.m. to 7 p.m. We do not serve on Sundays. The exact time is confirmed with you before the appointment.</span></p></details>
+    <details><summary><span class="fr">Quels secteurs desservez-vous ?</span><span class="en">Which areas do you serve?</span></summary><p><span class="fr">Montréal et les environs. Envoyez-nous votre adresse et nous confirmons si nous pouvons vous servir. Notre zone de service s'étend jusqu'à 100 km de notre point de départ; les flottes de plus de 10 véhicules font exception et sont confirmées au cas par cas.</span><span class="en">Montréal and surrounding areas. Send us your address and we will confirm whether we can serve you. Our service area extends up to 100 km from our starting point; fleets of more than 10 vehicles are an exception and are confirmed case by case.</span></p></details>
   </div>
 </section>
 
@@ -677,7 +685,7 @@ details p{line-height:1.6}
     <div>
       <h2 class="rib"><span>Contact</span></h2>
       <a class="phone" href="tel:+15145550100">(514) 555-0100</a>
-      <p class="sub" style="margin-top:12px"><span class="fr">Envoyez votre adresse, votre véhicule et la date voulue. Nous répondons avec le prix total.</span><span class="en">Send your address, vehicle and preferred date. We reply with the total price.</span></p>
+      <p class="sub" style="margin-top:12px"><span class="fr">Envoyez votre adresse, votre véhicule et la date voulue. Nous répondons avec le prix total. Rendez-vous du lundi au samedi, de 7 h à 19 h.</span><span class="en">Send your address, vehicle and preferred date. We reply with the total price. Appointments Monday to Saturday, 7 a.m. to 7 p.m.</span></p>
     </div>
     <div class="btns">
       <a class="btn fill" href="https://wa.me/15145550100">WhatsApp</a>
@@ -692,7 +700,7 @@ details p{line-height:1.6}
   <div class="wrap">
     <div><b>Pneu Privilège</b> · <span class="fr">Service de pneus à domicile, Montréal</span><span class="en">Mobile tire service, Montréal</span></div>
     <ul class="social foot" aria-label="Réseaux sociaux / Social media"><li><a href="#" data-social="facebook" aria-label="Facebook"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></span><span class="sn">Facebook</span></a></li><li><a href="#" data-social="instagram" aria-label="Instagram"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg></span><span class="sn">Instagram</span></a></li><li><a href="#" data-social="tiktok" aria-label="TikTok"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span><span class="sn">TikTok</span></a></li></ul>
-    <div><span class="fr">Prix en dollars canadiens, taxes en sus si applicables. Ce site ne collecte aucune donnée personnelle.</span><span class="en">Prices in Canadian dollars, plus taxes if applicable. This site does not collect any personal data.</span></div>
+    <div><span class="fr">Prix en dollars canadiens, taxes en sus si applicables. Zone de service: 100 km (flottes de plus de 10 véhicules: nous contacter). Lundi au samedi, 7 h à 19 h. Ce site ne collecte aucune donnée personnelle.</span><span class="en">Prices in Canadian dollars, plus taxes if applicable. Service area: 100 km (fleets of more than 10 vehicles: contact us). Monday to Saturday, 7 a.m. to 7 p.m. This site does not collect any personal data.</span></div>
   </div>
 </footer>
 <div class="wabar"><div class="tot"><small id="bar-lbl"></small><b id="bar-total"></b></div><a class="btn fill" id="bar-go" href="#req"></a></div>
@@ -710,7 +718,7 @@ details p{line-height:1.6}
   /* Prix approuvés (en cents), identiques au tableau « Tarifs ». */
   var P={swap:{car:8500,suv:9500,truck:11000},bal:{car:3000,suv:3500,truck:4000},mount:{car:11000,suv:13500,truck:15500},
     rf:2500,plug:2000,valve:500,tp:{install:6000,program:2000,both:8000},base:1000,rate:150,second:10,fleet:15,fleetMin:10,plan:10};
-  var MAXV=20,MAXQ={plug:5,valve:8,tp:8};
+  var ZONE_KM=100,FLEET_ZONE=10,MAXV=20,MAXQ={plug:5,valve:8,tp:8};
   var CAT={car:{fr:'Auto',en:'Car'},suv:{fr:'VUS / fourgonnette',en:'SUV / van'},truck:{fr:'Camionnette',en:'Pickup'}};
   var TX={
     fr:{veh:'Véhicule',cat:'Catégorie',desc:'Modèle (facultatif)',rm:'Retirer',add:'Ajouter un véhicule',max:'Maximum de 20 véhicules par demande.',qty:'Quantité',
@@ -718,27 +726,27 @@ details p{line-height:1.6}
       plug:'Réparation de crevaison (mèche), par pneu',valve:'Valve neuve, par unité',tp:'Capteur TPMS, par unité',sys:'Système TPMS complet',
       tp_install:'Capteur TPMS, installation sans programmation',tp_program:'Capteur TPMS, programmation seule',tp_both:'Capteur TPMS, installation et programmation',tp_none:'Aucun capteur',
       plan:'Plan annuel: deux saisons (hiver + été)',planHint:"Deux visites: pneus d'hiver à l'automne, pneus d'été au printemps. 10 % de rabais sur le changement ou le montage (équilibrage et run-flat inclus) des deux visites. Déplacement facturé à chaque visite. Non cumulable: le rabais le plus avantageux s'applique.",planOff:'Choisissez le changement de pneus ou le montage de pneus neufs.',plan2:'Plan annuel — 2e visite (saison suivante)',planDisc:'Rabais plan annuel (10 %), 2 visites',planBest:'Rabais véhicule supplémentaire retenu: plus avantageux que le plan annuel.',perVisit:'par visite',s1:'Saison 1 — cette visite',s2:'Saison 2 — visite suivante',s2d:'même service, déplacement inclus',s12:'Total des deux saisons',est2:'TOTAL ESTIMÉ, 2 SAISONS',estP2:'TOTAL ESTIMÉ, 2 SAISONS (sans le déplacement)',netvP:'Total du véhicule (2 saisons)',v2:'Deuxième visite à planifier à la saison suivante.',
-      rf1:'Avec le changement de pneus ou le montage de pneus neufs.',qtyL:'Nombre de véhicules identiques',qtyH:'Même service pour chacun (max. 20 véhicules au total).',vehs:'Véhicules',each:'chacun',cpnRow:'Code promo',cpnExp:'Ce code a expiré.',refL:'Recommandé par',cpnOk:'Code {c} appliqué: rabais sur les services (déplacement exclu).',cpnBad:'Code non reconnu. Vérifiez l\'orthographe ou envoyez-le avec votre demande: nous le validerons.',cpnEmpty:'Entrez un code.',cpnMsg:'Code promo ou carte-cadeau',cpnPend:'à valider par nous',grpVeh:'Véhicule',grpMain:'Service principal (un seul choix)',grpAdd:'Ajouts',blkSvc:'Services',blkAddr:'Adresse et déplacement',dflt:'Distance par défaut: 8 km, une estimation que vous pouvez ajuster. Votre adresse n\'est pas encore validée.',barTot:'Total estimé',barGo:'Demander un rendez-vous',demoT:'Mode démo: coordonnées fictives. Aucun message n\'a été envoyé; vous pouvez copier le résumé.',demoB:'démo',ex1:'Choisissez le changement de pneus OU le montage de pneus neufs, pas les deux.',inc1:'Inclus dans le montage de pneus neufs.',
+      rf1:'Avec le changement de pneus ou le montage de pneus neufs.',zoneBad:'Cette adresse est à plus de 100 km de notre point de départ, hors de notre zone de service. Les flottes de plus de 10 véhicules font exception: ajoutez vos véhicules ou contactez-nous.',zoneFleet:'Flotte de plus de 10 véhicules: adresse au-delà de 100 km, zone et déplacement confirmés par nous.',zoneFleetMsg:'Flotte de plus de 10 véhicules, adresse à plus de 100 km: zone à confirmer',dayBad:'Nous servons du lundi au samedi, de 7 h à 19 h. Choisissez une autre date (pas le dimanche).',qtyL:'Nombre de véhicules identiques',qtyH:'Même service pour chacun (max. 20 véhicules au total).',vehs:'Véhicules',each:'chacun',cpnRow:'Code promo',cpnExp:'Ce code a expiré.',refL:'Recommandé par',cpnOk:'Code {c} appliqué: rabais sur les services (déplacement exclu).',cpnBad:'Code non reconnu. Vérifiez l\'orthographe ou envoyez-le avec votre demande: nous le validerons.',cpnEmpty:'Entrez un code.',cpnMsg:'Code promo ou carte-cadeau',cpnPend:'à valider par nous',grpVeh:'Véhicule',grpMain:'Service principal (un seul choix)',grpAdd:'Ajouts',blkSvc:'Services',blkAddr:'Adresse et déplacement',dflt:'Distance par défaut: 8 km, une estimation que vous pouvez ajuster. Votre adresse n\'est pas encore validée.',barTot:'Total estimé',barGo:'Demander un rendez-vous',demoT:'Mode démo: coordonnées fictives. Aucun message n\'a été envoyé; vous pouvez copier le résumé.',demoB:'démo',ex1:'Choisissez le changement de pneus OU le montage de pneus neufs, pas les deux.',inc1:'Inclus dans le montage de pneus neufs.',
       inc2:'Inclus dans le système TPMS complet.',onreq:'Prix sur demande',onreqS:'Sur demande',sub:'Sous-total du véhicule',
       travel:'Déplacement',tdet:'de base + {km} km × 1,50 $',second:'Rabais véhicule supplémentaire (10 %)',fleet:'Rabais flotte (15 %)',total:'Total',none:'Choisissez au moins un service pour ce véhicule.',
       onreqnote:'Prix sur demande, non inclus dans le total: ',
       nm:'Nom',svc:'Services',addr:'Adresse',date:'Date souhaitée',notes:'Remarques',hello:'Bonjour Pneu Privilège, je souhaite demander un rendez-vous.',
       oneTrip:'un seul déplacement pour tous les véhicules',tbd:'à discuter',netv:'Total du véhicule',est:'TOTAL ESTIMÉ',taxes:'taxes en sus si applicables',
       okc:'Résumé copié.',dCalc:'Calcul en cours…',dOk:'Distance estimée (ligne droite + 20 %) depuis notre base: {km} km.',dNf:"Adresse introuvable: le déplacement sera confirmé manuellement. Vous pouvez préciser la rue et la ville, ou ajuster la distance à la main.",dErr:'Calcul indisponible pour le moment: le déplacement sera confirmé manuellement. Vous pouvez aussi ajuster la distance à la main.',dStale:"Adresse modifiée: la distance sera recalculée.",dPost:'Code postal invalide (exemple: H1V 3R2).',dGpsDenied:'Permission refusée. Entrez votre adresse à la main.',dGpsNA:'Position indisponible. Entrez votre adresse à la main.',dGpsTO:'Délai dépassé. Réessayez ou entrez votre adresse à la main.',dGpsHttps:'La position exige une connexion sécurisée (https). Entrez votre adresse à la main.',foundQ:'Adresse repérée: {a}. Est-ce la bonne adresse ?',foundOk:'Adresse confirmée: {a}.',foundGps:"Position détectée. Vérifiez ou entrez votre adresse complète, puis confirmez.",lConf:'confirmée par le client',lCheck:'à vérifier',lLinkA:"Carte de l'adresse",lLinkG:'Position actuelle (GPS), carte',dWait:'Calcul de la distance en cours. Réessayez dans un instant.',tpend:'À confirmer',tpendNote:'Déplacement non inclus: nous le confirmons manuellement avec votre adresse.',tpendMsg:'à confirmer manuellement',estP:'TOTAL ESTIMÉ (sans le déplacement)',dGps:'Position refusée ou indisponible. Entrez votre adresse.',dMan:'Distance ajustée à la main.',dNeed:"Entrez d'abord l'adresse du rendez-vous.",kmRoute:'ligne droite + 20 %',kmMan:'estimée à la main',bad:'Indiquez votre nom et l\'adresse du rendez-vous.',nosvc:'Choisissez au moins un service pour chaque véhicule.',
-      times:['Peu importe','Matin','Après-midi','Fin de journée'],mail:'Demande de rendez-vous',timeTxt:['','le matin','en après-midi','en fin de journée']},
+      times:['Peu importe','Matin (dès 7 h)','Après-midi','Fin de journée (jusqu\'à 19 h)'],mail:'Demande de rendez-vous',timeTxt:['','le matin','en après-midi','en fin de journée']},
     en:{veh:'Vehicle',cat:'Category',desc:'Model (optional)',rm:'Remove',add:'Add a vehicle',max:'Maximum of 20 vehicles per request.',qty:'Quantity',
       swap:'Swap of 4 tires already mounted on wheels',mount:'Mounting of 4 new tires on your wheels (balancing included)',bal:'Balancing of all 4 wheels',rf:'Run-flat or low-profile tires (45 and under)',
       plug:'Puncture plug repair, per tire',valve:'New valve, each',tp:'TPMS sensor, each',sys:'Complete TPMS system',
       tp_install:'TPMS sensor, installation without programming',tp_program:'TPMS sensor, programming only',tp_both:'TPMS sensor, installation and programming',tp_none:'No sensor',
       plan:'Annual plan: two seasons (winter + summer)',planHint:'Two visits: winter tires in the fall, summer tires in the spring. 10% off the tire swap or mounting (balancing and run-flat included) on both visits. Travel is charged on each visit. Cannot be combined: the best discount applies.',planOff:'Choose the tire swap or the mounting of new tires.',plan2:'Annual plan — 2nd visit (next season)',planDisc:'Annual plan discount (10%), 2 visits',planBest:'Additional vehicle discount kept: better than the annual plan.',perVisit:'per visit',s1:'Season 1 — this visit',s2:'Season 2 — next visit',s2d:'same service, travel included',s12:'Total for both seasons',est2:'ESTIMATED TOTAL, 2 SEASONS',estP2:'ESTIMATED TOTAL, 2 SEASONS (travel not included)',netvP:'Vehicle total (2 seasons)',v2:'Second visit to be scheduled next season.',
-      rf1:'With the tire swap or the mounting of new tires.',qtyL:'Number of identical vehicles',qtyH:'Same service for each (max. 20 vehicles in total).',vehs:'Vehicles',each:'each',cpnRow:'Promo code',cpnExp:'This code has expired.',refL:'Referred by',cpnOk:'Code {c} applied: discount on services (travel excluded).',cpnBad:'Code not recognized. Check the spelling or send it with your request: we will validate it.',cpnEmpty:'Enter a code.',cpnMsg:'Promo code or gift card',cpnPend:'to be validated by us',grpVeh:'Vehicle',grpMain:'Main service (choose one)',grpAdd:'Add-ons',blkSvc:'Services',blkAddr:'Address and travel',dflt:'Default distance: 8 km, an estimate you can adjust. Your address has not been validated yet.',barTot:'Estimated total',barGo:'Request an appointment',demoT:'Demo mode: fictitious contact details. No message was sent; you can copy the summary.',demoB:'demo',ex1:'Choose the tire swap OR the mounting of new tires, not both.',inc1:'Included in the mounting of new tires.',
+      rf1:'With the tire swap or the mounting of new tires.',zoneBad:'This address is more than 100 km from our starting point, outside our service area. Fleets of more than 10 vehicles are an exception: add your vehicles or contact us.',zoneFleet:'Fleet of more than 10 vehicles: address beyond 100 km, area and travel confirmed by us.',zoneFleetMsg:'Fleet of more than 10 vehicles, address over 100 km: area to be confirmed',dayBad:'We serve Monday to Saturday, 7 a.m. to 7 p.m. Choose another date (not Sunday).',qtyL:'Number of identical vehicles',qtyH:'Same service for each (max. 20 vehicles in total).',vehs:'Vehicles',each:'each',cpnRow:'Promo code',cpnExp:'This code has expired.',refL:'Referred by',cpnOk:'Code {c} applied: discount on services (travel excluded).',cpnBad:'Code not recognized. Check the spelling or send it with your request: we will validate it.',cpnEmpty:'Enter a code.',cpnMsg:'Promo code or gift card',cpnPend:'to be validated by us',grpVeh:'Vehicle',grpMain:'Main service (choose one)',grpAdd:'Add-ons',blkSvc:'Services',blkAddr:'Address and travel',dflt:'Default distance: 8 km, an estimate you can adjust. Your address has not been validated yet.',barTot:'Estimated total',barGo:'Request an appointment',demoT:'Demo mode: fictitious contact details. No message was sent; you can copy the summary.',demoB:'demo',ex1:'Choose the tire swap OR the mounting of new tires, not both.',inc1:'Included in the mounting of new tires.',
       inc2:'Included in the complete TPMS system.',onreq:'Price on request',onreqS:'On request',sub:'Vehicle subtotal',
       travel:'Travel',tdet:'base + {km} km × $1.50',second:'Additional vehicle discount (10%)',fleet:'Fleet discount (15%)',total:'Total',none:'Choose at least one service for this vehicle.',
       onreqnote:'Price on request, not included in the total: ',
       nm:'Name',svc:'Services',addr:'Address',date:'Preferred date',notes:'Notes',hello:'Hello Pneu Privilège, I would like to request an appointment.',
       oneTrip:'one travel fee for all vehicles',tbd:'to be discussed',netv:'Vehicle total',est:'ESTIMATED TOTAL',taxes:'plus taxes if applicable',
       okc:'Summary copied.',dCalc:'Calculating…',dOk:'Estimated distance (straight line + 20%) from our base: {km} km.',dNf:'Address not found: travel will be confirmed manually. You can add the street and city, or adjust the distance by hand.',dErr:'Calculation unavailable right now: travel will be confirmed manually. You can also adjust the distance by hand.',dStale:'Address changed: the distance will be recalculated.',dPost:'Invalid postal code (example: H1V 3R2).',dGpsDenied:'Permission denied. Please enter your address by hand.',dGpsNA:'Location unavailable. Please enter your address by hand.',dGpsTO:'Timed out. Try again or enter your address by hand.',dGpsHttps:'Location requires a secure (https) connection. Please enter your address by hand.',foundQ:'Address found: {a}. Is this the right address?',foundOk:'Address confirmed: {a}.',foundGps:'Location detected. Check or enter your full address, then confirm.',lConf:'confirmed by the customer',lCheck:'to be verified',lLinkA:'Address map',lLinkG:'Current location (GPS), map',dWait:'Distance calculation in progress. Please try again in a moment.',tpend:'To be confirmed',tpendNote:'Travel not included: we confirm it manually with your address.',tpendMsg:'to be confirmed manually',estP:'ESTIMATED TOTAL (travel not included)',dGps:'Location denied or unavailable. Please enter your address.',dMan:'Distance adjusted by hand.',dNeed:'Enter the appointment address first.',kmRoute:'straight line + 20%',kmMan:'estimated by hand',bad:'Please enter your name and the appointment address.',nosvc:'Choose at least one service for each vehicle.',
-      times:['Any time','Morning','Afternoon','Late afternoon'],mail:'Appointment request',timeTxt:['','morning','afternoon','late afternoon']}
+      times:['Any time','Morning (from 7 a.m.)','Afternoon','Late afternoon (until 7 p.m.)'],mail:'Appointment request',timeTxt:['','morning','afternoon','late afternoon']}
   };
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function clean(v){return String(v||'').replace(/[\u0000-\u001F\u007F]/g,' ').replace(/\s+/g,' ').trim()}
@@ -880,6 +888,7 @@ details p{line-height:1.6}
     $('kmv').textContent=$('kmv2').textContent=kmTxt;
     $('kmmax').textContent=$('km').max;
     $('dist-status').textContent=dstat?t[dstat[0]].replace('{km}',dstat[1]!=null?String(dstat[1]).replace('.',l==='fr'?',':'.'):''):'';
+    var zs=zoneState(),zw=$('zone-warn');if(zw){zw.textContent=!zs.over?'':(zs.fleet?t.zoneFleet:t.zoneBad);zw.hidden=!zw.textContent;zw.className='zone '+(zs.ok?'info':'bad')}
     var dd=$('dist-default');if(dd){dd.textContent=(kmSrc==='route'||dstat)?'':t.dflt;dd.hidden=!dd.textContent}
     var bt=$('bar-total');if(bt)bt.textContent=r.pending?money(r.total,l)+' +':money(r.total,l);
     var bl=$('bar-lbl');if(bl)bl.textContent=t.barTot;var bg=$('bar-go');if(bg)bg.textContent=t.barGo;
@@ -903,6 +912,7 @@ details p{line-height:1.6}
       if(x.disc||x.S>0)o.push((x.S>0?t.netvP:t.netv)+': '+money(x.net,l));
     });
     var kmTxt=String(r.kmr).replace('.',l==='fr'?',':'.');
+    if(zoneState().over&&zoneState().fleet)o.push('',t.zoneFleetMsg);
     if(r.coupon&&r.coupon.c>0)o.push('',t.cpnRow+' ('+r.coupon.code+'): '+money(-r.coupon.c,l));
     else if(pendingCode)o.push('',t.cpnMsg+': '+pendingCode+' ('+t.cpnPend+')');
     var pv=r.hasPlan?' / '+t.perVisit:'';
@@ -917,10 +927,13 @@ details p{line-height:1.6}
   }
   var NUM=(document.querySelector('a[href^="https://wa.me/"]').getAttribute('href').match(/wa\.me\/(\d+)/)||[])[1];
   var EMAIL=(document.querySelector('a[href^="mailto:"]').getAttribute('href')||'').replace('mailto:','');
+  function zoneState(){var over=!pending&&km>ZONE_KM,fleet=totalV()>FLEET_ZONE;return{over:over,fleet:fleet,ok:!over||fleet}}
+  function isSunday(){var d=$('r-date').value;if(!d)return false;var p=d.split('-');return new Date(+p[0],+p[1]-1,+p[2]).getDay()===0}
   function ready(){
     var okForm=clean($('r-name').value).length>1&&clean($('r-addr').value).length>3;
     var okSvc=vehicles.every(function(v){return items(v).length>0});
-    return{form:okForm,svc:okSvc,all:okForm&&okSvc};
+    var okZone=zoneState().ok,okDay=!isSunday();
+    return{form:okForm,svc:okSvc,zone:okZone,day:okDay,all:okForm&&okSvc&&okZone&&okDay};
   }
   function renderForm(){
     var l=lang(),t=TX[l],sel=$('r-time'),v=sel.value||'0';
@@ -931,6 +944,7 @@ details p{line-height:1.6}
     $('r-mail').setAttribute('href','mailto:'+EMAIL+'?subject='+encodeURIComponent(t.mail)+'&body='+encodeURIComponent(msg));
     $('r-wa').dataset.ok=ok;$('r-mail').dataset.ok=ok;
     if(ok)$('r-status').textContent='';
+    var dt=$('r-date');if(!isSunday()){dt.classList.remove('err');dt.removeAttribute('aria-invalid')}
     window.PP_MSG=msg;
   }
   function renderAll(){renderBuilder();renderTicket();renderForm();renderConfirm()}
@@ -973,8 +987,8 @@ details p{line-height:1.6}
   function guard(e){
     var s=ready(),t=TX[lang()];
     if(busy){e.preventDefault();$('r-status').textContent=t.dWait;return}
-    if(!s.all){e.preventDefault();$('r-status').textContent=s.svc?t.bad:t.nosvc;['r-name','r-addr'].forEach(function(id){var el=$(id);if(el){var bad=!clean(el.value);el.classList.toggle('err',bad);if(bad)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid')}});
-      if(!s.svc){var f=box.querySelector('input[type=checkbox]');if(f)f.focus()}else($('r-name').value.length>1?$('r-addr'):$('r-name')).focus()}
+    if(!s.all){e.preventDefault();$('r-status').textContent=!s.svc?t.nosvc:!s.zone?t.zoneBad:!s.day?t.dayBad:t.bad;['r-name','r-addr'].forEach(function(id){var el=$(id);if(el){var bad=!clean(el.value);el.classList.toggle('err',bad);if(bad)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid')}});
+      if(!s.svc){var f=box.querySelector('input[type=checkbox]');if(f)f.focus()}else if(!s.zone){$('r-addr').focus()}else if(!s.day){$('r-date').setAttribute('aria-invalid','true');$('r-date').classList.add('err');$('r-date').focus()}else($('r-name').value.length>1?$('r-addr'):$('r-name')).focus()}
     else $('r-status').textContent='';
   }
   $('r-wa').addEventListener('click',guard);$('r-mail').addEventListener('click',guard);
@@ -1011,7 +1025,7 @@ details p{line-height:1.6}
     return Promise.resolve(Math.round(d*10)/10);
   }
   function applyKm(v){
-    km=v;kmSrc='route';pending=false;var s=$('km');s.max=Math.max(40,Math.ceil(v));s.value=v;dstat=['dOk',v];update();
+    km=v;kmSrc='route';pending=false;var s=$('km');s.max=Math.max(100,Math.ceil(v));s.value=v;dstat=['dOk',v];update();
   }
   function setBusy(b){busy=b;$('dist-go').disabled=b;$('dist-gps').disabled=b;if(b){dstat=['dCalc',null];renderTicket()}if(typeof renderConfirm==='function')renderConfirm()}
   var POST=/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/;
@@ -1177,6 +1191,6 @@ window.addEventListener('resize',function(){if(window.innerWidth>=900)set(false)
   });
 })();
 </script>
-<div class="ver" style="text-align:center;font-size:12px;color:var(--muted);padding:6px 0 0">v2026-12-20o</div>
+<div class="ver" style="text-align:center;font-size:12px;color:var(--muted);padding:6px 0 0">v2026-12-21a</div>
 </body>
 </html>

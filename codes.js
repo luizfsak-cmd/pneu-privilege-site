@@ -8,8 +8,8 @@
    - max = plafond du pourcentage total (facultatif). */
 window.PP_CODES={
 
-  /* Nouveaux clients: 20 % sur les services. */
-  BIENVENUE20:{pct:20},
+  /* Nouveaux clients: 10 % sur les services. */
+  BIENVENUE10:{pct:10},
 
   /* Programme de recommandation: 5 % par client recommandé qui a fait le service,
      valide 1 an à partir du service de ce client. Un code par client qui recommande.
