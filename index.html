@@ -139,6 +139,8 @@ textarea{min-height:84px;resize:vertical}
 .btns2{display:flex;flex-wrap:wrap;gap:10px}.btns2 .btn{min-height:46px;font-size:17px}
 .trip .status{margin:0;min-height:1.4em;color:var(--yellow);font-weight:600}
 .trip{display:grid;gap:14px}
+.confirm{border:1px solid var(--yellow);border-radius:4px;padding:14px;display:grid;gap:12px}.confirm p{margin:0;font-weight:600}
+.trip .two2{display:grid;gap:14px}
 /* calculateur */
 .calc{display:grid;gap:26px}
 @media(min-width:900px){.calc{grid-template-columns:1fr 1fr;gap:40px;align-items:start}}
@@ -330,13 +332,21 @@ details p a,ul.adv a{color:var(--yellow)}
         <button type="button" class="btn line" id="addveh"></button>
         <p class="hint" id="addhint"></p>
         <fieldset class="trip">
-          <label class="f" for="r-addr"><span class="fr">Adresse du rendez-vous (rue, ville)</span><span class="en">Appointment address (street, city)</span><input id="r-addr" type="text" maxlength="160" autocomplete="street-address" required></label>
+          <label class="f" for="r-addr"><span class="fr">Adresse complète (numéro, rue, ville)</span><span class="en">Full address (number, street, city)</span><input id="r-addr" type="text" maxlength="160" autocomplete="street-address" required></label>
+          <label class="f" for="r-post"><span class="fr">Code postal</span><span class="en">Postal code</span><input id="r-post" type="text" maxlength="7" autocomplete="postal-code" placeholder="H1V 3R2" autocapitalize="characters"></label>
           <div class="btns2">
             <button type="button" class="btn line" id="dist-go"><span class="fr">Calculer la distance</span><span class="en">Calculate the distance</span></button>
-            <button type="button" class="btn line" id="dist-gps"><span class="fr">Utiliser ma position</span><span class="en">Use my location</span></button>
+            <button type="button" class="btn line" id="dist-gps"><span class="fr">Utiliser ma position actuelle</span><span class="en">Use my current location</span></button>
+          </div>
+          <div class="confirm" id="addr-confirm" hidden>
+            <p id="addr-found"></p>
+            <div class="btns2">
+              <button type="button" class="btn fill" id="addr-ok"><span class="fr">Oui, c'est la bonne adresse</span><span class="en">Yes, this is the right address</span></button>
+              <button type="button" class="btn line" id="addr-fix"><span class="fr">Corriger l'adresse</span><span class="en">Correct the address</span></button>
+            </div>
           </div>
           <p class="status" id="dist-status" role="status" aria-live="polite"></p>
-          <p class="hint"><span class="fr">Distance en ligne droite jusqu'à votre adresse, plus 20 % pour les courbes. Pour trouver l'adresse, elle est envoyée à OpenStreetMap (Nominatim) seulement quand vous cliquez; ce site ne l'enregistre pas. Avec « Utiliser ma position », la distance se calcule dans votre navigateur et seule l'adresse affichée est retrouvée via OpenStreetMap.</span><span class="en">Straight-line distance to your address, plus 20% for the curves. To find the address, it is sent to OpenStreetMap (Nominatim) only when you click; this site does not store it. With "Use my location", the distance is calculated in your browser and only the displayed address is looked up via OpenStreetMap.</span></p>
+          <p class="hint"><span class="fr">Distance en ligne droite jusqu'à votre adresse, plus 20 % pour les courbes. Pour trouver l'adresse, elle est envoyée à OpenStreetMap (Nominatim) seulement quand vous la validez ou cliquez; ce site ne l'enregistre pas. « Utiliser ma position actuelle » lit votre position une seule fois, avec votre permission, sans suivi; la distance se calcule dans votre navigateur et seule l'adresse affichée est retrouvée via OpenStreetMap. Un lien vers l'adresse repérée est ajouté à votre message WhatsApp.</span><span class="en">Straight-line distance to your address, plus 20% for the curves. To find the address, it is sent to OpenStreetMap (Nominatim) only when you confirm it or click; this site does not store it. "Use my current location" reads your position once, with your permission, with no tracking; the distance is calculated in your browser and only the displayed address is looked up via OpenStreetMap. A link to the located address is added to your WhatsApp message.</span></p>
           <label class="f" for="km"><span class="fr">Distance de déplacement : <b id="kmv">8</b> km</span><span class="en">Travel distance: <b id="kmv2">8</b> km</span><input id="km" type="range" min="0" max="40" step="0.5" value="8"></label>
           <div class="rr"><span>0 km</span><span><span id="kmmax">40</span> km</span></div>
           <p class="hint"><span class="fr">Vous pouvez aussi ajuster la distance à la main. Tous les véhicules sont à la même adresse: un seul déplacement. Pour une autre adresse, faites une demande séparée.</span><span class="en">You can also adjust the distance by hand. All vehicles are at the same address: one travel fee only. For another address, send a separate request.</span></p>
@@ -498,7 +508,7 @@ details p a,ul.adv a{color:var(--yellow)}
       onreqnote:'Prix sur demande, non inclus dans le total: ',
       nm:'Nom',svc:'Services',addr:'Adresse',date:'Date souhaitée',notes:'Remarques',hello:'Bonjour Pneu Privilège, je souhaite demander un rendez-vous.',
       oneTrip:'un seul déplacement pour tous les véhicules',tbd:'à discuter',netv:'Total du véhicule',est:'TOTAL ESTIMÉ',taxes:'taxes en sus si applicables',
-      okc:'Résumé copié.',dCalc:'Calcul en cours…',dOk:'Distance estimée (ligne droite + 20 %) depuis notre base: {km} km.',dNf:"Adresse introuvable: le déplacement sera confirmé manuellement. Vous pouvez préciser la rue et la ville, ou ajuster la distance à la main.",dErr:'Calcul indisponible pour le moment: le déplacement sera confirmé manuellement. Vous pouvez aussi ajuster la distance à la main.',dStale:"Adresse modifiée: la distance sera recalculée.",dWait:'Calcul de la distance en cours. Réessayez dans un instant.',tpend:'À confirmer',tpendNote:'Déplacement non inclus: nous le confirmons manuellement avec votre adresse.',tpendMsg:'à confirmer manuellement',estP:'TOTAL ESTIMÉ (sans le déplacement)',dGps:'Position refusée ou indisponible. Entrez votre adresse.',dMan:'Distance ajustée à la main.',dNeed:"Entrez d'abord l'adresse du rendez-vous.",kmRoute:'ligne droite + 20 %',kmMan:'estimée à la main',bad:'Indiquez votre nom et l\'adresse du rendez-vous.',nosvc:'Choisissez au moins un service pour chaque véhicule.',
+      okc:'Résumé copié.',dCalc:'Calcul en cours…',dOk:'Distance estimée (ligne droite + 20 %) depuis notre base: {km} km.',dNf:"Adresse introuvable: le déplacement sera confirmé manuellement. Vous pouvez préciser la rue et la ville, ou ajuster la distance à la main.",dErr:'Calcul indisponible pour le moment: le déplacement sera confirmé manuellement. Vous pouvez aussi ajuster la distance à la main.',dStale:"Adresse modifiée: la distance sera recalculée.",dPost:'Code postal invalide (exemple: H1V 3R2).',dGpsDenied:'Permission refusée. Entrez votre adresse à la main.',dGpsNA:'Position indisponible. Entrez votre adresse à la main.',dGpsTO:'Délai dépassé. Réessayez ou entrez votre adresse à la main.',dGpsHttps:'La position exige une connexion sécurisée (https). Entrez votre adresse à la main.',foundQ:'Adresse repérée: {a}. Est-ce la bonne adresse ?',foundOk:'Adresse confirmée: {a}.',foundGps:"Position détectée. Vérifiez ou entrez votre adresse complète, puis confirmez.",lConf:'confirmée par le client',lCheck:'à vérifier',lLinkA:"Carte de l'adresse",lLinkG:'Position actuelle (GPS), carte',dWait:'Calcul de la distance en cours. Réessayez dans un instant.',tpend:'À confirmer',tpendNote:'Déplacement non inclus: nous le confirmons manuellement avec votre adresse.',tpendMsg:'à confirmer manuellement',estP:'TOTAL ESTIMÉ (sans le déplacement)',dGps:'Position refusée ou indisponible. Entrez votre adresse.',dMan:'Distance ajustée à la main.',dNeed:"Entrez d'abord l'adresse du rendez-vous.",kmRoute:'ligne droite + 20 %',kmMan:'estimée à la main',bad:'Indiquez votre nom et l\'adresse du rendez-vous.',nosvc:'Choisissez au moins un service pour chaque véhicule.',
       times:['Peu importe','Matin','Après-midi','Fin de journée'],mail:'Demande de rendez-vous',timeTxt:['','le matin','en après-midi','en fin de journée']},
     en:{veh:'Vehicle',cat:'Category',desc:'Model (optional)',rm:'Remove',add:'Add a vehicle',max:'Maximum of 20 vehicles per request.',qty:'Quantity',
       swap:'Swap of 4 tires already mounted on wheels',mount:'Mounting of 4 new tires on your wheels (balancing included)',bal:'Balancing of all 4 wheels',rf:'Run-flat or low-profile tires (45 and under)',
@@ -510,7 +520,7 @@ details p a,ul.adv a{color:var(--yellow)}
       onreqnote:'Price on request, not included in the total: ',
       nm:'Name',svc:'Services',addr:'Address',date:'Preferred date',notes:'Notes',hello:'Hello Pneu Privilège, I would like to request an appointment.',
       oneTrip:'one travel fee for all vehicles',tbd:'to be discussed',netv:'Vehicle total',est:'ESTIMATED TOTAL',taxes:'plus taxes if applicable',
-      okc:'Summary copied.',dCalc:'Calculating…',dOk:'Estimated distance (straight line + 20%) from our base: {km} km.',dNf:'Address not found: travel will be confirmed manually. You can add the street and city, or adjust the distance by hand.',dErr:'Calculation unavailable right now: travel will be confirmed manually. You can also adjust the distance by hand.',dStale:'Address changed: the distance will be recalculated.',dWait:'Distance calculation in progress. Please try again in a moment.',tpend:'To be confirmed',tpendNote:'Travel not included: we confirm it manually with your address.',tpendMsg:'to be confirmed manually',estP:'ESTIMATED TOTAL (travel not included)',dGps:'Location denied or unavailable. Please enter your address.',dMan:'Distance adjusted by hand.',dNeed:'Enter the appointment address first.',kmRoute:'straight line + 20%',kmMan:'estimated by hand',bad:'Please enter your name and the appointment address.',nosvc:'Choose at least one service for each vehicle.',
+      okc:'Summary copied.',dCalc:'Calculating…',dOk:'Estimated distance (straight line + 20%) from our base: {km} km.',dNf:'Address not found: travel will be confirmed manually. You can add the street and city, or adjust the distance by hand.',dErr:'Calculation unavailable right now: travel will be confirmed manually. You can also adjust the distance by hand.',dStale:'Address changed: the distance will be recalculated.',dPost:'Invalid postal code (example: H1V 3R2).',dGpsDenied:'Permission denied. Please enter your address by hand.',dGpsNA:'Location unavailable. Please enter your address by hand.',dGpsTO:'Timed out. Try again or enter your address by hand.',dGpsHttps:'Location requires a secure (https) connection. Please enter your address by hand.',foundQ:'Address found: {a}. Is this the right address?',foundOk:'Address confirmed: {a}.',foundGps:'Location detected. Check or enter your full address, then confirm.',lConf:'confirmed by the customer',lCheck:'to be verified',lLinkA:'Address map',lLinkG:'Current location (GPS), map',dWait:'Distance calculation in progress. Please try again in a moment.',tpend:'To be confirmed',tpendNote:'Travel not included: we confirm it manually with your address.',tpendMsg:'to be confirmed manually',estP:'ESTIMATED TOTAL (travel not included)',dGps:'Location denied or unavailable. Please enter your address.',dMan:'Distance adjusted by hand.',dNeed:'Enter the appointment address first.',kmRoute:'straight line + 20%',kmMan:'estimated by hand',bad:'Please enter your name and the appointment address.',nosvc:'Choose at least one service for each vehicle.',
       times:['Any time','Morning','Afternoon','Late afternoon'],mail:'Appointment request',timeTxt:['','morning','afternoon','late afternoon']}
   };
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -518,7 +528,7 @@ details p a,ul.adv a{color:var(--yellow)}
   function money(c,l){var s=(Math.abs(c)/100).toFixed(2);return l==='fr'?(c<0?'−':'')+s.replace('.',',')+' $':(c<0?'−$':'$')+s}
   function clampQ(n,max){n=parseInt(n,10);return isNaN(n)?1:Math.max(1,Math.min(max,n))}
 
-  var nextId=1,vehicles=[],km=8,kmSrc='manual',dstat=null,busy=false,pending=false,lastAddr='';
+  var nextId=1,vehicles=[],km=8,kmSrc='manual',dstat=null,busy=false,pending=false,lastAddr='',loc=null,confirmed=false;
   /* Point de départ: repère public dans le secteur du Village olympique (Montréal), arrondi à 0,01° (environ 1 km). Ce n'est ni une adresse ni des coordonnées exactes. */
   var ORIGIN={lat:45.57,lon:-73.55};
   function newVeh(){return{id:nextId++,cat:'car',desc:'',swap:true,mount:false,bal:false,rf:false,plug:false,plugQ:1,valve:false,valveQ:1,tp:'',tpQ:1,sys:false}}
@@ -628,7 +638,9 @@ details p a,ul.adv a{color:var(--yellow)}
     var tm=parseInt($('r-time').value,10)||0,d=$('r-date').value;
     o.push(t.hello,'');
     o.push(t.nm+': '+clean($('r-name').value));
-    o.push(t.addr+': '+clean($('r-addr').value)+' ('+t.oneTrip+')');
+    o.push(t.addr+': '+fullAddr()+' ('+(confirmed?t.lConf:t.lCheck)+')');
+    if(loc&&(loc.src==='gps'||fullAddr()===lastAddr))o.push((loc.src==='gps'?t.lLinkG:t.lLinkA)+': https://www.google.com/maps/search/?api=1&query='+loc.lat.toFixed(5)+','+loc.lon.toFixed(5));
+    o.push(t.oneTrip.charAt(0).toUpperCase()+t.oneTrip.slice(1)+'.');
     o.push(t.date+': '+(d||t.tbd)+(tm?', '+t.timeTxt[tm]:''));
     r.rows.forEach(function(x){
       o.push('','== '+vname(x,l).toUpperCase()+' ==');
@@ -661,7 +673,7 @@ details p a,ul.adv a{color:var(--yellow)}
     if(ok)$('r-status').textContent='';
     window.PP_MSG=msg;
   }
-  function renderAll(){renderBuilder();renderTicket();renderForm()}
+  function renderAll(){renderBuilder();renderTicket();renderForm();renderConfirm()}
   function update(){renderTicket();renderForm()}
 
   /* ---------- Événements ---------- */
@@ -694,7 +706,7 @@ details p a,ul.adv a{color:var(--yellow)}
     var cards=box.querySelectorAll('.veh');var last=cards[cards.length-1];var f=last&&last.querySelector('select');if(f)f.focus();
   });
   $('km').addEventListener('input',function(){km=parseFloat($('km').value)||0;kmSrc='manual';pending=false;dstat=['dMan',null];update()});
-  ['r-name','r-addr','r-date','r-time','r-notes'].forEach(function(i){$(i).addEventListener('input',renderForm);$(i).addEventListener('change',renderForm)});
+  ['r-name','r-addr','r-post','r-date','r-time','r-notes'].forEach(function(i){$(i).addEventListener('input',renderForm);$(i).addEventListener('change',renderForm)});
   function guard(e){
     var s=ready(),t=TX[lang()];
     if(busy){e.preventDefault();$('r-status').textContent=t.dWait;return}
@@ -723,7 +735,7 @@ details p a,ul.adv a{color:var(--yellow)}
     return getJSON('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=ca&viewbox=-74.3,45.9,-73.1,45.2&q='+encodeURIComponent(q)).then(function(a){
       if(!Array.isArray(a)||!a.length)return null;
       var lat=parseFloat(a[0].lat),lon=parseFloat(a[0].lon);if(!inCanada(lat,lon))return null;
-      return cache[key]={lat:lat,lon:lon};
+      return cache[key]={lat:lat,lon:lon,label:String(a[0].display_name||'').slice(0,200)};
     });
   }
   /* Règle commerciale: distance en ligne droite (formule de haversine) jusqu'au client, majorée de 20 % pour les courbes. */
@@ -738,35 +750,69 @@ details p a,ul.adv a{color:var(--yellow)}
   function applyKm(v){
     km=v;kmSrc='route';pending=false;var s=$('km');s.max=Math.max(40,Math.ceil(v));s.value=v;dstat=['dOk',v];update();
   }
-  function setBusy(b){busy=b;$('dist-go').disabled=b;$('dist-gps').disabled=b;if(b){dstat=['dCalc',null];renderTicket()}}
+  function setBusy(b){busy=b;$('dist-go').disabled=b;$('dist-gps').disabled=b;if(b){dstat=['dCalc',null];renderTicket()}if(typeof renderConfirm==='function')renderConfirm()}
+  var POST=/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/;
+  function postal(){var p=clean($('r-post').value).toUpperCase();if(!p)return'';if(!POST.test(p))return null;return p.replace(/[ -]/g,'').replace(/^(...)(...)$/,'$1 $2')}
+  function fullAddr(){var a=clean($('r-addr').value),p=postal();return a+(p?', '+p:'')}
   function lookup(){
     if(busy)return;var q=clean($('r-addr').value);
     if(q.length<4){dstat=['dNeed',null];renderTicket();$('r-addr').focus();return}
-    setBusy(true);lastAddr=q;
-    geocode(q).then(function(p){if(!p){pending=true;dstat=['dNf',null];return}return straight(p.lat,p.lon).then(applyKm)})
-      .catch(function(){pending=true;dstat=['dErr',null]}).then(function(){setBusy(false);renderTicket();renderForm()});
+    if(postal()===null){dstat=['dPost',null];renderTicket();$('r-post').focus();return}
+    var full=fullAddr();
+    setBusy(true);lastAddr=full;loc=null;confirmed=false;
+    geocode(full).then(function(p){if(!p){pending=true;dstat=['dNf',null];return}loc={lat:p.lat,lon:p.lon,src:'addr',label:p.label};return straight(p.lat,p.lon).then(applyKm)})
+      .catch(function(){pending=true;dstat=['dErr',null]}).then(function(){setBusy(false);renderTicket();renderForm();renderConfirm()});
   }
   $('dist-go').addEventListener('click',lookup);
   /* Calcul automatique quand l'adresse est validée (sortie du champ ou touche Entrée), jamais à chaque frappe. */
-  $('r-addr').addEventListener('change',function(){var q=clean($('r-addr').value);if(q.length>=4&&q!==lastAddr)lookup()});
-  $('r-addr').addEventListener('input',function(){if(kmSrc==='route'){dstat=clean($('r-addr').value)!==lastAddr?['dStale',null]:['dOk',km];renderTicket()}});
+  $('r-addr').addEventListener('change',function(){var q=fullAddr();if(clean($('r-addr').value).length>=4&&q!==lastAddr)lookup()});
+  $('r-post').addEventListener('change',function(){if(clean($('r-addr').value).length>=4&&fullAddr()!==lastAddr)lookup()});
+  function onAddrInput(){confirmed=confirmed&&fullAddr()===lastAddr;if(kmSrc==='route'){dstat=fullAddr()!==lastAddr?['dStale',null]:['dOk',km]}renderTicket();renderConfirm()}
+  $('r-addr').addEventListener('input',onAddrInput);$('r-post').addEventListener('input',onAddrInput);
+  /* Position actuelle: lecture unique (getCurrentPosition, jamais watchPosition), sur clic, sans stockage. */
   $('dist-gps').addEventListener('click',function(){
     if(busy)return;
-    if(!navigator.geolocation){dstat=['dGps',null];renderTicket();return}
+    if(!window.isSecureContext||!navigator.geolocation){dstat=[window.isSecureContext===false?'dGpsHttps':'dGpsNA',null];renderTicket();$('r-addr').focus();return}
     setBusy(true);
     navigator.geolocation.getCurrentPosition(function(pos){
       var lat=pos.coords.latitude,lon=pos.coords.longitude;
-      if(!inCanada(lat,lon)){dstat=['dGps',null];setBusy(false);renderTicket();return}
+      if(!inCanada(lat,lon)){dstat=['dGpsNA',null];setBusy(false);renderTicket();$('r-addr').focus();return}
+      loc={lat:lat,lon:lon,src:'gps',label:''};confirmed=false;lastAddr='';
       straight(lat,lon).then(applyKm).catch(function(){pending=true;dstat=['dErr',null]}).then(function(){
-        setBusy(false);renderTicket();renderForm();
+        setBusy(false);renderTicket();renderForm();renderConfirm();
         if(!clean($('r-addr').value)){
           getJSON('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&lat='+lat+'&lon='+lon).then(function(a){
-            if(a&&a.display_name&&!clean($('r-addr').value)){$('r-addr').value=String(a.display_name).slice(0,160);renderForm()}
+            if(a&&a.display_name&&loc&&loc.src==='gps'&&!clean($('r-addr').value)){
+              var ad=a.address||{},pc=ad.postcode||'';
+              $('r-addr').value=String(a.display_name).replace(/,?\s*[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d\s*,?/,', ').replace(/,\s*Canada\s*$/,'').slice(0,160);
+              if(pc&&POST.test(String(pc).trim())&&!clean($('r-post').value))$('r-post').value=String(pc).trim().toUpperCase();
+              loc.label=String(a.display_name).slice(0,200);lastAddr=fullAddr();renderForm();renderConfirm();
+            }
           }).catch(function(){});
         }
       });
-    },function(){dstat=['dGps',null];setBusy(false);renderTicket()},{timeout:10000,maximumAge:60000});
+    },function(err){
+      var c=err&&err.code;dstat=[c===1?'dGpsDenied':c===3?'dGpsTO':'dGpsNA',null];setBusy(false);renderTicket();
+      if(c===1||c===2||c===3)$('r-addr').focus();
+    },{enableHighAccuracy:false,timeout:15000,maximumAge:0});
   });
+  /* Confirmation ou correction de l'adresse repérée */
+  function renderConfirm(){
+    var l=lang(),t=TX[l],box=$('addr-confirm');
+    if(!loc||busy){box.hidden=true;return}
+    var stale=fullAddr()!==lastAddr&&loc.src==='addr';
+    if(stale){box.hidden=true;return}
+    box.hidden=false;
+    var a=loc.label||fullAddr();
+    $('addr-found').textContent=loc.src==='gps'&&!loc.label?t.foundGps:(confirmed?t.foundOk:t.foundQ).replace('{a}',a);
+    $('addr-ok').style.display=confirmed?'none':'';
+    $('addr-ok').disabled=!clean($('r-addr').value);
+  }
+  $('addr-ok').addEventListener('click',function(){
+    if(!clean($('r-addr').value)){$('r-addr').focus();return}
+    confirmed=true;lastAddr=fullAddr();renderConfirm();renderForm();
+  });
+  $('addr-fix').addEventListener('click',function(){confirmed=false;renderConfirm();renderForm();$('r-addr').focus();$('r-addr').select&&$('r-addr').select()});
 
   window.PP_TEST={calc:calc,straight:straight,P:P,newVeh:newVeh,norm:norm};
   vehicles=[newVeh()];
