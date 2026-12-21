@@ -356,6 +356,12 @@ details p{line-height:1.6}
 .zone{margin:0;padding:10px 12px;border-left:4px solid #ff8a80;background:#2a1a1a;color:#ffd7d2;font-weight:600;border-radius:2px}
 .zone.info{border-left-color:var(--ice);background:#12222c;color:#d6f0ff}
 .zone[hidden]{display:none}
+.club-perks{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:0;border-top:2px solid var(--yellow)}
+.club-perks li{padding:16px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.club-perks b{font-size:19px}
+.club-perks li>span{color:var(--muted)}
+@media(min-width:900px){.club-perks{grid-template-columns:1fr 1fr;column-gap:40px}}
+.req.club{max-width:760px}
 </style>
 </head>
 <body>
@@ -597,6 +603,39 @@ details p{line-height:1.6}
 
 
 
+<section id="club">
+  <div class="wrap">
+    <h2 class="rib"><span>Club Privilège</span></h2>
+    <p class="sub"><span class="fr">Un programme gratuit pour les clients qui nous gardent d'une saison à l'autre. Inscrivez-vous une fois: nous nous occupons du suivi.</span><span class="en">A free program for customers who stay with us from one season to the next. Sign up once and we take care of the follow-up.</span></p>
+    <ul class="club-perks">
+      <li><b><span class="fr">Rappel du printemps et de l'automne</span><span class="en">Spring and fall reminder</span></b><span class="fr">Nous vous écrivons par WhatsApp avant la saison, si vous l'autorisez.</span><span class="en">We message you on WhatsApp before the season, if you allow it.</span></li>
+      <li><b><span class="fr">Priorité aux rendez-vous et réservation anticipée</span><span class="en">Priority booking and early reservation</span></b><span class="fr">Réservez votre prochaine saison à l'avance: les membres passent en priorité, selon l'horaire du lundi au samedi.</span><span class="en">Book your next season ahead of time: members get priority, within our Monday to Saturday schedule.</span></li>
+      <li><b><span class="fr">Fiche de vos services</span><span class="en">Your service record</span></b><span class="fr">Date et services de chaque visite, avec le couple de serrage et la pression notés.</span><span class="en">Date and services of each visit, with the tightening torque and pressure noted.</span></li>
+      <li><b><span class="fr">Suivi de l'usure de vos pneus</span><span class="en">Tire wear tracking</span></b><span class="fr">Nous notons l'état d'usure pour vous dire à l'avance quand il faudra les remplacer.</span><span class="en">We note the wear so we can tell you ahead of time when they will need replacing.</span></li>
+      <li><b><span class="fr">Rabais pour recommandation et 2e véhicule</span><span class="en">Referral and 2nd-vehicle discounts</span></b><span class="fr">−5 % par client recommandé (cumulatif pendant un an) et −10 % sur le 2e véhicule à la même adresse. Voir « Rabais ».</span><span class="en">5% off per referred customer (adds up for one year) and 10% off the 2nd vehicle at the same address. See “Discounts”.</span></li>
+    </ul>
+    <form class="req club" id="club-form" onsubmit="return false" novalidate aria-labelledby="club-h">
+      <h3 id="club-h"><span class="fr">Rejoindre le Club Privilège</span><span class="en">Join Club Privilège</span></h3>
+      <div class="two">
+        <label class="f" for="cl-name"><span class="fr">Votre nom</span><span class="en">Your name</span><input id="cl-name" type="text" maxlength="80" autocomplete="name" required aria-describedby="cl-status"></label>
+        <label class="f" for="cl-phone"><span class="fr">Téléphone (WhatsApp)</span><span class="en">Phone (WhatsApp)</span><input id="cl-phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" required aria-describedby="cl-status"></label>
+      </div>
+      <div class="two">
+        <label class="f" for="cl-veh"><span class="fr">Véhicule (marque, modèle, année)</span><span class="en">Vehicle (make, model, year)</span><input id="cl-veh" type="text" maxlength="60" autocomplete="off"></label>
+        <label class="f" for="cl-size"><span class="fr">Dimension des pneus (facultatif)</span><span class="en">Tire size (optional)</span><input id="cl-size" type="text" maxlength="20" autocomplete="off" placeholder="225/65 R17"></label>
+      </div>
+      <label class="chk" for="cl-ok"><input id="cl-ok" type="checkbox" required aria-describedby="cl-status"><span><span class="fr">J'accepte que Pneu Privilège conserve ces renseignements pour tenir ma fiche de services.</span><span class="en">I agree that Pneu Privilège keeps this information to maintain my service record.</span></span></label>
+      <label class="chk" for="cl-rem"><input id="cl-rem" type="checkbox"><span><span class="fr">J'autorise des rappels de printemps et d'automne par WhatsApp. Je peux retirer cette autorisation en tout temps.</span><span class="en">I allow spring and fall reminders on WhatsApp. I can withdraw this permission at any time.</span></span></label>
+      <p class="fineprint"><span class="fr">Rien n'est enregistré sur ce site: le formulaire prépare un message à envoyer dans WhatsApp. Votre fiche est tenue par Pneu Privilège, pas par le site. Pour la consulter, la corriger ou la supprimer, écrivez-nous.</span><span class="en">Nothing is stored on this site: the form prepares a message to send on WhatsApp. Your record is kept by Pneu Privilège, not by the site. To view, correct or delete it, write to us.</span></p>
+      <p class="status" id="cl-status" role="status" aria-live="polite"></p>
+      <div class="btns">
+        <a class="btn fill" id="cl-wa" href="https://wa.me/15145550100" target="_blank" rel="noopener"><span class="fr">M'inscrire par WhatsApp</span><span class="en">Join on WhatsApp</span></a>
+        <button class="btn line" id="cl-copy" type="button"><span class="fr">Copier le message</span><span class="en">Copy message</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+
 <section id="avantages">
   <div class="wrap">
     <h2 class="rib"><span><span class="fr">Pourquoi chez vous</span><span class="en">Why at home</span></span></h2>
@@ -676,6 +715,7 @@ details p{line-height:1.6}
     <details><summary><span class="fr">Comment le rendez-vous est-il confirmé ?</span><span class="en">How is the appointment confirmed?</span></summary><p><span class="fr">Le calculateur prépare un message avec votre estimation, votre adresse et la date souhaitée. Vous l'envoyez par WhatsApp (ou par courriel). Nous répondons pour confirmer l'heure et le prix total, taxes en sus si applicables. L'estimation n'est pas contractuelle: le prix final est confirmé avant le rendez-vous. Rien n'est enregistré sur ce site.</span><span class="en">The calculator prepares a message with your estimate, your address and your preferred date. You send it on WhatsApp (or by email). We reply to confirm the time and the total price, plus taxes if applicable. The estimate is not binding: the final price is confirmed before the appointment. Nothing is stored on this site.</span></p></details>
     <details><summary><span class="fr">Dois-je être présent ?</span><span class="en">Do I need to be there?</span></summary><p><span class="fr">Contactez-nous pour convenir de l'accès à votre stationnement et de votre présence selon votre situation.</span><span class="en">Contact us to agree on parking access and whether you need to be present, based on your situation.</span></p></details>
     <details><summary><span class="fr">Quels sont vos jours et heures de service ?</span><span class="en">What are your service days and hours?</span></summary><p><span class="fr">Nous prenons les rendez-vous du lundi au samedi, de 7 h à 19 h. Nous ne servons pas le dimanche. L'heure exacte est confirmée avec vous avant le rendez-vous.</span><span class="en">We take appointments Monday to Saturday, from 7 a.m. to 7 p.m. We do not serve on Sundays. The exact time is confirmed with you before the appointment.</span></p></details>
+    <details><summary><span class="fr">Qu'est-ce que le Club Privilège ?</span><span class="en">What is Club Privilège?</span></summary><p><span class="fr">C'est un programme gratuit pour nos clients réguliers: rappel du printemps et de l'automne, priorité aux rendez-vous et réservation anticipée, fiche de vos services (couple de serrage, pression, usure des pneus) et rabais de recommandation et de 2e véhicule. L'inscription se fait par WhatsApp, dans la section « Club Privilège ». Les rappels ne sont envoyés qu'avec votre autorisation.</span><span class="en">It is a free program for our regular customers: spring and fall reminders, priority booking and early reservation, a record of your services (tightening torque, pressure, tire wear) and referral and 2nd-vehicle discounts. You sign up on WhatsApp, in the “Club Privilège” section. Reminders are sent only with your permission.</span></p></details>
     <details><summary><span class="fr">Quels secteurs desservez-vous ?</span><span class="en">Which areas do you serve?</span></summary><p><span class="fr">Montréal et les environs. Envoyez-nous votre adresse et nous confirmons si nous pouvons vous servir. Notre zone de service s'étend jusqu'à 100 km de notre point de départ; les flottes de plus de 10 véhicules font exception et sont confirmées au cas par cas.</span><span class="en">Montréal and surrounding areas. Send us your address and we will confirm whether we can serve you. Our service area extends up to 100 km from our starting point; fleets of more than 10 vehicles are an exception and are confirmed case by case.</span></p></details>
   </div>
 </section>
@@ -1191,6 +1231,28 @@ window.addEventListener('resize',function(){if(window.innerWidth>=900)set(false)
   });
 })();
 </script>
-<div class="ver" style="text-align:center;font-size:12px;color:var(--muted);padding:6px 0 0">v2026-12-21a</div>
+<script>
+/* Club Privilège: prépare un message d'inscription WhatsApp. Aucune donnée n'est enregistrée par le site. */
+(function(){
+  var $=function(i){return document.getElementById(i)},html=document.documentElement;
+  var wa=document.querySelector('a[href^="https://wa.me/"]');var NUM=(wa&&wa.getAttribute('href').match(/wa\.me\/(\d+)/)||[])[1];
+  var T={fr:{h:'Bonjour Pneu Privilège, je veux rejoindre le Club Privilège.',nm:'Nom',ph:'Téléphone',veh:'Véhicule',sz:'Pneus',yes:'Oui',no:'Non',ok:'J\'accepte la conservation de mes renseignements pour ma fiche de services',rem:'J\'autorise les rappels de printemps et d\'automne par WhatsApp',bad:'Entrez votre nom et votre téléphone, et acceptez la conservation de votre fiche.',okc:'Message copié.'},
+         en:{h:'Hello Pneu Privilège, I would like to join Club Privilège.',nm:'Name',ph:'Phone',veh:'Vehicle',sz:'Tires',yes:'Yes',no:'No',ok:'I agree to the keeping of my information for my service record',rem:'I allow spring and fall reminders on WhatsApp',bad:'Enter your name and phone, and agree to the keeping of your record.',okc:'Message copied.'}};
+  function L(){return html.lang==='en'?'en':'fr'}
+  function c(v){return String(v||'').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,100)}
+  function msg(){var t=T[L()],o=[t.h,'',t.nm+': '+c($('cl-name').value),t.ph+': '+c($('cl-phone').value)];
+    if(c($('cl-veh').value))o.push(t.veh+': '+c($('cl-veh').value));if(c($('cl-size').value))o.push(t.sz+': '+c($('cl-size').value));
+    o.push('',t.ok+': '+(($('cl-ok').checked)?t.yes:t.no),t.rem+': '+(($('cl-rem').checked)?t.yes:t.no));return o.join('\n')}
+  function ok(){return c($('cl-name').value).length>1&&c($('cl-phone').value).replace(/\D/g,'').length>=10&&$('cl-ok').checked}
+  function sync(){var m=msg();$('cl-wa').setAttribute('href','https://wa.me/'+NUM+'?text='+encodeURIComponent(m));window.PP_CLUB_MSG=m;if(ok())$('cl-status').textContent=''}
+  ['cl-name','cl-phone','cl-veh','cl-size','cl-ok','cl-rem'].forEach(function(i){$(i).addEventListener('input',sync);$(i).addEventListener('change',sync)});
+  new MutationObserver(sync).observe(html,{attributes:true,attributeFilter:['lang']});
+  $('cl-wa').addEventListener('click',function(e){if(!ok()){e.preventDefault();$('cl-status').textContent=T[L()].bad;var f=!c($('cl-name').value)?'cl-name':(c($('cl-phone').value).replace(/\D/g,'').length<10?'cl-phone':'cl-ok');$(f).focus()}});
+  $('cl-copy').addEventListener('click',function(){var m=window.PP_CLUB_MSG||'',d=function(){$('cl-status').textContent=T[L()].okc};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(m).then(d,function(){});else{var ta=document.createElement('textarea');ta.value=m;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');d()}catch(x){}document.body.removeChild(ta)}});
+  sync();
+})();
+</script>
+<div class="ver" style="text-align:center;font-size:12px;color:var(--muted);padding:6px 0 0">v2026-12-21b</div>
 </body>
 </html>
