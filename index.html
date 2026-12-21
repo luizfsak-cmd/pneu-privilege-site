@@ -236,6 +236,25 @@ nav.scroll a{padding:10px 2px;display:inline-block}
   .btn{padding:10px 14px;font-size:17px}
 }
 img,video{max-width:100%;height:auto}
+
+/* menu hamburger (mobile) */
+.burger{display:none;flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:4px;background:transparent;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;cursor:pointer;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{display:block;width:22px;height:2px;background:var(--text);transition:transform .2s,opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:899px){
+  .burger{display:flex}
+  .top{gap:8px}
+  .brand{font-size:20px;min-width:0}
+  .lang{flex:none}
+  .lang button{padding:9px 9px;min-width:40px}
+  .top img{width:40px;height:40px;flex:none}
+  nav.scroll{display:none;flex-direction:column;gap:0;overflow:visible;padding:0 16px 8px;border-top:1px solid var(--line);white-space:normal}
+  nav.scroll.open{display:flex}
+  nav.scroll a{display:block;padding:15px 2px;font-size:18px;border-bottom:1px solid var(--line);color:var(--text)}
+  nav.scroll a:last-child{border-bottom:0}
+}
 </style>
 </head>
 <body>
@@ -252,9 +271,10 @@ img,video{max-width:100%;height:auto}
       </nav>
       <div class="lang" role="group" aria-label="Langue / Language"><button type="button" id="b-fr" aria-pressed="true">FR</button><button type="button" id="b-en" aria-pressed="false">EN</button></div>
       <a class="btn fill tel" href="tel:+15145550100">(514) 555-0100</a>
+      <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
     </div>
   </div>
-  <nav class="scroll" aria-label="Menu"><a href="#tarifs"><span class="fr">Tarifs</span><span class="en">Prices</span></a><a href="#calculateur"><span class="fr">Calculateur</span><span class="en">Calculator</span></a><a href="#deplacement"><span class="fr">Déplacement</span><span class="en">Travel</span></a><a href="#rabais"><span class="fr">Rabais</span><span class="en">Discounts</span></a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <nav class="scroll" id="mnav" aria-label="Menu"><a href="#tarifs"><span class="fr">Tarifs</span><span class="en">Prices</span></a><a href="#calculateur"><span class="fr">Calculateur</span><span class="en">Calculator</span></a><a href="#deplacement"><span class="fr">Déplacement</span><span class="en">Travel</span></a><a href="#rabais"><span class="fr">Rabais</span><span class="en">Discounts</span></a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
 </header>
 
 <main>
@@ -878,5 +898,16 @@ img,video{max-width:100%;height:auto}
 })();
 </script>
 <div class="wabar"><a class="btn fill" href="https://wa.me/15145550100"><span class="fr">Réserver par WhatsApp</span><span class="en">Book on WhatsApp</span></a></div>
+<script>
+(function(){var b=document.getElementById('burger'),n=document.getElementById('mnav');if(!b||!n)return;
+function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+b.addEventListener('click',function(){set(!n.classList.contains('open'))});
+n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+document.addEventListener('click',function(e){if(!e.target.closest('header'))set(false)});
+window.addEventListener('resize',function(){if(window.innerWidth>=900)set(false)});
+})();
+</script>
+<div class="ver" style="text-align:center;font-size:12px;color:var(--muted);padding:6px 0 0">v2026-12-20c</div>
 </body>
 </html>
