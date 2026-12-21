@@ -1,0 +1,50 @@
+{
+  "intro": {
+    "fr": "Le changement sur roues remplace vos pneus déjà montés sur leurs jantes. Le montage s'adresse aux pneus neufs que nous installons sur vos jantes, équilibrage inclus.",
+    "en": "The tire change swaps tires that are already mounted on their wheels. Mounting is for new tires that we fit on your wheels, balancing included."
+  },
+  "items": [
+    {
+      "title": {
+        "fr": "Changement sur roues",
+        "en": "Tires on wheels"
+      },
+      "price": {
+        "fr": "dès 85 $",
+        "en": "from $85"
+      },
+      "body": {
+        "fr": "Vos pneus d'hiver ou d'été sont déjà sur leurs jantes. Nous les changeons à votre adresse. Équilibrage en option.",
+        "en": "Your winter or summer tires are already on their wheels. We swap them at your address. Balancing is optional."
+      }
+    },
+    {
+      "title": {
+        "fr": "Montage et équilibrage",
+        "en": "Mounting and balancing"
+      },
+      "price": {
+        "fr": "dès 110 $",
+        "en": "from $110"
+      },
+      "body": {
+        "fr": "Vous fournissez des pneus neufs et vos jantes. Nous montons les pneus et équilibrons les 4 roues.",
+        "en": "You supply new tires and your wheels. We mount the tires and balance all 4 wheels."
+      }
+    },
+    {
+      "title": {
+        "fr": "Réparation et TPMS",
+        "en": "Repair and TPMS"
+      },
+      "price": {
+        "fr": "dès 5 $",
+        "en": "from $5"
+      },
+      "body": {
+        "fr": "Mèche pour une crevaison, valves et capteurs de pression TPMS, avec ou sans programmation.",
+        "en": "Plug repair for a puncture, valves and TPMS pressure sensors, with or without programming."
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "intro": {
+    "fr": "Un programme gratuit pour les clients qui nous gardent d'une saison à l'autre. Inscrivez-vous une fois: nous nous occupons du suivi.",
+    "en": "A free program for customers who stay with us from one season to the next. Sign up once and we take care of the follow-up."
+  },
+  "perks": [
+    {
+      "title": {
+        "fr": "Rappel du printemps et de l'automne",
+        "en": "Spring and fall reminder"
+      },
+      "body": {
+        "fr": "Nous vous écrivons par WhatsApp avant la saison, si vous l'autorisez.",
+        "en": "We message you on WhatsApp before the season, if you allow it."
+      }
+    },
+    {
+      "title": {
+        "fr": "Priorité aux rendez-vous et réservation anticipée",
+        "en": "Priority booking and early reservation"
+      },
+      "body": {
+        "fr": "Réservez votre prochaine saison à l'avance: les membres passent en priorité, selon l'horaire du lundi au samedi.",
+        "en": "Book your next season ahead of time: members get priority, within our Monday to Saturday schedule."
+      }
+    },
+    {
+      "title": {
+        "fr": "Fiche de vos services",
+        "en": "Your service record"
+      },
+      "body": {
+        "fr": "Date et services de chaque visite, avec le couple de serrage et la pression notés.",
+        "en": "Date and services of each visit, with the tightening torque and pressure noted."
+      }
+    },
+    {
+      "title": {
+        "fr": "Suivi de l'usure de vos pneus",
+        "en": "Tire wear tracking"
+      },
+      "body": {
+        "fr": "Nous notons l'état d'usure pour vous dire à l'avance quand il faudra les remplacer.",
+        "en": "We note the wear so we can tell you ahead of time when they will need replacing."
+      }
+    },
+    {
+      "title": {
+        "fr": "Rabais pour recommandation et 2e véhicule",
+        "en": "Referral and 2nd-vehicle discounts"
+      },
+      "body": {
+        "fr": "−5 % par client recommandé (cumulatif pendant un an) et −10 % sur le 2e véhicule à la même adresse. Voir « Rabais ».",
+        "en": "5% off per referred customer (adds up for one year) and 10% off the 2nd vehicle at the same address. See “Discounts”."
+      }
+    }
+  ]
+}

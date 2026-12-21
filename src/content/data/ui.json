@@ -1,0 +1,666 @@
+{
+ "skip": {
+  "fr": "Passer au contenu",
+  "en": "Skip to content"
+ },
+ "menu": {
+  "fr": "Menu",
+  "en": "Menu"
+ },
+ "menuClose": {
+  "fr": "Fermer le menu",
+  "en": "Close menu"
+ },
+ "menuOpen": {
+  "fr": "Ouvrir le menu",
+  "en": "Open menu"
+ },
+ "mainNav": {
+  "fr": "Navigation principale",
+  "en": "Main navigation"
+ },
+ "mobileNav": {
+  "fr": "Navigation mobile",
+  "en": "Mobile navigation"
+ },
+ "footerNav": {
+  "fr": "Pages du site",
+  "en": "Site pages"
+ },
+ "homeLink": {
+  "fr": "Pneu Privilège, accueil",
+  "en": "Pneu Privilège, home"
+ },
+ "langGroup": {
+  "fr": "Langue / Language",
+  "en": "Langue / Language"
+ },
+ "langFr": {
+  "fr": "Français",
+  "en": "French"
+ },
+ "langEn": {
+  "fr": "Anglais",
+  "en": "English"
+ },
+ "breadcrumb": {
+  "fr": "Fil d'Ariane",
+  "en": "Breadcrumb"
+ },
+ "home": {
+  "fr": "Accueil",
+  "en": "Home"
+ },
+ "testBar": {
+  "fr": "SITE DE TEST / TEST SITE: coordonnées fictives, ne pas appeler. / fictitious contact details.",
+  "en": "SITE DE TEST / TEST SITE: coordonnées fictives, ne pas appeler. / fictitious contact details."
+ },
+ "demoBadge": {
+  "fr": "démo",
+  "en": "demo"
+ },
+ "promos": {
+  "fr": "Promotions",
+  "en": "Promotions"
+ },
+ "toastDemo": {
+  "fr": "Mode démo: coordonnées fictives. Aucun message n'a été envoyé; vous pouvez copier le résumé.",
+  "en": "Demo mode: fictitious contact details. No message was sent; you can copy the summary."
+ },
+ "toastSoon": {
+  "fr": "Cette page sera bientôt disponible.",
+  "en": "This page will be available soon."
+ },
+ "soon": {
+  "fr": "bientôt",
+  "en": "soon"
+ },
+ "social": {
+  "fr": "Réseaux sociaux",
+  "en": "Social media"
+ },
+ "followUs": {
+  "fr": "Suivez-nous",
+  "en": "Follow us"
+ },
+ "call": {
+  "fr": "Appeler",
+  "en": "Call"
+ },
+ "footerClub": {
+  "fr": "Club Privilège",
+  "en": "Club Privilège"
+ },
+ "title.home": {
+  "fr": "Pneu Privilège | Changement de pneus à domicile à Montréal",
+  "en": "Pneu Privilège | Mobile tire changes in Montréal"
+ },
+ "desc.home": {
+  "fr": "Changement de pneus à domicile à Montréal. Calculez votre estimation en ligne; le prix total est confirmé avant le rendez-vous.",
+  "en": "Mobile tire changes in Montréal. Get an estimate online; we confirm the total before your appointment."
+ },
+ "title.services": {
+  "fr": "Services",
+  "en": "Services"
+ },
+ "desc.services": {
+  "fr": "Changement sur roues, montage et équilibrage, réparation de crevaison et capteurs TPMS, à domicile.",
+  "en": "Tire swap on wheels, mounting and balancing, puncture repair and TPMS sensors, at your home."
+ },
+ "title.tarifs": {
+  "fr": "Tarifs",
+  "en": "Prices"
+ },
+ "desc.tarifs": {
+  "fr": "Tarifs par catégorie de véhicule, déplacement et rabais.",
+  "en": "Prices by vehicle category, travel fees and discounts."
+ },
+ "title.calculateur": {
+  "fr": "Calculateur",
+  "en": "Calculator"
+ },
+ "desc.calculateur": {
+  "fr": "Calculez votre estimation et préparez votre demande de rendez-vous.",
+  "en": "Get your estimate and prepare your appointment request."
+ },
+ "title.club": {
+  "fr": "Club Privilège",
+  "en": "Club Privilège"
+ },
+ "desc.club": {
+  "fr": "Rappels de saison, priorité aux rendez-vous, fiche de services et rabais pour les clients réguliers.",
+  "en": "Seasonal reminders, priority booking, service record and discounts for regular customers."
+ },
+ "title.conseils": {
+  "fr": "Conseils d'entretien",
+  "en": "Maintenance tips"
+ },
+ "desc.conseils": {
+  "fr": "Pneus d'hiver obligatoires, pression, équilibrage, usure et entreposage.",
+  "en": "Mandatory winter tires, pressure, balancing, wear and storage."
+ },
+ "title.faq": {
+  "fr": "Questions fréquentes",
+  "en": "Common questions"
+ },
+ "desc.faq": {
+  "fr": "Prix, déplacement, services, pneus d'hiver, rendez-vous et secteurs.",
+  "en": "Prices, travel, services, winter tires, appointments and areas."
+ },
+ "title.contact": {
+  "fr": "Contact",
+  "en": "Contact"
+ },
+ "desc.contact": {
+  "fr": "Téléphone, WhatsApp, courriel et réseaux sociaux.",
+  "en": "Phone, WhatsApp, email and social media."
+ },
+ "home.services": {
+  "fr": "Nos services",
+  "en": "Our services"
+ },
+ "home.allServices": {
+  "fr": "Voir tous les services",
+  "en": "See all services"
+ },
+ "home.how": {
+  "fr": "Comment ça marche",
+  "en": "How it works"
+ },
+ "home.why": {
+  "fr": "Pourquoi chez vous",
+  "en": "Why at home"
+ },
+ "home.whyLead": {
+  "fr": "Aller au garage coûte du temps et de l'essence, avant même le prix des pneus. Chez vous, ces coûts disparaissent.",
+  "en": "Going to a garage costs time and fuel before you even pay for the tires. At home, those costs disappear."
+ },
+ "home.whyMore": {
+  "fr": "Calculer un aller-retour au garage",
+  "en": "Work out a garage round trip"
+ },
+ "home.calcTitle": {
+  "fr": "Votre prix en une minute",
+  "en": "Your price in a minute"
+ },
+ "home.calcLead": {
+  "fr": "Ajoutez vos véhicules, choisissez les services et entrez votre adresse. Le prix se calcule seul; nous confirmons le total avant le rendez-vous.",
+  "en": "Add your vehicles, choose the services and enter your address. The price calculates itself; we confirm the total before the appointment."
+ },
+ "home.promos": {
+  "fr": "Promotions en cours",
+  "en": "Current promotions"
+ },
+ "home.promosAll": {
+  "fr": "Voir tous les rabais",
+  "en": "See all discounts"
+ },
+ "home.faq": {
+  "fr": "Questions fréquentes",
+  "en": "Common questions"
+ },
+ "home.faqAll": {
+  "fr": "Toutes les questions",
+  "en": "All questions"
+ },
+ "home.finalTitle": {
+  "fr": "Prêt à faire changer vos pneus chez vous ?",
+  "en": "Ready to have your tires changed at home?"
+ },
+ "home.finalLead": {
+  "fr": "Calculez votre estimation, envoyez votre demande. Nous confirmons l'heure et le prix total.",
+  "en": "Get your estimate and send your request. We confirm the time and the total price."
+ },
+ "home.clubTitle": {
+  "fr": "Club Privilège",
+  "en": "Club Privilège"
+ },
+ "home.clubLead": {
+  "fr": "Rappels de saison, priorité aux rendez-vous et fiche de vos services, gratuitement pour nos clients réguliers.",
+  "en": "Seasonal reminders, priority booking and a record of your services, free for our regular customers."
+ },
+ "home.clubCta": {
+  "fr": "Découvrir le Club",
+  "en": "Discover the Club"
+ },
+ "car.label": {
+  "fr": "Services et offres",
+  "en": "Services and offers"
+ },
+ "car.prev": {
+  "fr": "Service précédent",
+  "en": "Previous service"
+ },
+ "car.next": {
+  "fr": "Service suivant",
+  "en": "Next service"
+ },
+ "car.dots": {
+  "fr": "Choisir un service",
+  "en": "Choose a service"
+ },
+ "car.goto": {
+  "fr": "Aller au service {n}",
+  "en": "Go to service {n}"
+ },
+ "car.details": {
+  "fr": "Voir les détails",
+  "en": "See details"
+ },
+ "car.calc": {
+  "fr": "Calculer ce service",
+  "en": "Estimate this service"
+ },
+ "car.slide": {
+  "fr": "Service {n} sur {total}",
+  "en": "Service {n} of {total}"
+ },
+ "prices.title": {
+  "fr": "Tarifs",
+  "en": "Prices"
+ },
+ "travel.title": {
+  "fr": "Déplacement",
+  "en": "Travel"
+ },
+ "travel.formula": {
+  "fr": "<b>10 $</b> + <b>1,50 $</b> du km",
+  "en": "<b>$10</b> + <b>$1.50</b> per km"
+ },
+ "travel.sub": {
+  "fr": "Calculé entre nous et votre adresse, une seule fois par adresse, peu importe le nombre de véhicules. Vous évitez le trajet aller-retour au garage et l'attente sur place.",
+  "en": "Measured between us and your address, once per address, no matter how many vehicles. You skip the round trip to the garage and the wait there."
+ },
+ "travel.th1": {
+  "fr": "Distance",
+  "en": "Distance"
+ },
+ "travel.th2": {
+  "fr": "Déplacement",
+  "en": "Travel"
+ },
+ "travel.th3": {
+  "fr": "Auto, total",
+  "en": "Car, total"
+ },
+ "travel.note": {
+  "fr": "Auto, changement de pneus seulement, taxes en sus si applicables.",
+  "en": "Car, tire change only, plus taxes if applicable."
+ },
+ "disc.title": {
+  "fr": "Rabais",
+  "en": "Discounts"
+ },
+ "prices.colCar": {
+  "fr": "Auto",
+  "en": "Car"
+ },
+ "prices.colSuv": {
+  "fr": "VUS / fourgon.",
+  "en": "SUV / van"
+ },
+ "prices.colTruck": {
+  "fr": "Camionnette",
+  "en": "Pickup"
+ },
+ "prices.cta": {
+  "fr": "Calculer mon prix",
+  "en": "Get my estimate"
+ },
+ "sim.title": {
+  "fr": "Combien coûte un aller-retour au garage ?",
+  "en": "What does a trip to the garage cost?"
+ },
+ "sim.km": {
+  "fr": "Distance aller-retour (km)",
+  "en": "Round-trip distance (km)"
+ },
+ "sim.min": {
+  "fr": "Temps total perdu (min)",
+  "en": "Total time lost (min)"
+ },
+ "sim.hour": {
+  "fr": "Valeur de votre heure ($)",
+  "en": "Value of your hour ($)"
+ },
+ "sim.fuel": {
+  "fr": "Essence et usure",
+  "en": "Fuel and wear"
+ },
+ "sim.time": {
+  "fr": "Temps",
+  "en": "Time"
+ },
+ "sim.total": {
+  "fr": "Total",
+  "en": "Total"
+ },
+ "sim.note": {
+  "fr": "Estimation à titre indicatif: essence calculée à 0,15 $/km; modifiez les chiffres selon votre situation. Ce coût s'ajoute au prix du service en garage.",
+  "en": "Indicative estimate: fuel at $0.15/km; change the numbers to fit your situation. This cost is on top of the garage's service price."
+ },
+ "faq.search": {
+  "fr": "Rechercher une question",
+  "en": "Search a question"
+ },
+ "faq.noResult": {
+  "fr": "Aucune question ne correspond. Essayez un autre mot ou contactez-nous.",
+  "en": "No question matches. Try another word or contact us."
+ },
+ "faq.count": {
+  "fr": "{n} questions",
+  "en": "{n} questions"
+ },
+ "contact.whatsapp": {
+  "fr": "WhatsApp",
+  "en": "WhatsApp"
+ },
+ "contact.phone": {
+  "fr": "Téléphone",
+  "en": "Phone"
+ },
+ "contact.email": {
+  "fr": "Courriel",
+  "en": "Email"
+ },
+ "calc.title": {
+  "fr": "Calculateur et demande de rendez-vous",
+  "en": "Calculator and appointment request"
+ },
+ "calc.sub": {
+  "fr": "Ajoutez vos véhicules et choisissez les services de chacun. Le prix se calcule seul. C'est une estimation : nous confirmons le prix exact avec votre adresse avant le rendez-vous.",
+  "en": "Add your vehicles and choose each one's services. The price is calculated for you. It is an estimate: we confirm the exact price with your address before the appointment."
+ },
+ "calc.step1": {
+  "fr": "Véhicules et services",
+  "en": "Vehicles and services"
+ },
+ "calc.step2": {
+  "fr": "Adresse et déplacement",
+  "en": "Address and travel"
+ },
+ "calc.step3": {
+  "fr": "Code promo ou carte-cadeau",
+  "en": "Promo code or gift card"
+ },
+ "calc.step4": {
+  "fr": "Revue et demande",
+  "en": "Review and request"
+ },
+ "calc.addr": {
+  "fr": "Adresse complète (numéro, rue, ville)",
+  "en": "Full address (number, street, city)"
+ },
+ "calc.post": {
+  "fr": "Code postal",
+  "en": "Postal code"
+ },
+ "calc.distGo": {
+  "fr": "Calculer la distance",
+  "en": "Calculate the distance"
+ },
+ "calc.distGps": {
+  "fr": "Utiliser ma position actuelle",
+  "en": "Use my current location"
+ },
+ "calc.addrOk": {
+  "fr": "Oui, c'est la bonne adresse",
+  "en": "Yes, this is the right address"
+ },
+ "calc.addrFix": {
+  "fr": "Corriger l'adresse",
+  "en": "Correct the address"
+ },
+ "calc.distHint": {
+  "fr": "Distance en ligne droite jusqu'à votre adresse, plus 20 % pour les courbes. Pour trouver l'adresse, elle est envoyée à OpenStreetMap (Nominatim) seulement quand vous la validez ou cliquez; ce site ne l'enregistre pas. « Utiliser ma position actuelle » lit votre position une seule fois, avec votre permission, sans suivi; la distance se calcule dans votre navigateur et seule l'adresse affichée est retrouvée via OpenStreetMap. Un lien vers l'adresse repérée est ajouté à votre message WhatsApp.",
+  "en": "Straight-line distance to your address, plus 20% for the curves. To find the address, it is sent to OpenStreetMap (Nominatim) only when you confirm it or click; this site does not store it. \"Use my current location\" reads your position once, with your permission, with no tracking; the distance is calculated in your browser and only the displayed address is looked up via OpenStreetMap. A link to the located address is added to your WhatsApp message."
+ },
+ "calc.kmLabel": {
+  "fr": "Distance de déplacement",
+  "en": "Travel distance"
+ },
+ "calc.kmUnit": {
+  "fr": "km",
+  "en": "km"
+ },
+ "calc.kmHint": {
+  "fr": "Vous pouvez aussi ajuster la distance à la main. Tous les véhicules sont à la même adresse: un seul déplacement. Pour une autre adresse, faites une demande séparée.",
+  "en": "You can also adjust the distance by hand. All vehicles are at the same address: one travel fee only. For another address, send a separate request."
+ },
+ "calc.cpnTitle": {
+  "fr": "Code promo ou carte-cadeau",
+  "en": "Promo code or gift card"
+ },
+ "calc.cpnLabel": {
+  "fr": "Votre code (facultatif)",
+  "en": "Your code (optional)"
+ },
+ "calc.cpnApply": {
+  "fr": "Appliquer",
+  "en": "Apply"
+ },
+ "calc.cpnRemove": {
+  "fr": "Retirer",
+  "en": "Remove"
+ },
+ "calc.cpnHint": {
+  "fr": "Nouveau client? Essayez BIENVENUE10. Programme de recommandation: voir « Rabais ».",
+  "en": "New customer? Try BIENVENUE10. Referral program: see “Discounts”."
+ },
+ "calc.ticket": {
+  "fr": "Estimation",
+  "en": "Estimate"
+ },
+ "calc.ticketNote": {
+  "fr": "Un seul déplacement, même avec plusieurs véhicules. Estimation non contractuelle, taxes en sus si applicables.",
+  "en": "One travel fee only, even with several vehicles. Estimate only, plus taxes if applicable."
+ },
+ "calc.reqTitle": {
+  "fr": "Votre demande de rendez-vous",
+  "en": "Your appointment request"
+ },
+ "calc.reqNote": {
+  "fr": "Votre estimation est jointe automatiquement. Le formulaire prépare un message à envoyer dans WhatsApp. Rien n'est enregistré sur ce site. Nous confirmons l'heure et le prix total par message.",
+  "en": "Your estimate is attached automatically. The form prepares a message to send in WhatsApp. Nothing is stored on this site. We confirm the time and total price by message."
+ },
+ "calc.name": {
+  "fr": "Votre nom",
+  "en": "Your name"
+ },
+ "calc.date": {
+  "fr": "Date souhaitée",
+  "en": "Preferred date"
+ },
+ "calc.time": {
+  "fr": "Moment de la journée",
+  "en": "Time of day"
+ },
+ "calc.refTitle": {
+  "fr": "Recommandé par un ami? (facultatif)",
+  "en": "Referred by a friend? (optional)"
+ },
+ "calc.refName": {
+  "fr": "Nom de la personne",
+  "en": "Person's name"
+ },
+ "calc.refPhone": {
+  "fr": "Téléphone de la personne",
+  "en": "Person's phone"
+ },
+ "calc.refNote": {
+  "fr": "Indiquez-le seulement avec l'accord de cette personne. Il sert à lui attribuer son rabais de recommandation; rien n'est enregistré sur ce site.",
+  "en": "Enter it only with this person's consent. It is used to credit their referral discount; nothing is stored on this site."
+ },
+ "calc.notes": {
+  "fr": "Remarques (facultatif)",
+  "en": "Notes (optional)"
+ },
+ "calc.dateNote": {
+  "fr": "Rendez-vous du lundi au samedi, de 7 h à 19 h, sur confirmation. Fermé le dimanche.",
+  "en": "Appointments Monday to Saturday, 7 a.m. to 7 p.m., subject to confirmation. Closed on Sundays."
+ },
+ "calc.sendWa": {
+  "fr": "Demander un rendez-vous (WhatsApp)",
+  "en": "Request an appointment (WhatsApp)"
+ },
+ "calc.sendMail": {
+  "fr": "Ou par courriel",
+  "en": "Or by email"
+ },
+ "calc.copy": {
+  "fr": "Copier le résumé",
+  "en": "Copy summary"
+ },
+ "calc.bar": {
+  "fr": "Estimation",
+  "en": "Estimate"
+ },
+ "calc.errName": {
+  "fr": "Indiquez votre nom.",
+  "en": "Enter your name."
+ },
+ "calc.errAddr": {
+  "fr": "Indiquez l'adresse du rendez-vous.",
+  "en": "Enter the appointment address."
+ },
+ "calc.preselected": {
+  "fr": "Service présélectionné depuis la page précédente.",
+  "en": "Service preselected from the previous page."
+ },
+ "club.title": {
+  "fr": "Club Privilège",
+  "en": "Club Privilège"
+ },
+ "club.join": {
+  "fr": "Rejoindre le Club Privilège",
+  "en": "Join Club Privilège"
+ },
+ "club.name": {
+  "fr": "Votre nom",
+  "en": "Your name"
+ },
+ "club.phone": {
+  "fr": "Téléphone (WhatsApp)",
+  "en": "Phone (WhatsApp)"
+ },
+ "club.veh": {
+  "fr": "Véhicule (marque, modèle, année)",
+  "en": "Vehicle (make, model, year)"
+ },
+ "club.size": {
+  "fr": "Dimension des pneus (facultatif)",
+  "en": "Tire size (optional)"
+ },
+ "club.consent": {
+  "fr": "J'accepte que Pneu Privilège conserve ces renseignements pour tenir ma fiche de services.",
+  "en": "I agree that Pneu Privilège keeps this information to maintain my service record."
+ },
+ "club.reminders": {
+  "fr": "J'autorise des rappels de printemps et d'automne par WhatsApp. Je peux retirer cette autorisation en tout temps.",
+  "en": "I allow spring and fall reminders on WhatsApp. I can withdraw this permission at any time."
+ },
+ "club.fine": {
+  "fr": "Rien n'est enregistré sur ce site: le formulaire prépare un message à envoyer dans WhatsApp. Votre fiche est tenue par Pneu Privilège, pas par le site. Pour la consulter, la corriger ou la supprimer, écrivez-nous.",
+  "en": "Nothing is stored on this site: the form prepares a message to send on WhatsApp. Your record is kept by Pneu Privilège, not by the site. To view, correct or delete it, write to us."
+ },
+ "club.send": {
+  "fr": "M'inscrire par WhatsApp",
+  "en": "Join on WhatsApp"
+ },
+ "club.copy": {
+  "fr": "Copier le message",
+  "en": "Copy message"
+ },
+ "club.demoNote": {
+  "fr": "Mode démonstration: le numéro WhatsApp est fictif, aucun message n'est envoyé.",
+  "en": "Demo mode: the WhatsApp number is fictitious, no message is sent."
+ },
+ "notfound.title": {
+  "fr": "Page introuvable",
+  "en": "Page not found"
+ },
+ "notfound.body": {
+  "fr": "Cette page n'existe pas ou a changé d'adresse.",
+  "en": "This page does not exist or has moved."
+ },
+ "footer.legal": {
+  "fr": "Pneu Privilège",
+  "en": "Pneu Privilège"
+ },
+ "tips.group1": {
+  "fr": "Entretien au quotidien",
+  "en": "Everyday care"
+ },
+ "tips.group2": {
+  "fr": "Entreposage et âge des pneus",
+  "en": "Storage and tire age"
+ },
+ "tips.group0": {
+  "fr": "Hiver, été et la loi",
+  "en": "Winter, summer and the law"
+ },
+ "tips.intro": {
+  "fr": "Quelques gestes simples pour des pneus plus sûrs et plus durables.",
+  "en": "A few simple habits for safer, longer-lasting tires."
+ },
+ "services.title": {
+  "fr": "Nos services",
+  "en": "Our services"
+ },
+ "services.detailPrices": {
+  "fr": "Tarifs de ce service",
+  "en": "Prices for this service"
+ },
+ "services.group.swap": {
+  "fr": "Changement de pneus",
+  "en": "Tire change"
+ },
+ "services.group.mount": {
+  "fr": "Montage de pneus neufs",
+  "en": "Mounting new tires"
+ },
+ "services.group.repair": {
+  "fr": "Réparation de crevaison",
+  "en": "Puncture repair"
+ },
+ "services.group.tpms": {
+  "fr": "Capteurs TPMS",
+  "en": "TPMS sensors"
+ },
+ "services.calc": {
+  "fr": "Calculer ce service",
+  "en": "Estimate this service"
+ },
+ "services.seePrices": {
+  "fr": "Voir tous les tarifs",
+  "en": "See all prices"
+ },
+ "services.repairLabel": {
+  "fr": "Réparation et valves",
+  "en": "Repair and valves"
+ },
+ "services.tpmsLabel": {
+  "fr": "Capteurs TPMS",
+  "en": "TPMS sensors"
+ },
+ "contact.hours": {
+  "fr": "Heures et zone",
+  "en": "Hours and area"
+ },
+ "contact.follow": {
+  "fr": "Suivez-nous",
+  "en": "Follow us"
+ },
+ "club.perks": {
+  "fr": "Avantages du Club",
+  "en": "Club benefits"
+ },
+ "club.demoLabel": {
+  "fr": "Démonstration",
+  "en": "Demonstration"
+ },
+ "prices.travelCta": {
+  "fr": "Calculer mon déplacement",
+  "en": "Estimate my travel"
+ }
+}

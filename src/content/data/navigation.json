@@ -1,0 +1,13 @@
+{
+  "main": [
+    { "href": "/services", "label": { "fr": "Services", "en": "Services" } },
+    { "href": "/tarifs", "label": { "fr": "Tarifs", "en": "Prices" } },
+    { "href": "/conseils", "label": { "fr": "Conseils", "en": "Tips" } },
+    { "href": "/faq", "label": { "fr": "FAQ", "en": "FAQ" } },
+    { "href": "/contact", "label": { "fr": "Contact", "en": "Contact" } }
+  ],
+  "cta": { "href": "/calculateur", "label": { "fr": "Calculer mon prix", "en": "Get my estimate" } },
+  "extra": [
+    { "href": "/club", "label": { "fr": "Club Privilège", "en": "Club Privilège" } }
+  ]
+}

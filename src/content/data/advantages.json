@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "title": {
+        "fr": "Votre temps",
+        "en": "Your time"
+      },
+      "body": {
+        "fr": "Pas d'aller-retour, pas de salle d'attente, pas de congé à prendre. Vous gardez votre journée.",
+        "en": "No round trip, no waiting room, no time off work. You keep your day."
+      }
+    },
+    {
+      "title": {
+        "fr": "Zéro déplacement",
+        "en": "No driving"
+      },
+      "body": {
+        "fr": "Pas d'essence, pas de stationnement, pas de roulage sur des pneus usés ou crevés pour vous rendre au garage.",
+        "en": "No fuel, no parking, and no driving on worn or flat tires to reach a garage."
+      }
+    },
+    {
+      "title": {
+        "fr": "Votre argent",
+        "en": "Your money"
+      },
+      "body": {
+        "fr": "Un seul déplacement par adresse, 10 % de moins dès le 2e véhicule, 15 % dès 10 véhicules. Le prix total est confirmé avant le rendez-vous.",
+        "en": "One trip per address, 10% off from the 2nd vehicle, 15% from 10 vehicles. The total price is confirmed before the appointment."
+      }
+    }
+  ]
+}

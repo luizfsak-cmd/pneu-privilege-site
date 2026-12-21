@@ -1,0 +1,9 @@
+{
+  "items": [
+    { "kind": "service", "ref": 0, "service": "swap", "anchor": "changement-sur-roues" },
+    { "kind": "service", "ref": 1, "service": "mount", "anchor": "montage-equilibrage" },
+    { "kind": "service", "ref": 2, "service": "repair", "anchor": "reparation-tpms" },
+    { "kind": "offer", "ref": 3, "service": "plan", "link": "/tarifs#rabais" },
+    { "kind": "offer", "ref": 0, "service": null, "link": "/tarifs#rabais" }
+  ]
+}

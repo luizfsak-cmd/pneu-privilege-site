@@ -1,0 +1,304 @@
+{
+  "groups": [
+    {
+      "id": "prices-travel-and-discounts",
+      "title": {
+        "fr": "Prix, déplacement et rabais",
+        "en": "Prices, travel and discounts"
+      },
+      "items": [
+        {
+          "id": "how-much-does-a-mobile-tire-change-cost-in-montr",
+          "q": {
+            "fr": "Combien coûte un changement de pneus à domicile à Montréal et sur la Rive-Sud ?",
+            "en": "How much does a mobile tire change cost in Montréal and on the South Shore?"
+          },
+          "a": {
+            "fr": "Le changement de 4 pneus déjà montés sur jantes coûte 85 $ (auto), 95 $ (VUS / fourgonnette) ou 110 $ (camionnette). Le montage de 4 pneus neufs sur vos jantes, équilibrage inclus, coûte 110 $, 135 $ ou 155 $. Le déplacement s'ajoute: 10 $ plus 1,50 $ du km, une seule fois par adresse. Les taxes s'ajoutent si applicables. Les tarifs sont les mêmes partout; seul le déplacement varie avec la distance. Pour la Rive-Sud, entrez votre adresse dans le calculateur: nous confirmons si nous pouvons vous servir et le prix total avant le rendez-vous.",
+            "en": "Swapping 4 tires already mounted on wheels costs $85 (car), $95 (SUV / van) or $110 (pickup). Mounting 4 new tires on your wheels, balancing included, costs $110, $135 or $155. Travel is added: $10 plus $1.50 per km, once per address. Taxes are added if applicable. Rates are the same everywhere; only travel changes with distance. For the South Shore, enter your address in the calculator: we confirm whether we can serve you and the total price before the appointment."
+          }
+        },
+        {
+          "id": "how-is-the-travel-fee-calculated",
+          "q": {
+            "fr": "Comment les frais de déplacement sont-ils calculés ?",
+            "en": "How is the travel fee calculated?"
+          },
+          "a": {
+            "fr": "Le déplacement coûte 10 $ de base plus 1,50 $ par kilomètre entre notre point de départ et votre adresse, mesuré en ligne droite plus 20 % pour tenir compte des courbes. Un seul déplacement est facturé par adresse, même avec plusieurs véhicules. Le calculateur estime la distance avec votre adresse (ou votre position, si vous l'autorisez) et vous pouvez l'ajuster à la main. Exemple: pour 8 km, le déplacement est de 22,00 $. Nous confirmons le montant avant le rendez-vous.",
+            "en": "Travel costs a $10 base plus $1.50 per kilometre between our starting point and your address, measured as a straight line plus 20% to account for curves. Only one trip is charged per address, even with several vehicles. The calculator estimates the distance from your address (or your location, if you allow it) and you can adjust it by hand. Example: for 8 km, travel is $22.00. We confirm the amount before the appointment."
+          }
+        },
+        {
+          "id": "what-discounts-do-you-offer-for-several-vehicles",
+          "q": {
+            "fr": "Quels rabais offrez-vous pour plusieurs véhicules ?",
+            "en": "What discounts do you offer for several vehicles?"
+          },
+          "a": {
+            "fr": "À la même adresse, vous obtenez 10 % de moins sur les services de chaque véhicule à partir du 2e (le véhicule le plus cher reste au plein prix), et 15 % de moins sur chacun dès 10 véhicules. Le déplacement n'est facturé qu'une fois et n'est pas rabaissé. Ces rabais ne se cumulent pas avec le plan annuel: le plus avantageux s'applique.",
+            "en": "At the same address, you get 10% off the services of each vehicle from the 2nd one (the most expensive vehicle stays at full price), and 15% off each one from 10 vehicles. Travel is charged only once and is not discounted. These discounts do not stack with the annual plan: the best one applies."
+          }
+        },
+        {
+          "id": "how-does-the-annual-plan-and-its-10-discount-wor",
+          "q": {
+            "fr": "Comment fonctionne le plan annuel et son rabais de 10 % ?",
+            "en": "How does the annual plan and its 10% discount work?"
+          },
+          "a": {
+            "fr": "Le plan annuel couvre deux saisons pour un même véhicule: pneus d'hiver à l'automne, pneus d'été au printemps. Cochez « Plan annuel » dans le calculateur, avec le changement de pneus ou le montage. Le rabais de 10 % s'applique à ce service, à l'équilibrage et au supplément run-flat des deux visites. Les services ponctuels (crevaison, valves, capteurs TPMS) sont facturés une seule fois, à la première visite. Le déplacement est facturé à chaque visite. Exemple: changement auto, 85 $ × 2 saisons − 10 % = 153 $, déplacement en sus. Le plan ne se cumule pas avec les autres rabais: le plus avantageux s'applique. Les dates sont confirmées à chaque visite.",
+            "en": "The annual plan covers two seasons for the same vehicle: winter tires in the fall, summer tires in the spring. Tick “Annual plan” in the calculator, together with the tire swap or the mounting. The 10% discount applies to that service, to balancing and to the run-flat add-on for both visits. One-off services (puncture repair, valves, TPMS sensors) are charged once, at the first visit. Travel is charged at each visit. Example: car swap, $85 × 2 seasons − 10% = $153, travel extra. The plan does not stack with other discounts: the best one applies. Dates are confirmed for each visit."
+          }
+        },
+        {
+          "id": "are-there-hidden-fees",
+          "q": {
+            "fr": "Y a-t-il des frais cachés ?",
+            "en": "Are there hidden fees?"
+          },
+          "a": {
+            "fr": "Non. Le déplacement est calculé avec votre adresse et annoncé avant le rendez-vous. Les taxes applicables, s'il y a lieu, s'ajoutent aux prix affichés.",
+            "en": "No. Travel is calculated with your address and given before the appointment. Applicable taxes, if any, are added to the listed prices."
+          }
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "title": {
+        "fr": "Services",
+        "en": "Services"
+      },
+      "items": [
+        {
+          "id": "can-i-order-several-services-at-once",
+          "q": {
+            "fr": "Puis-je commander plusieurs services en même temps ?",
+            "en": "Can I order several services at once?"
+          },
+          "a": {
+            "fr": "Oui. Pour chaque véhicule, choisissez un service principal (changement sur roues ou montage de pneus neufs, pas les deux) et ajoutez ce dont vous avez besoin: équilibrage, supplément run-flat, réparation de crevaison, valves, capteurs TPMS. Vous pouvez aussi demander seulement une réparation ou des capteurs. Ajoutez jusqu'à 50 véhicules à la même adresse: le total se met à jour automatiquement.",
+            "en": "Yes. For each vehicle, choose one main service (tire swap on wheels or mounting of new tires, not both) and add what you need: balancing, run-flat add-on, puncture repair, valves, TPMS sensors. You can also request only a repair or sensors. Add up to 50 vehicles at the same address: the total updates automatically."
+          }
+        },
+        {
+          "id": "do-my-tires-need-to-be-on-wheels",
+          "q": {
+            "fr": "Mes pneus doivent-ils être sur des jantes ?",
+            "en": "Do my tires need to be on wheels?"
+          },
+          "a": {
+            "fr": "Oui. Notre service de base est le changement d'un ensemble de 4 pneus déjà montés sur jantes.",
+            "en": "Yes. Our basic service is the swap of a set of 4 tires already mounted on wheels."
+          }
+        },
+        {
+          "id": "do-i-need-to-supply-my-own-tires",
+          "q": {
+            "fr": "Dois-je fournir mes pneus ?",
+            "en": "Do I need to supply my own tires?"
+          },
+          "a": {
+            "fr": "Oui: vous fournissez vos pneus et vos jantes. Nous changeons un ensemble déjà monté ou nous montons vos pneus neufs sur vos jantes.",
+            "en": "Yes: you supply your tires and wheels. We swap a set that is already mounted, or mount your new tires on your wheels."
+          }
+        },
+        {
+          "id": "is-wheel-balancing-necessary",
+          "q": {
+            "fr": "L'équilibrage des roues est-il nécessaire ?",
+            "en": "Is wheel balancing necessary?"
+          },
+          "a": {
+            "fr": "L'équilibrage des 4 roues coûte 30 $ (auto), 35 $ (VUS / fourgonnette) ou 40 $ (camionnette) avec un changement de pneus, et il est facultatif. Il est inclus dans le montage de pneus neufs. Des roues déjà équilibrées n'en ont pas besoin, sauf si vous sentez des vibrations; dans ce cas, ajoutez-le.",
+            "en": "Balancing all 4 wheels costs $30 (car), $35 (SUV / van) or $40 (pickup) with a tire swap, and it is optional. It is included in the mounting of new tires. Wheels that are already balanced do not need it, unless you feel vibration; in that case, add it."
+          }
+        },
+        {
+          "id": "do-you-handle-run-flat-and-low-profile-tires",
+          "q": {
+            "fr": "Faites-vous les pneus run-flat et à profil bas ?",
+            "en": "Do you handle run-flat and low-profile tires?"
+          },
+          "a": {
+            "fr": "Oui. Les pneus run-flat et à profil bas (série 45 et moins) demandent plus de manipulation: un supplément de 25 $ par véhicule s'ajoute au changement ou au montage. Il n'est facturé qu'une fois, même si vos pneus sont à la fois run-flat et à profil bas. Cochez simplement l'option dans le calculateur.",
+            "en": "Yes. Run-flat and low-profile tires (45 series and under) need more handling: a $25 add-on per vehicle applies to the swap or the mounting. It is charged only once, even if your tires are both run-flat and low-profile. Simply tick the option in the calculator."
+          }
+        },
+        {
+          "id": "do-you-repair-punctures",
+          "q": {
+            "fr": "Réparez-vous les crevaisons ?",
+            "en": "Do you repair punctures?"
+          },
+          "a": {
+            "fr": "Oui, 20 $ par pneu avec une mèche. Nous examinons d'abord le pneu: la mèche convient à une crevaison dans la bande de roulement. Si le dommage est sur le flanc ou trop grand, nous conseillons de remplacer le pneu.",
+            "en": "Yes, $20 per tire with a plug. We inspect the tire first: a plug suits a puncture in the tread. If the damage is on the sidewall or too large, we advise replacing the tire."
+          }
+        },
+        {
+          "id": "which-tpms-services-do-you-offer-and-at-what-pri",
+          "q": {
+            "fr": "Quels services TPMS offrez-vous et à quel prix ?",
+            "en": "Which TPMS services do you offer, and at what price?"
+          },
+          "a": {
+            "fr": "Par capteur: 60 $ pour l'installation sans programmation, 20 $ pour la programmation seule, 80 $ pour l'installation et la programmation. Une valve neuve coûte 5 $ l'unité. Pour un système TPMS complet sur un véhicule qui n'en a pas d'origine, le prix est sur demande, selon la marque, le modèle et l'année.",
+            "en": "Per sensor: $60 for installation without programming, $20 for programming only, $80 for installation and programming. A new valve costs $5 each. For a complete TPMS system on a vehicle without one from the factory, the price is on request, based on make, model and year."
+          }
+        },
+        {
+          "id": "my-vehicle-has-no-tire-pressure-sensors-can-you-",
+          "q": {
+            "fr": "Mon véhicule n'a pas de capteurs de pression. Pouvez-vous en installer ?",
+            "en": "My vehicle has no tire pressure sensors. Can you install them?"
+          },
+          "a": {
+            "fr": "Oui, nous installons un système TPMS complet sur les véhicules qui n'en ont pas d'origine. Envoyez-nous la marque, le modèle et l'année pour recevoir un prix.",
+            "en": "Yes, we install a complete TPMS system on vehicles that do not have one from the factory. Send us the make, model and year to get a price."
+          }
+        }
+      ]
+    },
+    {
+      "id": "winter-tires-and-safety",
+      "title": {
+        "fr": "Pneus d'hiver et sécurité",
+        "en": "Winter tires and safety"
+      },
+      "items": [
+        {
+          "id": "are-winter-tires-mandatory-in-quebec",
+          "q": {
+            "fr": "Les pneus d'hiver sont-ils obligatoires au Québec ?",
+            "en": "Are winter tires mandatory in Québec?"
+          },
+          "a": {
+            "fr": "Oui, du 1er décembre au 15 mars pour les véhicules de promenade immatriculés au Québec. Une amende de 200 $ à 300 $ est prévue. Source officielle: <a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">Gouvernement du Québec, obligations liées aux pneus d'hiver</a>. Voir aussi la <a href=\"https://saaq.gouv.qc.ca/securite-routiere/moyens-deplacement/auto/entretien-securite/pneus-hiver\" target=\"_blank\" rel=\"noopener\">SAAQ, pneus d'hiver</a>.",
+            "en": "Yes, from December 1 to March 15 for passenger vehicles registered in Québec. A fine of $200 to $300 applies. Official source: <a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">Government of Québec, winter tire requirements</a>. See also <a href=\"https://saaq.gouv.qc.ca/securite-routiere/moyens-deplacement/auto/entretien-securite/pneus-hiver\" target=\"_blank\" rel=\"noopener\">SAAQ, winter tires</a> (in French)."
+          }
+        },
+        {
+          "id": "all-season-or-winter-tires",
+          "q": {
+            "fr": "Pneus quatre saisons ou pneus d'hiver ?",
+            "en": "All-season or winter tires?"
+          },
+          "a": {
+            "fr": "Pour être conforme, un pneu doit porter le pictogramme alpin (montagne et flocon) sur le flanc, ou être muni de crampons; la mention M+S seule ne suffit pas. Les vrais pneus d'hiver adhèrent mieux quand la température reste sous 7 °C. Source officielle: <a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">Gouvernement du Québec, pneus d'hiver</a>.",
+            "en": "To comply, a tire must show the winter pictogram (mountain and snowflake) on the sidewall, or be studded; M+S alone is not enough. True winter tires grip better when temperatures stay below 7°C. Official source: <a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">Gouvernement du Québec, winter tires</a> (in French)."
+          }
+        },
+        {
+          "id": "when-should-i-switch-to-summer-tires",
+          "q": {
+            "fr": "Quand passer aux pneus d'été ?",
+            "en": "When should I switch to summer tires?"
+          },
+          "a": {
+            "fr": "Quand la température reste au-dessus de 7 °C, souvent vers la mi-avril. Le gouvernement du Québec recommande d'attendre quelques semaines après le 15 mars avant de poser des pneus d'été ou quatre saisons, et rappelle que des pneus d'hiver utilisés en été sont moins sécuritaires. Source: <a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">quebec.ca</a>.",
+            "en": "When temperatures stay above 7°C, often around mid-April. The Québec government recommends waiting a few weeks after March 15 before fitting summer or all-season tires, and warns that winter tires used in summer are less safe. Source: <a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">quebec.ca</a> (in French)."
+          }
+        },
+        {
+          "id": "how-do-i-know-if-my-tires-need-replacing",
+          "q": {
+            "fr": "Comment savoir si mes pneus doivent être remplacés ?",
+            "en": "How do I know if my tires need replacing?"
+          },
+          "a": {
+            "fr": "Vérifiez la profondeur des sillons, les fissures ou hernies sur les flancs, l'usure inégale, les vibrations et l'âge du pneu (code DOT). En cas de doute, envoyez-nous une photo.",
+            "en": "Check tread depth, cracks or bulges on the sidewalls, uneven wear, vibration and the tire's age (DOT code). If in doubt, send us a photo."
+          }
+        },
+        {
+          "id": "do-you-install-expired-tires",
+          "q": {
+            "fr": "Installez-vous des pneus périmés ?",
+            "en": "Do you install expired tires?"
+          },
+          "a": {
+            "fr": "Non. Nous refusons les pneus qui ont dépassé leur date de validité, pour votre sécurité. Vérifiez le code DOT sur le flanc du pneu (4 chiffres: semaine et année de fabrication) et, en cas de doute, envoyez-nous une photo avant le rendez-vous.",
+            "en": "No. We refuse tires that are past their expiry date, for your safety. Check the DOT code on the sidewall (4 digits: week and year of manufacture) and, if in doubt, send us a photo before the appointment."
+          }
+        }
+      ]
+    },
+    {
+      "id": "appointments-and-areas",
+      "title": {
+        "fr": "Rendez-vous et secteurs",
+        "en": "Appointments and areas"
+      },
+      "items": [
+        {
+          "id": "how-long-does-a-mobile-tire-change-take",
+          "q": {
+            "fr": "Combien de temps dure un changement de pneus à domicile ?",
+            "en": "How long does a mobile tire change take?"
+          },
+          "a": {
+            "fr": "La durée dépend du nombre de véhicules et des services choisis (changement, équilibrage, réparation, capteurs). Nous ne garantissons pas de durée fixe à l'avance: lors de la confirmation, nous vous précisons l'horaire et le temps à prévoir pour votre demande.",
+            "en": "The duration depends on the number of vehicles and the services chosen (swap, balancing, repair, sensors). We do not guarantee a fixed duration in advance: when we confirm, we tell you the schedule and the time to plan for your request."
+          }
+        },
+        {
+          "id": "how-is-the-appointment-confirmed",
+          "q": {
+            "fr": "Comment le rendez-vous est-il confirmé ?",
+            "en": "How is the appointment confirmed?"
+          },
+          "a": {
+            "fr": "Le calculateur prépare un message avec votre estimation, votre adresse et la date souhaitée. Vous l'envoyez par WhatsApp (ou par courriel). Nous répondons pour confirmer l'heure et le prix total, taxes en sus si applicables. L'estimation n'est pas contractuelle: le prix final est confirmé avant le rendez-vous. Rien n'est enregistré sur ce site.",
+            "en": "The calculator prepares a message with your estimate, your address and your preferred date. You send it on WhatsApp (or by email). We reply to confirm the time and the total price, plus taxes if applicable. The estimate is not binding: the final price is confirmed before the appointment. Nothing is stored on this site."
+          }
+        },
+        {
+          "id": "do-i-need-to-be-there",
+          "q": {
+            "fr": "Dois-je être présent ?",
+            "en": "Do I need to be there?"
+          },
+          "a": {
+            "fr": "Contactez-nous pour convenir de l'accès à votre stationnement et de votre présence selon votre situation.",
+            "en": "Contact us to agree on parking access and whether you need to be present, based on your situation."
+          }
+        },
+        {
+          "id": "what-are-your-service-days-and-hours",
+          "q": {
+            "fr": "Quels sont vos jours et heures de service ?",
+            "en": "What are your service days and hours?"
+          },
+          "a": {
+            "fr": "Nous prenons les rendez-vous du lundi au samedi, de 7 h à 19 h. Nous ne servons pas le dimanche. L'heure exacte est confirmée avec vous avant le rendez-vous.",
+            "en": "We take appointments Monday to Saturday, from 7 a.m. to 7 p.m. We do not serve on Sundays. The exact time is confirmed with you before the appointment."
+          }
+        },
+        {
+          "id": "what-is-club-privilege",
+          "q": {
+            "fr": "Qu'est-ce que le Club Privilège ?",
+            "en": "What is Club Privilège?"
+          },
+          "a": {
+            "fr": "C'est un programme gratuit pour nos clients réguliers: rappel du printemps et de l'automne, priorité aux rendez-vous et réservation anticipée, fiche de vos services (couple de serrage, pression, usure des pneus) et rabais de recommandation et de 2e véhicule. L'inscription se fait par WhatsApp, dans la section « Club Privilège ». Les rappels ne sont envoyés qu'avec votre autorisation.",
+            "en": "It is a free program for our regular customers: spring and fall reminders, priority booking and early reservation, a record of your services (tightening torque, pressure, tire wear) and referral and 2nd-vehicle discounts. You sign up on WhatsApp, in the “Club Privilège” section. Reminders are sent only with your permission."
+          }
+        },
+        {
+          "id": "which-areas-do-you-serve",
+          "q": {
+            "fr": "Quels secteurs desservez-vous ?",
+            "en": "Which areas do you serve?"
+          },
+          "a": {
+            "fr": "Montréal et les environs. Envoyez-nous votre adresse et nous confirmons si nous pouvons vous servir. Notre zone de service s'étend jusqu'à 100 km de notre point de départ; les flottes de plus de 10 véhicules font exception et sont confirmées au cas par cas.",
+            "en": "Montréal and surrounding areas. Send us your address and we will confirm whether we can serve you. Our service area extends up to 100 km from our starting point; fleets of more than 10 vehicles are an exception and are confirmed case by case."
+          }
+        }
+      ]
+    }
+  ]
+}

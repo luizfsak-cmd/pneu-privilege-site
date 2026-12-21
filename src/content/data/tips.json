@@ -1,0 +1,92 @@
+{
+  "law": {
+    "title": {
+      "fr": "Pneus d'hiver obligatoires: du 1er décembre au 15 mars",
+      "en": "Winter tires required: December 1 to March 15"
+    },
+    "body": {
+      "fr": "Amende de <b>200 $ à 300 $</b>. Le pneu doit porter le pictogramme alpin (montagne et flocon) ou être muni de crampons; la mention M+S seule ne suffit pas. Sources: <a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">Gouvernement du Québec</a> et <a href=\"https://saaq.gouv.qc.ca/securite-routiere/moyens-deplacement/auto/entretien-securite/pneus-hiver\" target=\"_blank\" rel=\"noopener\">SAAQ</a>.",
+      "en": "Fine of <b>$200 to $300</b>. The tire must show the winter pictogram (mountain and snowflake) or be studded; M+S alone is not enough. Sources: <a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">Government of Québec</a> and <a href=\"https://saaq.gouv.qc.ca/securite-routiere/moyens-deplacement/auto/entretien-securite/pneus-hiver\" target=\"_blank\" rel=\"noopener\">SAAQ</a> (in French)."
+    }
+  },
+  "summer": {
+    "title": {
+      "fr": "Pourquoi ne pas garder les pneus d'hiver l'été ?",
+      "en": "Why not keep winter tires on in summer?"
+    },
+    "items": [
+      {
+        "fr": "<b>Usure et sécurité:</b> la chaleur accélère la détérioration du caoutchouc et augmente le risque d'éclatement.",
+        "en": "<b>Wear and safety:</b> heat speeds up rubber deterioration and raises the risk of a blowout."
+      },
+      {
+        "fr": "<b>Pluie:</b> ils évacuent moins bien l'eau, donc le risque d'aquaplanage augmente.",
+        "en": "<b>Rain:</b> they drain water less well, so hydroplaning risk goes up."
+      },
+      {
+        "fr": "<b>Freinage:</b> la distance d'arrêt peut être plus longue qu'avec un pneu quatre saisons, surtout sur chaussée mouillée.",
+        "en": "<b>Braking:</b> stopping distance can be longer than with an all-season tire, especially on wet pavement."
+      },
+      {
+        "fr": "<b>Économie:</b> vous usez un pneu d'hiver coûteux hors saison. Gardez-le pour l'hiver et il durera plus longtemps.",
+        "en": "<b>Savings:</b> you wear out an expensive winter tire off-season. Keep it for winter and it lasts longer."
+      }
+    ],
+    "footer": {
+      "fr": "Au printemps, attendez quelques semaines après le 15 mars avant de poser vos pneus d'été ou quatre saisons. Source: <a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">Gouvernement du Québec</a>.",
+      "en": "In spring, wait a few weeks after March 15 before fitting summer or all-season tires. Source: <a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">Government of Québec</a>."
+    }
+  },
+  "tips": [
+    {
+      "title": {
+        "fr": "Pression chaque mois",
+        "en": "Check pressure monthly"
+      },
+      "body": {
+        "fr": "Mesurez à froid, avec la valeur inscrite sur l'étiquette de la portière. Un pneu sous-gonflé s'use plus vite et chauffe davantage.",
+        "en": "Measure when cold, using the value on the door-jamb label. An underinflated tire wears faster and runs hotter."
+      }
+    },
+    {
+      "title": {
+        "fr": "Équilibrage",
+        "en": "Balancing"
+      },
+      "body": {
+        "fr": "Pensez-y à chaque changement de saison. Un volant ou un siège qui vibre à haute vitesse est le signe le plus courant d'un déséquilibre.",
+        "en": "Think of it at every seasonal change. A steering wheel or seat that vibrates at highway speed is the most common sign of imbalance."
+      }
+    },
+    {
+      "title": {
+        "fr": "Sillons et usure",
+        "en": "Tread and wear"
+      },
+      "body": {
+        "fr": "Le minimum légal est de 1,6 mm; le gouvernement du Québec recommande au moins 4,8 mm l'hiver (<a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">source</a>). Fissures, hernies et usure inégale: faites vérifier le pneu.",
+        "en": "The legal minimum is 1.6 mm; the Québec government recommends at least 4.8 mm in winter (<a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">source</a>). Cracks, bulges or uneven wear: have the tire checked."
+      }
+    },
+    {
+      "title": {
+        "fr": "Entreposage",
+        "en": "Storage"
+      },
+      "body": {
+        "fr": "Gardez les pneus dans un endroit frais, sec et sombre, loin des moteurs électriques et des produits pétroliers.",
+        "en": "Keep tires somewhere cool, dry and dark, away from electric motors and petroleum products."
+      }
+    },
+    {
+      "title": {
+        "fr": "L'âge compte",
+        "en": "Age matters"
+      },
+      "body": {
+        "fr": "Le code DOT sur le flanc indique la semaine et l'année de fabrication. Un pneu vieillit même sans rouler.",
+        "en": "The DOT code on the sidewall gives the week and year of manufacture. A tire ages even when it is not driven."
+      }
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+import { expect, test } from '@playwright/test';
+
+const PAGES = ['', 'services/', 'tarifs/', 'calculateur/', 'club/', 'conseils/', 'faq/', 'contact/'];
+const WIDTHS = [320, 375, 768, 1024, 1440];
+
+for (const lang of ['fr', 'en']) {
+  for (const w of WIDTHS) {
+    test(`sans débordement horizontal ${lang} ${w}px`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: 900 });
+      for (const p of PAGES) {
+        await page.goto(`/${lang}/${p}`);
+        await page.waitForLoadState('networkidle');
+        const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        expect(over, `${lang}/${p} @${w}`).toBeLessThanOrEqual(0);
+      }
+    });
+  }
+}
+
+test('la racine redirige vers /fr/ ou /en/', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForURL(/\/(fr|en)\/$/);
+});
+
+test('changement de langue conserve la page équivalente', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/fr/tarifs/');
+  await page.getByRole('link', { name: 'Anglais' }).first().click();
+  await page.waitForURL('**/en/tarifs/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Prices' })).toHaveAttribute('aria-current', 'page');
+});
+
+test('menu mobile: ouverture, focus piégé, Escape, retour du focus, page courante', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto('/fr/faq/');
+  const burger = page.getByRole('button', { name: 'Ouvrir le menu' });
+  await burger.click();
+  const dlg = page.getByRole('dialog', { name: 'Navigation mobile' });
+  await expect(dlg).toBeVisible();
+  await expect(dlg.getByRole('link', { name: 'FAQ' })).toHaveAttribute('aria-current', 'page');
+  for (let i = 0; i < 14; i++) await page.keyboard.press('Tab');
+  expect(await page.evaluate(() => !!document.activeElement?.closest('#mobile-menu'))).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(dlg).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Ouvrir le menu' })).toBeFocused();
+  await page.getByRole('button', { name: 'Ouvrir le menu' }).click();
+  await dlg.getByRole('link', { name: 'Tarifs' }).click();
+  await page.waitForURL('**/fr/tarifs/');
+  await expect(dlg).toBeHidden();
+});
+
+test('carrousel: boutons, clavier et CTA vers la calculatrice avec présélection', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/fr/');
+  const region = page.getByRole('region', { name: 'Services et offres' }).first();
+  const next = page.getByRole('button', { name: 'Service suivant' });
+  await expect(next).toBeEnabled();
+  await next.click();
+  await expect(page.getByRole('button', { name: 'Service précédent' })).toBeEnabled();
+  await region.locator('[tabindex="0"]').first().focus();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Home');
+  await expect(page.getByRole('button', { name: 'Service précédent' })).toBeDisabled();
+  await page.getByRole('link', { name: 'Calculer ce service' }).nth(1).click();
+  await page.waitForURL('**/fr/calculateur/?service=mount');
+  await expect(page.getByLabel('Montage de 4 pneus neufs sur vos jantes (équilibrage inclus)')).toBeChecked();
+});
+
+test('FAQ: accordéon avec aria-expanded et recherche', async ({ page }) => {
+  await page.goto('/fr/faq/');
+  const b = page.getByRole('button', { name: /Y a-t-il des frais cachés/ });
+  await expect(b).toHaveAttribute('aria-expanded', 'false');
+  await b.click();
+  await expect(b).toHaveAttribute('aria-expanded', 'true');
+  await page.getByRole('searchbox').fill('TPMS');
+  await expect(page.getByRole('button', { name: /TPMS/ }).first()).toBeVisible();
+  await page.getByRole('searchbox').fill('zzzzzz');
+  await expect(page.getByText('Aucune question ne correspond')).toBeVisible();
+});
+
+test.describe('calculatrice', () => {
+  test.beforeEach(async ({ page }) => { await page.route('**/nominatim.openstreetmap.org/**', (r) => r.fulfill({ status: 500, body: 'err' })); await page.setViewportSize({ width: 1440, height: 1000 }); await page.goto('/fr/calculateur/'); });
+  const total = (page: import('@playwright/test').Page) => page.locator('aside[aria-labelledby="ticket-h"] tr:last-child td').last();
+
+  test('total par défaut, 50 véhicules identiques, cupom', async ({ page }) => {
+    await expect(page.locator('aside[aria-labelledby="ticket-h"]').getByText('107,00 $').last()).toBeVisible();
+    await page.getByLabel('Nombre de véhicules identiques').fill('50');
+    await expect(page.locator('aside[aria-labelledby="ticket-h"]')).toContainText('3634,50 $');
+    await page.getByLabel('Nombre de véhicules identiques').fill('80');
+    await expect(page.getByLabel('Nombre de véhicules identiques')).toHaveValue('50');
+    await page.getByLabel('Nombre de véhicules identiques').fill('1');
+    await page.getByLabel('Votre code (facultatif)').fill('bienvenue10');
+    await page.getByRole('button', { name: 'Appliquer' }).click();
+    await expect(page.locator('aside[aria-labelledby="ticket-h"]')).toContainText('98,50 $');
+    await page.getByRole('button', { name: 'Retirer' }).click();
+    await expect(page.locator('aside[aria-labelledby="ticket-h"]')).toContainText('107,00 $');
+    await page.getByLabel('Votre code (facultatif)').fill('ZZZ');
+    await page.getByRole('button', { name: 'Appliquer' }).click();
+    await expect(page.locator('#cpn-status')).toContainText('Code non reconnu');
+  });
+
+  test('montage + run-flat + plan annuel (règles conditionnelles)', async ({ page }) => {
+    await page.getByLabel('Montage de 4 pneus neufs sur vos jantes (équilibrage inclus)').check();
+    await expect(page.getByLabel('Changement de 4 pneus déjà montés sur jantes')).not.toBeChecked();
+    await expect(page.getByLabel('Équilibrage des 4 roues')).toBeDisabled();
+    await page.getByLabel('Pneus run-flat ou profil bas (45 et moins)').check();
+    await expect(page.locator('aside[aria-labelledby="ticket-h"]')).toContainText('157,00 $');
+    await page.getByLabel(/^Plan annuel/).check();
+    await expect(page.locator('aside[aria-labelledby="ticket-h"]')).toContainText('287,00 $');
+    void total;
+  });
+
+  test('échec de géocodage: distance à confirmer et zone', async ({ page }) => {
+    await page.route('**/nominatim.openstreetmap.org/**', (r) => r.fulfill({ status: 500, body: 'err' }));
+    await page.getByLabel(/Adresse complète/).fill('123 rue Test, Montréal');
+    await page.getByRole('button', { name: 'Calculer la distance' }).click();
+    await expect(page.locator('#dist-status')).toContainText('indisponible');
+    await expect(page.locator('aside[aria-labelledby="ticket-h"]')).toContainText('À confirmer');
+  });
+
+  test('géocodage réussi, zone de 100 km et exception de flotte', async ({ page }) => {
+    await page.route('**/nominatim.openstreetmap.org/search**', (r) => r.fulfill({ json: [{ lat: '46.8', lon: '-71.2', display_name: 'Québec' }] }));
+    await page.getByLabel(/Adresse complète/).fill('1 rue Loin, Québec');
+    await page.getByRole('button', { name: 'Calculer la distance' }).click();
+    await expect(page.locator('#zone-warn')).toBeVisible();
+    await page.getByLabel('Votre nom').fill('Test');
+    await page.locator('#r-wa').click({ force: true });
+    await expect(page.locator('#r-status')).toContainText('100 km');
+    await page.getByLabel('Nombre de véhicules identiques').fill('11');
+    await expect(page.locator('#zone-warn')).toContainText('Flotte');
+  });
+
+  test('dimanche refusé, validation et mode démonstration', async ({ page }) => {
+    await page.getByLabel(/Adresse complète/).fill('123 rue Test, Montréal');
+    await page.getByLabel('Votre nom').fill('Marie Test');
+    await page.getByLabel('Date souhaitée').fill('2030-01-06');
+    await page.locator('#r-wa').click({ force: true });
+    await expect(page.locator('#r-status')).toContainText('dimanche');
+    await page.getByLabel('Date souhaitée').fill('2030-01-07');
+    const popup = page.waitForEvent('popup', { timeout: 1500 }).catch(() => null);
+    await page.locator('#r-wa').click({ force: true });
+    expect(await popup).toBeNull();
+    await expect(page.getByRole('status').filter({ hasText: 'Mode démo' })).toBeVisible();
+  });
+
+  test('copie du résumé', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.getByRole('button', { name: 'Copier le résumé' }).click();
+    await expect(page.locator('#r-status')).toContainText('copié');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('Bonjour Pneu Privilège');
+  });
+});
+
+test('mouvement réduit: hero visible sans animation', async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto('http://localhost:4173/fr/');
+  await expect(page.locator('h1')).toHaveCSS('opacity', '1');
+  await ctx.close();
+});
+
+test('noindex et bannière de test présents, contacts en mode démo', async ({ page }) => {
+  await page.goto('/fr/');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  await expect(page.locator('#testbar')).toBeVisible();
+});
+
+test('réseaux sociaux sans URL: avis « bientôt »', async ({ page }) => {
+  await page.goto('/fr/contact/');
+  await page.getByRole('link', { name: /Facebook/ }).first().click();
+  await expect(page.getByRole('status').filter({ hasText: 'bientôt' })).toBeVisible();
+});
+
+test('Club: validation, consentement et message', async ({ page }) => {
+  await page.goto('/fr/club/');
+  await page.getByRole('link', { name: "M'inscrire par WhatsApp" }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Entrez votre nom' })).toBeVisible();
+  await page.getByLabel('Votre nom').fill('Jean Test');
+  await page.getByLabel('Téléphone (WhatsApp)').fill('514 555 0123');
+  await page.getByLabel(/J'accepte que Pneu/).check();
+  const href = await page.getByRole('link', { name: "M'inscrire par WhatsApp" }).getAttribute('href');
+  expect(decodeURIComponent(href!)).toContain('Jean Test');
+});

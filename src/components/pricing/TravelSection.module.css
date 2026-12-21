@@ -1,0 +1,10 @@
+.travel { display: grid; gap: 2rem; align-items: start; }
+.formula { font: 800 clamp(2rem, 6vw, 3.25rem) / 1 var(--font-display); font-style: italic; margin: 0 0 1rem; }
+.formula b { color: var(--yellow); }
+.km { width: 100%; border-collapse: collapse; }
+.km th, .km td { padding: 0.7rem 0.5rem; text-align: right; border-bottom: 1px solid var(--line); }
+.km th:first-child { text-align: left; }
+.km thead th { color: var(--ice); font-weight: 700; border-bottom: 2px solid var(--ice-line); }
+.km tbody th { font-weight: 600; }
+.km td:last-child { color: var(--yellow); font-weight: 700; }
+@media (min-width: 800px) { .travel { grid-template-columns: 1fr 1fr; gap: 4rem; } }

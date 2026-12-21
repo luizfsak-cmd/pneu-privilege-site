@@ -1,0 +1,23 @@
+{
+  "prices": {
+    "swap":  { "car": 8500,  "suv": 9500,  "truck": 11000 },
+    "bal":   { "car": 3000,  "suv": 3500,  "truck": 4000 },
+    "mount": { "car": 11000, "suv": 13500, "truck": 15500 },
+    "rf": 2500,
+    "plug": 2000,
+    "valve": 500,
+    "tp": { "install": 6000, "program": 2000, "both": 8000 }
+  },
+  "travel": {
+    "baseCents": 1000,
+    "perKmCents": 150,
+    "curveFactor": 1.2,
+    "origin": { "lat": 45.57, "lon": -73.55 },
+    "maxKm": 100,
+    "fleetExceptionOver": 10
+  },
+  "discounts": { "secondVehiclePct": 10, "fleetPct": 15, "fleetMinVehicles": 10, "annualPlanPct": 10 },
+  "limits": { "maxVehicles": 50, "maxQty": { "plug": 5, "valve": 8, "tp": 8 } },
+  "hours": { "closedWeekday": 0, "openHour": 7, "closeHour": 19 },
+  "garageSimulator": { "fuelCentsPerKm": 15 }
+}

@@ -1,0 +1,216 @@
+[
+ {
+  "name": "A swap car",
+  "spec": {
+   "name": "A swap car",
+   "form": {
+    "name": "Marie Tremblay",
+    "addr": "123 rue Test, Montréal",
+    "post": "H1V 3R2"
+   },
+   "km": 8,
+   "acts": []
+  },
+  "fr": "Bonjour Pneu Privilège, je souhaite demander un rendez-vous.\n\nNom: Marie Tremblay\nAdresse: 123 rue Test, Montréal, H1V 3R2 (à vérifier)\nUn seul déplacement pour tous les véhicules.\nDate souhaitée: à discuter\n\n== VÉHICULE 1 — AUTO ==\n- Changement de 4 pneus déjà montés sur jantes: 85,00 $\nSous-total du véhicule: 85,00 $\n\nDéplacement (8 km estimée à la main, un seul déplacement pour tous les véhicules): 22,00 $\nTOTAL ESTIMÉ: 107,00 $ (taxes en sus si applicables)",
+  "en": "Hello Pneu Privilège, I would like to request an appointment.\n\nName: Marie Tremblay\nAddress: 123 rue Test, Montréal, H1V 3R2 (to be verified)\nOne travel fee for all vehicles.\nPreferred date: to be discussed\n\n== VEHICLE 1 — CAR ==\n- Swap of 4 tires already mounted on wheels: $85.00\nVehicle subtotal: $85.00\n\nTravel (8 km estimated by hand, one travel fee for all vehicles): $22.00\nESTIMATED TOTAL: $107.00 (plus taxes if applicable)"
+ },
+ {
+  "name": "B mount rf suv plug",
+  "spec": {
+   "name": "B mount rf suv plug",
+   "form": {
+    "name": "Jean Dupont",
+    "addr": "45 avenue Exemple, Laval",
+    "date": "2027-03-02",
+    "time": 1,
+    "notes": "Portail code 1234"
+   },
+   "km": 12,
+   "acts": [
+    [
+     "cat",
+     1,
+     "suv"
+    ],
+    [
+     "chk",
+     1,
+     "mount"
+    ],
+    [
+     "chk",
+     1,
+     "rf"
+    ],
+    [
+     "chk",
+     1,
+     "plug"
+    ],
+    [
+     "num",
+     1,
+     "plugQ",
+     2
+    ]
+   ]
+  },
+  "fr": "Bonjour Pneu Privilège, je souhaite demander un rendez-vous.\n\nNom: Jean Dupont\nAdresse: 45 avenue Exemple, Laval (à vérifier)\nUn seul déplacement pour tous les véhicules.\nDate souhaitée: 2027-03-02, le matin\n\n== VÉHICULE 1 — VUS / FOURGONNETTE ==\n- Montage de 4 pneus neufs sur vos jantes (équilibrage inclus): 135,00 $\n- Pneus run-flat ou profil bas (45 et moins): 25,00 $\n- 2 × Réparation de crevaison (mèche), par pneu: 40,00 $\nSous-total du véhicule: 200,00 $\n\nDéplacement (12 km estimée à la main, un seul déplacement pour tous les véhicules): 28,00 $\nTOTAL ESTIMÉ: 228,00 $ (taxes en sus si applicables)\n\nRemarques: Portail code 1234",
+  "en": "Hello Pneu Privilège, I would like to request an appointment.\n\nName: Jean Dupont\nAddress: 45 avenue Exemple, Laval (to be verified)\nOne travel fee for all vehicles.\nPreferred date: 2027-03-02, morning\n\n== VEHICLE 1 — SUV / VAN ==\n- Mounting of 4 new tires on your wheels (balancing included): $135.00\n- Run-flat or low-profile tires (45 and under): $25.00\n- 2 × Puncture plug repair, per tire: $40.00\nVehicle subtotal: $200.00\n\nTravel (12 km estimated by hand, one travel fee for all vehicles): $28.00\nESTIMATED TOTAL: $228.00 (plus taxes if applicable)\n\nNotes: Portail code 1234"
+ },
+ {
+  "name": "C plan coupon referral",
+  "spec": {
+   "name": "C plan coupon referral",
+   "form": {
+    "name": "Ana Silva",
+    "addr": "9 rue Plan, Longueuil",
+    "date": "2027-04-10",
+    "time": 3,
+    "ref": "Marie Tremblay",
+    "refphone": "514 555 0188"
+   },
+   "km": 20,
+   "acts": [
+    [
+     "chk",
+     1,
+     "plan"
+    ],
+    [
+     "chk",
+     1,
+     "bal"
+    ]
+   ],
+   "coupon": "DEMO10"
+  },
+  "fr": "Bonjour Pneu Privilège, je souhaite demander un rendez-vous.\n\nNom: Ana Silva\nAdresse: 9 rue Plan, Longueuil (à vérifier)\nUn seul déplacement pour tous les véhicules.\nDate souhaitée: 2027-04-10, en fin de journée\n\n== VÉHICULE 1 — AUTO ==\n- Changement de 4 pneus déjà montés sur jantes: 85,00 $\n- Équilibrage des 4 roues: 30,00 $\nSous-total du véhicule: 115,00 $\n- Plan annuel — 2e visite (saison suivante): 115,00 $\nRabais plan annuel (10 %), 2 visites: −23,00 $\nTotal du véhicule (2 saisons): 207,00 $\n\nCode promo (DEMO10): −20,70 $\n\nDéplacement (20 km estimée à la main, un seul déplacement pour tous les véhicules / par visite): 40,00 $\nSaison 1 — cette visite: 133,15 $\nSaison 2 — visite suivante: 133,15 $\nDeuxième visite à planifier à la saison suivante.\nTOTAL ESTIMÉ, 2 SAISONS: 266,30 $ (taxes en sus si applicables)\n\nRecommandé par: Marie Tremblay — 514 555 0188",
+  "en": "Hello Pneu Privilège, I would like to request an appointment.\n\nName: Ana Silva\nAddress: 9 rue Plan, Longueuil (to be verified)\nOne travel fee for all vehicles.\nPreferred date: 2027-04-10, late afternoon\n\n== VEHICLE 1 — CAR ==\n- Swap of 4 tires already mounted on wheels: $85.00\n- Balancing of all 4 wheels: $30.00\nVehicle subtotal: $115.00\n- Annual plan — 2nd visit (next season): $115.00\nAnnual plan discount (10%), 2 visits: −$23.00\nVehicle total (2 seasons): $207.00\n\nPromo code (DEMO10): −$20.70\n\nTravel (20 km estimated by hand, one travel fee for all vehicles / per visit): $40.00\nSeason 1 — this visit: $133.15\nSeason 2 — next visit: $133.15\nSecond visit to be scheduled next season.\nESTIMATED TOTAL, 2 SEASONS: $266.30 (plus taxes if applicable)\n\nReferred by: Marie Tremblay — 514 555 0188"
+ },
+ {
+  "name": "D qty10 mount rf",
+  "spec": {
+   "name": "D qty10 mount rf",
+   "form": {
+    "name": "Flotte SA",
+    "addr": "1 boul. Industriel, Laval"
+   },
+   "km": 8,
+   "acts": [
+    [
+     "chk",
+     1,
+     "mount"
+    ],
+    [
+     "chk",
+     1,
+     "rf"
+    ],
+    [
+     "qty",
+     1,
+     10
+    ]
+   ]
+  },
+  "fr": "Bonjour Pneu Privilège, je souhaite demander un rendez-vous.\n\nNom: Flotte SA\nAdresse: 1 boul. Industriel, Laval (à vérifier)\nUn seul déplacement pour tous les véhicules.\nDate souhaitée: à discuter\n\n== VÉHICULES 1–10 (×10) — AUTO ==\n- Montage de 4 pneus neufs sur vos jantes (équilibrage inclus) (10 × 110,00 $): 1100,00 $\n- Pneus run-flat ou profil bas (45 et moins) (10 × 25,00 $): 250,00 $\nSous-total du véhicule: 1350,00 $\nRabais flotte (15 %): −202,50 $\nTotal du véhicule: 1147,50 $\n\nDéplacement (8 km estimée à la main, un seul déplacement pour tous les véhicules): 22,00 $\nTOTAL ESTIMÉ: 1169,50 $ (taxes en sus si applicables)",
+  "en": "Hello Pneu Privilège, I would like to request an appointment.\n\nName: Flotte SA\nAddress: 1 boul. Industriel, Laval (to be verified)\nOne travel fee for all vehicles.\nPreferred date: to be discussed\n\n== VEHICLES 1–10 (×10) — CAR ==\n- Mounting of 4 new tires on your wheels (balancing included) (10 × $110.00): $1100.00\n- Run-flat or low-profile tires (45 and under) (10 × $25.00): $250.00\nVehicle subtotal: $1350.00\nFleet discount (15%): −$202.50\nVehicle total: $1147.50\n\nTravel (8 km estimated by hand, one travel fee for all vehicles): $22.00\nESTIMATED TOTAL: $1169.50 (plus taxes if applicable)"
+ },
+ {
+  "name": "E two vehicles sys",
+  "spec": {
+   "name": "E two vehicles sys",
+   "form": {
+    "name": "Luc Martin",
+    "addr": "77 rue Deux, Brossard",
+    "date": "2027-05-03",
+    "time": 2
+   },
+   "km": 15,
+   "acts": [
+    [
+     "add"
+    ],
+    [
+     "cat",
+     2,
+     "truck"
+    ],
+    [
+     "chk",
+     2,
+     "bal"
+    ],
+    [
+     "chk",
+     2,
+     "sys"
+    ],
+    [
+     "chk",
+     1,
+     "tp_dummy"
+    ]
+   ]
+  },
+  "fr": "Bonjour Pneu Privilège, je souhaite demander un rendez-vous.\n\nNom: Luc Martin\nAdresse: 77 rue Deux, Brossard (à vérifier)\nUn seul déplacement pour tous les véhicules.\nDate souhaitée: 2027-05-03, en après-midi\n\n== VÉHICULE 1 — AUTO ==\n- Changement de 4 pneus déjà montés sur jantes: 85,00 $\nSous-total du véhicule: 85,00 $\nRabais véhicule supplémentaire (10 %): −8,50 $\nTotal du véhicule: 76,50 $\n\n== VÉHICULE 2 — CAMIONNETTE ==\n- Changement de 4 pneus déjà montés sur jantes: 110,00 $\n- Équilibrage des 4 roues: 40,00 $\n- Système TPMS complet: Prix sur demande\nSous-total du véhicule: 150,00 $\n\nDéplacement (15 km estimée à la main, un seul déplacement pour tous les véhicules): 32,50 $\nTOTAL ESTIMÉ: 259,00 $ (taxes en sus si applicables)\nPrix sur demande, non inclus dans le total: Véhicule 2",
+  "en": "Hello Pneu Privilège, I would like to request an appointment.\n\nName: Luc Martin\nAddress: 77 rue Deux, Brossard (to be verified)\nOne travel fee for all vehicles.\nPreferred date: 2027-05-03, afternoon\n\n== VEHICLE 1 — CAR ==\n- Swap of 4 tires already mounted on wheels: $85.00\nVehicle subtotal: $85.00\nAdditional vehicle discount (10%): −$8.50\nVehicle total: $76.50\n\n== VEHICLE 2 — PICKUP ==\n- Swap of 4 tires already mounted on wheels: $110.00\n- Balancing of all 4 wheels: $40.00\n- Complete TPMS system: Price on request\nVehicle subtotal: $150.00\n\nTravel (15 km estimated by hand, one travel fee for all vehicles): $32.50\nESTIMATED TOTAL: $259.00 (plus taxes if applicable)\nPrice on request, not included in the total: Vehicle 2"
+ },
+ {
+  "name": "F fleet over 100km",
+  "spec": {
+   "name": "F fleet over 100km",
+   "form": {
+    "name": "Gros Parc",
+    "addr": "5 chemin Loin, Sherbrooke"
+   },
+   "km": 120,
+   "acts": [
+    [
+     "qty",
+     1,
+     11
+    ]
+   ]
+  },
+  "fr": "Bonjour Pneu Privilège, je souhaite demander un rendez-vous.\n\nNom: Gros Parc\nAdresse: 5 chemin Loin, Sherbrooke (à vérifier)\nUn seul déplacement pour tous les véhicules.\nDate souhaitée: à discuter\n\n== VÉHICULES 1–11 (×11) — AUTO ==\n- Changement de 4 pneus déjà montés sur jantes (11 × 85,00 $): 935,00 $\nSous-total du véhicule: 935,00 $\nRabais flotte (15 %): −140,25 $\nTotal du véhicule: 794,75 $\n\nFlotte de plus de 10 véhicules, adresse à plus de 100 km: zone à confirmer\n\nDéplacement (120 km estimée à la main, un seul déplacement pour tous les véhicules): 190,00 $\nTOTAL ESTIMÉ: 984,75 $ (taxes en sus si applicables)",
+  "en": "Hello Pneu Privilège, I would like to request an appointment.\n\nName: Gros Parc\nAddress: 5 chemin Loin, Sherbrooke (to be verified)\nOne travel fee for all vehicles.\nPreferred date: to be discussed\n\n== VEHICLES 1–11 (×11) — CAR ==\n- Swap of 4 tires already mounted on wheels (11 × $85.00): $935.00\nVehicle subtotal: $935.00\nFleet discount (15%): −$140.25\nVehicle total: $794.75\n\nFleet of more than 10 vehicles, address over 100 km: area to be confirmed\n\nTravel (120 km estimated by hand, one travel fee for all vehicles): $190.00\nESTIMATED TOTAL: $984.75 (plus taxes if applicable)"
+ },
+ {
+  "name": "H pending distance",
+  "spec": {
+   "name": "H pending distance",
+   "form": {
+    "name": "Pend Ing",
+    "addr": "8 rue Nord, Montréal"
+   },
+   "km": null,
+   "acts": [
+    [
+     "chk",
+     1,
+     "bal"
+    ]
+   ]
+  },
+  "fr": "Bonjour Pneu Privilège, je souhaite demander un rendez-vous.\n\nNom: Pend Ing\nAdresse: 8 rue Nord, Montréal (à vérifier)\nUn seul déplacement pour tous les véhicules.\nDate souhaitée: à discuter\n\n== VÉHICULE 1 — AUTO ==\n- Changement de 4 pneus déjà montés sur jantes: 85,00 $\n- Équilibrage des 4 roues: 30,00 $\nSous-total du véhicule: 115,00 $\n\nDéplacement (un seul déplacement pour tous les véhicules): à confirmer manuellement\nTOTAL ESTIMÉ (sans le déplacement): 115,00 $ (taxes en sus si applicables)",
+  "en": "Hello Pneu Privilège, I would like to request an appointment.\n\nName: Pend Ing\nAddress: 8 rue Nord, Montréal (to be verified)\nOne travel fee for all vehicles.\nPreferred date: to be discussed\n\n== VEHICLE 1 — CAR ==\n- Swap of 4 tires already mounted on wheels: $85.00\n- Balancing of all 4 wheels: $30.00\nVehicle subtotal: $115.00\n\nTravel (one travel fee for all vehicles): to be confirmed manually\nESTIMATED TOTAL (travel not included): $115.00 (plus taxes if applicable)"
+ },
+ {
+  "name": "G unknown code",
+  "spec": {
+   "name": "G unknown code",
+   "form": {
+    "name": "Test Code",
+    "addr": "2 rue Code, Montréal"
+   },
+   "km": 8,
+   "acts": [],
+   "coupon": "INCONNU9"
+  },
+  "fr": "Bonjour Pneu Privilège, je souhaite demander un rendez-vous.\n\nNom: Test Code\nAdresse: 2 rue Code, Montréal (à vérifier)\nUn seul déplacement pour tous les véhicules.\nDate souhaitée: à discuter\n\n== VÉHICULE 1 — AUTO ==\n- Changement de 4 pneus déjà montés sur jantes: 85,00 $\nSous-total du véhicule: 85,00 $\n\nCode promo ou carte-cadeau: INCONNU9 (à valider par nous)\n\nDéplacement (8 km estimée à la main, un seul déplacement pour tous les véhicules): 22,00 $\nTOTAL ESTIMÉ: 107,00 $ (taxes en sus si applicables)",
+  "en": "Hello Pneu Privilège, I would like to request an appointment.\n\nName: Test Code\nAddress: 2 rue Code, Montréal (to be verified)\nOne travel fee for all vehicles.\nPreferred date: to be discussed\n\n== VEHICLE 1 — CAR ==\n- Swap of 4 tires already mounted on wheels: $85.00\nVehicle subtotal: $85.00\n\nPromo code or gift card: INCONNU9 (to be validated by us)\n\nTravel (8 km estimated by hand, one travel fee for all vehicles): $22.00\nESTIMATED TOTAL: $107.00 (plus taxes if applicable)"
+ }
+]

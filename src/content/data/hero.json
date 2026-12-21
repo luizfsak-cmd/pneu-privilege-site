@@ -1,0 +1,21 @@
+{
+  "eyebrow": { "fr": "Service à domicile, Montréal", "en": "At-home service, Montréal" },
+  "title": { "fr": "Vos pneus changés chez vous.", "en": "Tire changes at your door." },
+  "lead": { "fr": "Changement de pneus à domicile à Montréal. Calculez votre estimation en ligne. Le prix total est confirmé avant le rendez-vous.", "en": "Mobile tire changes in Montréal. Get an estimate online. We'll confirm the total before your appointment." },
+  "primaryCta": { "fr": "Calculer mon prix", "en": "Get an estimate" },
+  "secondaryCta": { "fr": "Voir les services", "en": "See our services" },
+  "facts": [
+    { "fr": "Un seul déplacement par adresse", "en": "One trip per address" },
+    { "fr": "Rabais dès le 2e véhicule", "en": "Discount from the 2nd vehicle" },
+    { "fr": "Prix total confirmé avant le rendez-vous", "en": "Total price confirmed before the appointment" }
+  ],
+  "startingPrices": {
+    "title": { "fr": "Prix de départ", "en": "Starting prices" },
+    "items": [
+      { "label": { "fr": "Changement sur roues, auto", "en": "Tires on wheels, car" }, "cents": 8500 },
+      { "label": { "fr": "Montage et équilibrage, auto", "en": "Mount and balance, car" }, "cents": 11000 },
+      { "label": { "fr": "Réparation de crevaison", "en": "Puncture repair" }, "cents": 2000 }
+    ],
+    "note": { "fr": "Déplacement en sus selon la distance. Taxes en sus si applicables.", "en": "Travel extra, based on distance. Plus taxes if applicable." }
+  }
+}

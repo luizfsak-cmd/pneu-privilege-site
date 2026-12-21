@@ -1,0 +1,3 @@
+.toast { position: fixed; left: 50%; bottom: 88px; z-index: 90; width: min(92vw, 520px); transform: translate(-50%, 8px); padding: 0.8rem 1rem; background: var(--ice-bg); color: var(--ice-text); border: 1px solid var(--ice); border-radius: var(--radius); font-size: 0.95rem; opacity: 0; pointer-events: none; transition: opacity 0.2s var(--ease), transform 0.2s var(--ease); }
+.toast[data-visible='true'] { opacity: 1; transform: translate(-50%, 0); }
+.toast:empty { display: none; }

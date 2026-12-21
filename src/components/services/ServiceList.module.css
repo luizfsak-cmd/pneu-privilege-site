@@ -1,0 +1,16 @@
+.list { display: grid; }
+.item { display: grid; gap: 1.5rem; padding-block: 2rem; border-top: 1px solid var(--line); scroll-margin-top: calc(var(--header-h) + 16px); }
+.item:first-child { border-top: 0; padding-top: 0; }
+.main h2 { margin-bottom: 0.15em; }
+.price { font: 800 1.8rem var(--font-display); font-style: italic; color: var(--yellow); margin-bottom: 0.5rem; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin-top: 1rem; }
+.cta a:not(:global(.btn)) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.prices { display: grid; gap: 1.25rem; align-content: start; background: var(--graphite); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.1rem 1.25rem; }
+.prices h3 { font-size: 1.15rem; color: var(--ice); margin-bottom: 0.4rem; }
+.prices dl { margin: 0; display: grid; }
+.row { display: grid; gap: 0.25rem; padding: 0.6rem 0; border-bottom: 1px dashed var(--line-strong); }
+.row:last-child { border-bottom: 0; }
+.row dt { color: var(--muted); font-size: 0.97rem; }
+.row dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font: 800 1.25rem var(--font-display); font-style: italic; color: var(--yellow); }
+.row small { font: 500 0.85rem var(--font-body); font-style: normal; color: var(--muted); margin-right: 0.2rem; }
+@media (min-width: 900px) { .item { grid-template-columns: 1fr 1fr; gap: 3rem; } }

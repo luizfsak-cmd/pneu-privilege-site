@@ -1,0 +1,7 @@
+.grid { display: grid; gap: 2.5rem; }
+.phone { display: inline-flex; align-items: center; min-height: 56px; font: 800 clamp(2rem, 7vw, 3.25rem) var(--font-display); font-style: italic; color: var(--yellow); text-decoration: none; }
+.phone:hover { color: #ffe14d; }
+.btns { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1rem 0 1.5rem; }
+.hours { color: var(--ice-text); max-width: 52ch; }
+.hours b { color: var(--text); }
+@media (min-width: 800px) { .grid { grid-template-columns: 1.2fr 1fr; gap: 4rem; } }

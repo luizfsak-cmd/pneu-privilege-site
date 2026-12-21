@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "href": "/tarifs#nouveau-client",
+      "text": {
+        "fr": "<b>Nouveau client: −10 %</b> avec le code BIENVENUE10",
+        "en": "<b>New customer: 10% off</b> with code BIENVENUE10"
+      }
+    },
+    {
+      "href": "/tarifs#recommandation",
+      "text": {
+        "fr": "<b>Recommandez-nous: −5 %</b> par client recommandé",
+        "en": "<b>Refer a friend: 5% off</b> per referred customer"
+      }
+    }
+  ]
+}

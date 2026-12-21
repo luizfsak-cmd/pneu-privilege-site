@@ -1,0 +1,4 @@
+.search { max-width: 520px; margin-bottom: 0.5rem; }
+.count { color: var(--muted); font-size: 0.92rem; min-height: 1.5em; }
+.group { margin-top: 2.25rem; }
+.group h2 { font-size: var(--fs-2); }

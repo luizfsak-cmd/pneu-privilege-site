@@ -1,0 +1,5 @@
+.form { background: var(--graphite); border: 1px solid var(--line); border-top: 4px solid var(--ice); border-radius: var(--radius-lg); padding: 1.25rem; }
+.grid { display: grid; gap: 1rem; margin-bottom: 1rem; }
+.res { font-size: var(--fs-1); }
+.res b { color: var(--yellow); }
+@media (min-width: 720px) { .grid { grid-template-columns: repeat(3, 1fr); } }

@@ -1,0 +1,14 @@
+.ticket { background: var(--text); color: #17191c; border-radius: var(--radius); padding: 1.1rem 1.1rem 1.25rem; position: relative; border-top: 6px solid var(--yellow); box-shadow: 0 0 0 1px var(--line); }
+.ticket::after { content: ''; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px; background: radial-gradient(circle at 6px 0, transparent 6px, var(--text) 6.5px) 0 0 / 14px 8px repeat-x; }
+.ticket h3 { color: #17191c; font-size: 1.5rem; margin-bottom: 0.5rem; }
+.ticket table { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+.ticket td { padding: 0.35rem 0; vertical-align: top; border-bottom: 1px dotted #b6b3a8; }
+.ticket td:last-child { text-align: right; white-space: nowrap; padding-left: 0.75rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.vh { font: 800 1.1rem var(--font-display); font-style: italic; padding-top: 0.9rem !important; border-bottom: 2px solid #17191c !important; }
+.d { display: block; font-size: 0.85rem; color: #4b4e54; font-weight: 400; }
+.st td { font-weight: 700; }
+.disc td { color: #0b5d2a; }
+.req2 td { font-size: 0.88rem; color: #4b4e54; text-align: left !important; white-space: normal !important; }
+.total td { font: 800 1.55rem var(--font-display); font-style: italic; border-bottom: 0; border-top: 3px double #17191c; padding-top: 0.6rem; }
+.note { margin: 0.9rem 0 0; font-size: 0.85rem; color: #4b4e54; }
+.ticket :focus-visible { outline-color: #0b4a6e; }

@@ -1,0 +1,10 @@
+{
+  "name": "Pneu Privilège",
+  "demoMode": true,
+  "testMode": true,
+  "phone": { "display": "(514) 555-0100", "e164": "+15145550100" },
+  "whatsapp": "15145550100",
+  "email": "exemple@example.com",
+  "social": { "facebook": "", "instagram": "", "tiktok": "" },
+  "origin": "https://luizfsak-cmd.github.io"
+}

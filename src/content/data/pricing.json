@@ -1,0 +1,208 @@
+{
+  "intro": {
+    "fr": "Prix en dollars canadiens, avant le déplacement, taxes en sus si applicables. Les roues plus grosses sont plus lourdes et demandent plus de temps, d'où le prix par catégorie.",
+    "en": "Prices are in Canadian dollars, before travel, plus taxes if applicable. Larger wheels are heavier and take more time, which is why the price depends on the category."
+  },
+  "groups": [
+    {
+      "title": {
+        "fr": "Changement de pneus à domicile",
+        "en": "Tire change at your home"
+      },
+      "rows": [
+        {
+          "label": {
+            "fr": "4 pneus déjà montés sur jantes *",
+            "en": "4 tires already mounted on wheels *"
+          },
+          "kind": "byCategory",
+          "values": [
+            {
+              "cents": 8500,
+              "plus": false
+            },
+            {
+              "cents": 9500,
+              "plus": false
+            },
+            {
+              "cents": 11000,
+              "plus": false
+            }
+          ]
+        },
+        {
+          "label": {
+            "fr": "Équilibrage des 4 roues (facultatif)",
+            "en": "Balancing of all 4 wheels (optional)"
+          },
+          "kind": "byCategory",
+          "values": [
+            {
+              "cents": 3000,
+              "plus": false
+            },
+            {
+              "cents": 3500,
+              "plus": false
+            },
+            {
+              "cents": 4000,
+              "plus": false
+            }
+          ]
+        },
+        {
+          "label": {
+            "fr": "Pneus run-flat ou profil bas, 45 et moins",
+            "en": "Run-flat or low-profile tires, 45 and under"
+          },
+          "kind": "byCategory",
+          "values": [
+            {
+              "cents": 2500,
+              "plus": true
+            },
+            {
+              "cents": 2500,
+              "plus": true
+            },
+            {
+              "cents": 2500,
+              "plus": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Pneus neufs à monter sur vos jantes (équilibrage inclus)",
+        "en": "New tires to mount on your wheels (balancing included)"
+      },
+      "rows": [
+        {
+          "label": {
+            "fr": "Montage et équilibrage de 4 pneus ***",
+            "en": "Mounting and balancing of 4 tires ***"
+          },
+          "kind": "byCategory",
+          "values": [
+            {
+              "cents": 11000,
+              "plus": false
+            },
+            {
+              "cents": 13500,
+              "plus": false
+            },
+            {
+              "cents": 15500,
+              "plus": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Réparations et capteurs",
+        "en": "Repairs and sensors"
+      },
+      "rows": [
+        {
+          "label": {
+            "fr": "Réparation de crevaison avec mèche, par pneu **",
+            "en": "Puncture plug repair, per tire **"
+          },
+          "kind": "single",
+          "value": {
+            "cents": 2000,
+            "plus": false
+          }
+        },
+        {
+          "label": {
+            "fr": "Valve, par unité",
+            "en": "Valve, each"
+          },
+          "kind": "single",
+          "value": {
+            "cents": 500,
+            "plus": false
+          }
+        },
+        {
+          "label": {
+            "fr": "Capteur TPMS, installation sans programmation",
+            "en": "TPMS sensor, installation without programming"
+          },
+          "kind": "single",
+          "value": {
+            "cents": 6000,
+            "plus": false
+          }
+        },
+        {
+          "label": {
+            "fr": "Capteur TPMS, programmation seule",
+            "en": "TPMS sensor, programming only"
+          },
+          "kind": "single",
+          "value": {
+            "cents": 2000,
+            "plus": false
+          }
+        },
+        {
+          "label": {
+            "fr": "Capteur TPMS, installation et programmation",
+            "en": "TPMS sensor, installation and programming"
+          },
+          "kind": "single",
+          "value": {
+            "cents": 8000,
+            "plus": false
+          }
+        },
+        {
+          "label": {
+            "fr": "Système TPMS complet, pour véhicules sans système d'origine",
+            "en": "Complete TPMS system, for vehicles without one from the factory"
+          },
+          "kind": "single",
+          "value": {
+            "text": {
+              "fr": "Prix sur demande",
+              "en": "Price on request"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "fr": "Le changement de pneus est celui d'un ensemble déjà monté sur jantes, par exemple vos pneus d'hiver sur leurs propres jantes. Des roues déjà équilibrées n'ont pas besoin d'équilibrage, sauf en cas de vibration.",
+      "en": "The tire change is for a set already mounted on wheels, for example your winter tires on their own wheels. Wheels that were already balanced do not need balancing, unless you feel a vibration."
+    },
+    {
+      "fr": "Nous examinons d'abord le pneu. La mèche convient à une crevaison dans la bande de roulement. Si le dommage est sur le flanc ou trop grand, nous conseillons de remplacer le pneu.",
+      "en": "We inspect the tire first. A plug suits a puncture in the tread. If the damage is on the sidewall or too large, we advise replacing the tire."
+    },
+    {
+      "fr": "Pneus à monter sur vos jantes: vous fournissez les pneus et les jantes. Le prix comprend le montage, le démontage des anciens pneus et l'équilibrage. Valve neuve en sus ($5 l'unité).",
+      "en": "Tires to mount on your wheels: you supply the tires and the wheels. The price includes mounting, removing the old tires and balancing. New valves extra ($5 each)."
+    }
+  ],
+  "notice": {
+    "title": {
+      "fr": "Pneus périmés refusés.",
+      "en": "Expired tires refused."
+    },
+    "body": {
+      "fr": "Nous n'installons pas de pneus ayant dépassé leur date de validité. L'âge d'un pneu se lit sur son flanc, dans le code DOT (4 chiffres: semaine et année de fabrication). Un pneu trop vieux est dangereux, même s'il paraît neuf.",
+      "en": "We do not install tires that are past their expiry date. A tire's age is printed on its sidewall in the DOT code (4 digits: week and year of manufacture). A tire that is too old is unsafe, even if it looks new."
+    }
+  }
+}

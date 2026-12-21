@@ -1,0 +1,28 @@
+{
+  "fr": {
+    "h": "Bonjour Pneu Privilège, je veux rejoindre le Club Privilège.",
+    "nm": "Nom",
+    "ph": "Téléphone",
+    "veh": "Véhicule",
+    "sz": "Pneus",
+    "yes": "Oui",
+    "no": "Non",
+    "ok": "J'accepte la conservation de mes renseignements pour ma fiche de services",
+    "rem": "J'autorise les rappels de printemps et d'automne par WhatsApp",
+    "bad": "Entrez votre nom et votre téléphone, et acceptez la conservation de votre fiche.",
+    "okc": "Message copié."
+  },
+  "en": {
+    "h": "Hello Pneu Privilège, I would like to join Club Privilège.",
+    "nm": "Name",
+    "ph": "Phone",
+    "veh": "Vehicle",
+    "sz": "Tires",
+    "yes": "Yes",
+    "no": "No",
+    "ok": "I agree to the keeping of my information for my service record",
+    "rem": "I allow spring and fall reminders on WhatsApp",
+    "bad": "Enter your name and phone, and agree to the keeping of your record.",
+    "okc": "Message copied."
+  }
+}

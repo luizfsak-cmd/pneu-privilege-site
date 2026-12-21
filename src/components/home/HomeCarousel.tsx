@@ -1,0 +1,34 @@
+import { getCarousel, getDiscounts, getServices, getUi } from '@/lib/content';
+import type { Locale } from '@/types';
+import { LocalizedLink } from '../ui/LocalizedLink';
+import { Reveal } from '../ui/Reveal';
+import { ServiceCarousel, type Slide } from './ServiceCarousel';
+import styles from './Sections.module.css';
+
+export function HomeCarousel({ locale }: { locale: Locale }) {
+  const ui = getUi(locale);
+  const services = getServices().items;
+  const discounts = getDiscounts().items;
+  const slides: Slide[] = getCarousel().items.map((it, i) => {
+    if (it.kind === 'service') {
+      const s = services[it.ref]!;
+      return { id: `s${i}`, visual: it.service, title: s.title[locale], price: s.price[locale], body: s.body[locale], detailsHref: `/services#${it.anchor}`, calcHref: `/calculateur?service=${it.service}` };
+    }
+    const d = discounts[it.ref]!;
+    const plain = d.body[locale].replace(/<[^>]+>/g, '');
+    return { id: `o${i}`, visual: it.service === 'plan' ? 'plan' : 'fleet', title: d.title[locale], price: d.badge, body: plain, detailsHref: it.link, calcHref: it.service ? `/calculateur?service=${it.service}` : undefined };
+  });
+  return (
+    <section className="section" aria-labelledby="car-h">
+      <Reveal className="container">
+        <h2 id="car-h" className="rib">{ui('home.services')}</h2>
+        <ServiceCarousel
+          locale={locale}
+          slides={slides}
+          labels={{ region: ui('car.label'), prev: ui('car.prev'), next: ui('car.next'), dots: ui('car.dots'), details: ui('car.details'), calc: ui('car.calc'), goto: ui('car.goto'), slide: ui('car.slide') }}
+        />
+        <p className={styles.more}><LocalizedLink locale={locale} href="/services">{ui('home.allServices')}</LocalizedLink></p>
+      </Reveal>
+    </section>
+  );
+}

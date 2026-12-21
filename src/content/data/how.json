@@ -1,0 +1,16 @@
+{
+  "steps": [
+    {
+      "fr": "<b>Calculez</b> votre estimation: véhicules, services, adresse et date voulue.",
+      "en": "<b>Calculate</b> your estimate: vehicles, services, address and preferred date."
+    },
+    {
+      "fr": "<b>Envoyez</b> votre demande de rendez-vous. Le message est préparé pour vous.",
+      "en": "<b>Send</b> your appointment request. The message is prepared for you."
+    },
+    {
+      "fr": "<b>Recevez</b> la confirmation de l'heure et du prix total, taxes en sus si applicables.",
+      "en": "<b>Get</b> the confirmation of the time and total price, plus taxes if applicable."
+    }
+  ]
+}

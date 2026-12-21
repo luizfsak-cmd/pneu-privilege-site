@@ -1,0 +1,21 @@
+.wrap { position: relative; }
+.viewport { overflow: hidden; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); outline-offset: -3px; }
+.track { display: flex; margin-left: -1rem; list-style: none; touch-action: pan-y pinch-zoom; }
+.slide { flex: 0 0 86%; min-width: 0; padding-left: 1rem; }
+.card { height: 100%; display: flex; flex-direction: column; gap: 0.35rem; padding: 1.1rem; background: var(--graphite); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.card h3 { margin: 0.75rem 0 0; }
+.price { margin: 0; font: 800 1.6rem var(--font-display); font-style: italic; color: var(--yellow); }
+.body { color: var(--muted); margin: 0.25rem 0 1rem; flex: 1; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
+.links a:not(:global(.btn)) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.links :global(.btn) { min-height: 44px; padding-block: 0.5rem; }
+.controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; }
+.arrow { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: transparent; color: var(--ice); border: 1px solid var(--ice-line); border-radius: var(--radius); cursor: pointer; transition: background-color 0.18s var(--ease), transform 0.18s var(--ease); }
+.arrow:hover:not(:disabled) { background: var(--ice-bg); }
+.arrow:disabled { color: var(--line-strong); border-color: var(--line); cursor: not-allowed; }
+.dots { display: flex; gap: 0; }
+.dot { position: relative; width: 44px; height: 44px; background: none; border: 0; cursor: pointer; }
+.dot::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; transform: translate(-50%, -50%) skewX(-20deg); background: var(--line-strong); transition: background-color 0.18s var(--ease), width 0.25s var(--ease); }
+.dot[aria-current='true']::after { background: var(--ice); width: 26px; }
+@media (min-width: 640px) { .slide { flex-basis: 50%; } }
+@media (min-width: 1024px) { .slide { flex-basis: 33.3333%; } }

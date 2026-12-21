@@ -1,0 +1,6 @@
+{
+  "intro": { "fr": "Envoyez votre adresse, votre véhicule et la date voulue. Nous répondons avec le prix total. Rendez-vous du lundi au samedi, de 7 h à 19 h.", "en": "Send your address, vehicle and preferred date. We reply with the total price. Appointments Monday to Saturday, 7 a.m. to 7 p.m." },
+  "zoneHours": { "fr": "Zone de service: jusqu'à 100 km de notre point de départ. Du lundi au samedi, de 7 h à 19 h.", "en": "Service area: up to 100 km from our starting point. Monday to Saturday, 7 a.m. to 7 p.m." },
+  "footerNote": { "fr": "Prix en dollars canadiens, taxes en sus si applicables. Zone de service: 100 km (flottes de plus de 10 véhicules: nous contacter). Lundi au samedi, 7 h à 19 h. Ce site ne collecte aucune donnée personnelle.", "en": "Prices in Canadian dollars, plus taxes if applicable. Service area: 100 km (fleets of more than 10 vehicles: contact us). Monday to Saturday, 7 a.m. to 7 p.m. This site does not collect any personal data." },
+  "footerTagline": { "fr": "Service de pneus à domicile, Montréal", "en": "Mobile tire service, Montréal" }
+}

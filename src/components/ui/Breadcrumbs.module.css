@@ -1,0 +1,5 @@
+.nav { padding-block: 1rem 0; font-size: 0.9rem; color: var(--muted); }
+.nav ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.nav li + li::before { content: '/'; margin-right: 0.4rem; color: var(--line-strong); }
+.nav a { display: inline-flex; align-items: center; min-height: 32px; }
+.nav [aria-current] { color: var(--text); }

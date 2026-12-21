@@ -1,0 +1,22 @@
+.table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
+.table th, .table td { padding: 0.8rem 0.75rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table thead th { font: 800 1.1rem var(--font-display); font-style: italic; color: var(--ice); border-bottom: 2px solid var(--ice-line); text-align: right; }
+.table thead th:first-child { text-align: left; }
+.table td { text-align: right; font: 800 1.4rem var(--font-display); font-style: italic; color: var(--yellow); white-space: nowrap; }
+.table tbody th[scope='row'] { font-weight: 500; }
+.group th { background: var(--graphite); color: var(--text); font: 800 1.2rem var(--font-display); font-style: italic; border-left: 4px solid var(--yellow); }
+.sm { font-size: 1.05rem !important; color: var(--text) !important; font-style: normal !important; font-family: var(--font-body) !important; font-weight: 600 !important; }
+.fine { list-style: disc; padding-left: 1.2rem; display: grid; gap: 0.6rem; color: var(--muted); margin-bottom: 1.5rem; max-width: 80ch; }
+.fine li::marker { color: var(--ice); }
+
+@media (max-width: 719px) {
+  .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .table, .table tbody, .table tr, .table th, .table td { display: block; width: 100%; }
+  .table tr { padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+  .table th, .table td { border: 0; padding: 0.2rem 0; text-align: left; }
+  .group { padding: 0; margin-top: 1rem; border: 0 !important; }
+  .group th { padding: 0.6rem 0.75rem; }
+  .table tbody th[scope='row'] { padding-bottom: 0.35rem; }
+  .table td { display: flex; justify-content: space-between; gap: 1rem; white-space: normal; }
+  .table td[data-label]::before { content: attr(data-label); font: 500 0.95rem var(--font-body); font-style: normal; color: var(--muted); }
+}

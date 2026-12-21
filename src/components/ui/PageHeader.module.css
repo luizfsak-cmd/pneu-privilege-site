@@ -1,0 +1,4 @@
+.head { padding-block: 0 clamp(1.5rem, 4vw, 2.5rem); border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--graphite), var(--ink)); }
+.h1 { font-size: var(--fs-4); margin: 0.75rem 0 0.4em; position: relative; padding-left: 1.6rem; }
+.h1::before { content: ''; position: absolute; left: 0; top: 0.12em; bottom: 0.12em; width: 0.55rem; background: var(--yellow); transform: skewX(-20deg); }
+.lead { margin: 0; color: var(--muted); max-width: 62ch; font-size: var(--fs-1); }
