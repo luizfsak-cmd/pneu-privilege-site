@@ -217,6 +217,25 @@ ul.adv span{color:var(--muted);max-width:62ch}
 .notice.law{margin:22px 0 0;background:var(--yellow);color:#111;border-color:#111;font-size:17px}.notice.law a{color:#111;text-decoration:underline}.notice.summer{margin:14px 0 22px}.notice .lawtitle{font-family:var(--display,inherit);font-weight:800;font-size:1.15em;margin:0 0 6px;text-transform:uppercase}.notice.summer ul{margin:6px 0 10px;padding-left:20px}.notice.summer li{margin:4px 0}
 @media(min-width:800px){ul.adv.tips{grid-template-columns:repeat(3,1fr);row-gap:8px}}
 details p a,ul.adv a{color:var(--yellow)}
+
+/* mobile */
+.lang button{min-height:44px;min-width:44px}
+nav.scroll a{padding:10px 2px;display:inline-block}
+.wabar{display:none}
+@media(max-width:899px){
+  body{padding-bottom:76px}
+  .wabar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--ink);border-top:2px solid var(--yellow)}
+  .wabar a{flex:1;min-height:50px}
+  html{scroll-padding-top:120px}
+}
+@media(max-width:380px){
+  .brand{font-size:19px}
+  .top{gap:8px}
+  .top img{width:40px;height:40px}
+  .lang button{padding:9px 8px;min-width:40px}
+  .btn{padding:10px 14px;font-size:17px}
+}
+img,video{max-width:100%;height:auto}
 </style>
 </head>
 <body>
@@ -494,7 +513,7 @@ details p a,ul.adv a{color:var(--yellow)}
 
   /* Prix approuvés (en cents), identiques au tableau « Tarifs ». */
   var P={swap:{car:8500,suv:9500,truck:11000},bal:{car:3000,suv:3500,truck:4000},mount:{car:11000,suv:13500,truck:15500},
-    rf:2500,plug:2000,valve:500,tp:{install:6000,program:2000,both:8000},base:1000,rate:150,second:10,fleet:15,fleetMin:10};
+    rf:2500,plug:2000,valve:500,tp:{install:6000,program:2000,both:8000},base:1000,rate:150,second:10,fleet:15,fleetMin:10,plan:10};
   var MAXV=20,MAXQ={plug:5,valve:8,tp:8};
   var CAT={car:{fr:'Auto',en:'Car'},suv:{fr:'VUS / fourgonnette',en:'SUV / van'},truck:{fr:'Camionnette',en:'Pickup'}};
   var TX={
@@ -502,6 +521,7 @@ details p a,ul.adv a{color:var(--yellow)}
       swap:'Changement de 4 pneus déjà montés sur jantes',mount:'Montage de 4 pneus neufs sur vos jantes (équilibrage inclus)',bal:'Équilibrage des 4 roues',rf:'Pneus run-flat ou profil bas (45 et moins)',
       plug:'Réparation de crevaison (mèche), par pneu',valve:'Valve neuve, par unité',tp:'Capteur TPMS, par unité',sys:'Système TPMS complet',
       tp_install:'Capteur TPMS, installation sans programmation',tp_program:'Capteur TPMS, programmation seule',tp_both:'Capteur TPMS, installation et programmation',tp_none:'Aucun capteur',
+      plan:'Plan annuel: deux saisons (hiver + été)',planHint:"Deux visites: pneus d'hiver à l'automne, pneus d'été au printemps. 10 % de rabais sur le changement (équilibrage et run-flat inclus) des deux visites. Déplacement facturé à chaque visite. Non cumulable: le rabais le plus avantageux s'applique.",planOff:'Avec le changement de pneus seulement.',plan2:'Plan annuel — 2e visite (saison suivante)',planDisc:'Rabais plan annuel (10 %), 2 visites',planBest:'Rabais véhicule supplémentaire retenu: plus avantageux que le plan annuel.',perVisit:'par visite',s1:'Saison 1 — cette visite',s2:'Saison 2 — visite suivante',s2d:'même service, déplacement inclus',s12:'Total des deux saisons',est2:'TOTAL ESTIMÉ, 2 SAISONS',estP2:'TOTAL ESTIMÉ, 2 SAISONS (sans le déplacement)',netvP:'Total du véhicule (2 saisons)',v2:'Deuxième visite à planifier à la saison suivante.',
       ex1:'Choisissez le changement de pneus OU le montage de pneus neufs, pas les deux.',inc1:'Inclus dans le montage de pneus neufs.',rf1:'Avec le changement de pneus seulement. Pour le montage de pneus neufs, nous confirmons le prix par message.',
       inc2:'Inclus dans le système TPMS complet.',onreq:'Prix sur demande',onreqS:'Sur demande',sub:'Sous-total du véhicule',
       travel:'Déplacement',tdet:'de base + {km} km × 1,50 $',second:'Rabais véhicule supplémentaire (10 %)',fleet:'Rabais flotte (15 %)',total:'Total',none:'Choisissez au moins un service pour ce véhicule.',
@@ -514,6 +534,7 @@ details p a,ul.adv a{color:var(--yellow)}
       swap:'Swap of 4 tires already mounted on wheels',mount:'Mounting of 4 new tires on your wheels (balancing included)',bal:'Balancing of all 4 wheels',rf:'Run-flat or low-profile tires (45 and under)',
       plug:'Puncture plug repair, per tire',valve:'New valve, each',tp:'TPMS sensor, each',sys:'Complete TPMS system',
       tp_install:'TPMS sensor, installation without programming',tp_program:'TPMS sensor, programming only',tp_both:'TPMS sensor, installation and programming',tp_none:'No sensor',
+      plan:'Annual plan: two seasons (winter + summer)',planHint:'Two visits: winter tires in the fall, summer tires in the spring. 10% off the tire swap (balancing and run-flat included) on both visits. Travel is charged on each visit. Cannot be combined: the best discount applies.',planOff:'With the tire swap only.',plan2:'Annual plan — 2nd visit (next season)',planDisc:'Annual plan discount (10%), 2 visits',planBest:'Additional vehicle discount kept: better than the annual plan.',perVisit:'per visit',s1:'Season 1 — this visit',s2:'Season 2 — next visit',s2d:'same service, travel included',s12:'Total for both seasons',est2:'ESTIMATED TOTAL, 2 SEASONS',estP2:'ESTIMATED TOTAL, 2 SEASONS (travel not included)',netvP:'Vehicle total (2 seasons)',v2:'Second visit to be scheduled next season.',
       ex1:'Choose the tire swap OR the mounting of new tires, not both.',inc1:'Included in the mounting of new tires.',rf1:'With the tire swap only. For mounting new tires, we confirm the price by message.',
       inc2:'Included in the complete TPMS system.',onreq:'Price on request',onreqS:'On request',sub:'Vehicle subtotal',
       travel:'Travel',tdet:'base + {km} km × $1.50',second:'Additional vehicle discount (10%)',fleet:'Fleet discount (15%)',total:'Total',none:'Choose at least one service for this vehicle.',
@@ -531,20 +552,20 @@ details p a,ul.adv a{color:var(--yellow)}
   var nextId=1,vehicles=[],km=8,kmSrc='manual',dstat=null,busy=false,pending=false,lastAddr='',loc=null,confirmed=false;
   /* Point de départ: repère public dans le secteur du Village olympique (Montréal), arrondi à 0,01° (environ 1 km). Ce n'est ni une adresse ni des coordonnées exactes. */
   var ORIGIN={lat:45.57,lon:-73.55};
-  function newVeh(){return{id:nextId++,cat:'car',desc:'',swap:true,mount:false,bal:false,rf:false,plug:false,plugQ:1,valve:false,valveQ:1,tp:'',tpQ:1,sys:false}}
+  function newVeh(){return{id:nextId++,cat:'car',desc:'',swap:true,mount:false,bal:false,rf:false,plan:false,plug:false,plugQ:1,valve:false,valveQ:1,tp:'',tpQ:1,sys:false}}
   /* Règles de compatibilité: appliquées à chaque changement, jamais de double facturation. */
   function norm(v){
     if(v.mount){v.swap=false;v.bal=false;v.rf=false}
-    if(!v.swap)v.rf=false;
+    if(!v.swap){v.rf=false;v.plan=false}
     if(v.sys){v.tp='';v.valve=false}
     v.plugQ=clampQ(v.plugQ,MAXQ.plug);v.valveQ=clampQ(v.valveQ,MAXQ.valve);v.tpQ=clampQ(v.tpQ,MAXQ.tp);
     return v;
   }
   function items(v){var c=v.cat,a=[];
-    if(v.swap)a.push({k:'swap',q:1,c:P.swap[c]});
+    if(v.swap)a.push({k:'swap',q:1,c:P.swap[c],s:true});
     if(v.mount)a.push({k:'mount',q:1,c:P.mount[c]});
-    if(v.bal)a.push({k:'bal',q:1,c:P.bal[c]});
-    if(v.rf)a.push({k:'rf',q:1,c:P.rf});
+    if(v.bal)a.push({k:'bal',q:1,c:P.bal[c],s:true});
+    if(v.rf)a.push({k:'rf',q:1,c:P.rf,s:true});
     if(v.plug)a.push({k:'plug',q:v.plugQ,c:P.plug*v.plugQ});
     if(v.valve)a.push({k:'valve',q:v.valveQ,c:P.valve*v.valveQ});
     if(v.tp)a.push({k:'tp_'+v.tp,q:v.tpQ,c:P.tp[v.tp]*v.tpQ});
@@ -553,7 +574,7 @@ details p a,ul.adv a{color:var(--yellow)}
   /* Calcul pur: sous-totaux par véhicule, rabais, déplacement (une seule fois) et total. */
   function calc(st){
     var pend=!!st.pending;
-    var rows=st.vehicles.map(function(v,i){var it=items(v),sub=0;it.forEach(function(x){if(x.c!=null)sub+=x.c});return{v:v,i:i,items:it,sub:sub,disc:0,kind:''}});
+    var rows=st.vehicles.map(function(v,i){var it=items(v),sub=0;it.forEach(function(x){if(x.c!=null)sub+=x.c});var S=0;if(v.plan&&v.swap)it.forEach(function(x){if(x.s&&x.c!=null)S+=x.c});return{v:v,i:i,items:it,sub:sub,S:S,disc:0,kind:'',d1:0,d2:0}});
     var priced=rows.filter(function(r){return r.sub>0});
     if(priced.length>=P.fleetMin){priced.forEach(function(r){r.disc=Math.round(r.sub*P.fleet/100);r.kind='fleet'})}
     else if(priced.length>=2){
@@ -561,8 +582,18 @@ details p a,ul.adv a{color:var(--yellow)}
       priced.forEach(function(r){if(r!==top){r.disc=Math.round(r.sub*P.second/100);r.kind='second'}});
     }
     var kmr=Math.round((st.km||0)*10)/10,travel=pend?null:P.base+Math.round(kmr*P.rate),net=0;
-    rows.forEach(function(r){r.net=r.sub-r.disc;net+=r.net});
-    return{rows:rows,kmr:kmr,travel:travel,pending:pend,services:net,total:net+(travel||0),
+    /* Plan annuel: 10 % sur les services de saison des deux visites; non cumulable avec les rabais multi-véhicules (le plus avantageux s'applique). */
+    var s1=0,s2=0,hasPlan=false;
+    rows.forEach(function(r){
+      if(r.S>0){
+        hasPlan=true;var pd=Math.round(r.S*2*P.plan/100);
+        if(pd>r.disc){r.kind='plan';r.disc=pd;r.d1=Math.round(pd/2);r.d2=pd-r.d1}
+        else{r.d1=r.disc;r.d2=0;r.planLost=true}
+      }else r.d1=r.disc;
+      r.net1=r.sub-r.d1;r.net2=r.S>0?r.S-r.d2:0;r.net=r.net1+r.net2;s1+=r.net1;s2+=r.net2;
+    });
+    var t1=s1+(travel||0),t2=hasPlan?s2+(travel||0):0;
+    return{rows:rows,kmr:kmr,travel:travel,pending:pend,services:s1+s2,hasPlan:hasPlan,total1:t1,total2:t2,total:t1+t2,
       onreq:rows.filter(function(r){return r.items.some(function(x){return x.c==null})}).map(function(r){return r.i+1})};
   }
   function vname(r,l){var t=TX[l];return t.veh+' '+(r.i+1)+' — '+CAT[r.v.cat][l]+(clean(r.v.desc)?' ('+clean(r.v.desc)+')':'')}
@@ -571,7 +602,7 @@ details p a,ul.adv a{color:var(--yellow)}
   /* ---------- Constructeur de véhicules ---------- */
   function optRow(v,l,k,opts){
     var t=TX[l],id='o-'+v.id+'-'+k;
-    var price=opts.price!=null?'<span class="pr">'+(opts.price===-1?t.onreqS:money(opts.price,l))+'</span>':'<span class="pr"></span>';
+    var price=opts.priceTxt?'<span class="pr">'+opts.priceTxt+'</span>':opts.price!=null?'<span class="pr">'+(opts.price===-1?t.onreqS:money(opts.price,l))+'</span>':'<span class="pr"></span>';
     var inp='<input type="checkbox" id="'+id+'" data-v="'+v.id+'" data-k="'+k+'"'+(v[k]?' checked':'')+(opts.off?' disabled':'')+'>';
     var sub='';
     if(opts.qty&&v[k]){sub='<div class="sub2"><label for="'+id+'q">'+t.qty+'</label><input type="number" id="'+id+'q" data-v="'+v.id+'" data-k="'+k+'Q" min="1" max="'+opts.qty+'" value="'+v[k+'Q']+'" inputmode="numeric"></div>'}
@@ -595,6 +626,7 @@ details p a,ul.adv a{color:var(--yellow)}
         optRow(v,l,'mount',{price:P.mount[c]})+
         optRow(v,l,'bal',{price:P.bal[c],off:v.mount,hint:v.mount?t.inc1:''})+
         optRow(v,l,'rf',{price:P.rf,off:!v.swap,hint:!v.swap?t.rf1:''})+
+        optRow(v,l,'plan',{priceTxt:'−10 %',off:!v.swap,hint:!v.swap?t.planOff:t.planHint})+
         optRow(v,l,'plug',{price:P.plug,qty:MAXQ.plug})+
         optRow(v,l,'valve',{price:P.valve,qty:MAXQ.valve,off:v.sys,hint:v.sys?t.inc2:''})+
         tpRow+
@@ -618,14 +650,21 @@ details p a,ul.adv a{color:var(--yellow)}
       x.items.forEach(function(i){h+='<tr><td>'+esc(iname(i,l))+'</td><td>'+(i.c==null?t.onreqS:money(i.c,l))+'</td></tr>'});
       if(x.items.length){
         h+='<tr class="st"><td>'+t.sub+'</td><td>'+money(x.sub,l)+'</td></tr>';
-        if(x.disc)h+='<tr class="disc"><td>'+(x.kind==='fleet'?t.fleet:t.second)+'</td><td>'+money(-x.disc,l)+'</td></tr>';
+        if(x.S>0)h+='<tr><td>'+t.plan2+'</td><td>'+money(x.S,l)+'</td></tr>';
+        if(x.disc)h+='<tr class="disc"><td>'+(x.kind==='plan'?t.planDisc:x.kind==='fleet'?t.fleet:t.second)+'</td><td>'+money(-x.disc,l)+'</td></tr>';
+        if(x.planLost)h+='<tr class="req2"><td colspan="2">'+t.planBest+'</td></tr>';
       }
       var sb=document.querySelector('[data-sub="'+x.v.id+'"]');if(sb)sb.textContent=money(x.net,l);
     });
     var kmTxt=String(r.kmr).replace('.',l==='fr'?',':'.');
-    if(r.pending)h+='<tr><td>'+t.travel+'<span class="d">'+t.tpendNote+'</span></td><td>'+t.tpend+'</td></tr>';
-    else h+='<tr><td>'+t.travel+'<span class="d">'+(l==='fr'?'10,00 $ ':'$10.00 ')+t.tdet.replace('{km}',kmTxt)+'</span></td><td>'+money(r.travel,l)+'</td></tr>';
-    h+='<tr class="total"><td>'+t.total+'</td><td>'+money(r.total,l)+'</td></tr>';
+    var tl=t.travel+(r.hasPlan?' ('+t.perVisit+')':'');
+    if(r.pending)h+='<tr><td>'+tl+'<span class="d">'+t.tpendNote+'</span></td><td>'+t.tpend+'</td></tr>';
+    else h+='<tr><td>'+tl+'<span class="d">'+(l==='fr'?'10,00 $ ':'$10.00 ')+t.tdet.replace('{km}',kmTxt)+'</span></td><td>'+money(r.travel,l)+'</td></tr>';
+    if(r.hasPlan){
+      h+='<tr class="st"><td>'+t.s1+'</td><td>'+money(r.total1,l)+'</td></tr>';
+      h+='<tr class="st"><td>'+t.s2+'<span class="d">'+t.s2d+'</span></td><td>'+money(r.total2,l)+'</td></tr>';
+      h+='<tr class="total"><td>'+t.s12+'</td><td>'+money(r.total,l)+'</td></tr>';
+    }else h+='<tr class="total"><td>'+t.total+'</td><td>'+money(r.total,l)+'</td></tr>';
     if(r.onreq.length)h+='<tr class="req2"><td colspan="2">'+t.onreqnote+r.onreq.map(function(n){return t.veh+' '+n}).join(', ')+'</td></tr>';
     $('qrows').innerHTML=h;
     $('kmv').textContent=$('kmv2').textContent=kmTxt;
@@ -646,11 +685,16 @@ details p a,ul.adv a{color:var(--yellow)}
       o.push('','== '+vname(x,l).toUpperCase()+' ==');
       x.items.forEach(function(i){o.push('- '+iname(i,l)+': '+(i.c==null?t.onreq:money(i.c,l)))});
       o.push(t.sub+': '+money(x.sub,l));
-      if(x.disc)o.push((x.kind==='fleet'?t.fleet:t.second)+': '+money(-x.disc,l)),o.push(t.netv+': '+money(x.net,l));
+      if(x.S>0)o.push('- '+t.plan2+': '+money(x.S,l));
+      if(x.disc)o.push((x.kind==='plan'?t.planDisc:x.kind==='fleet'?t.fleet:t.second)+': '+money(-x.disc,l));
+      if(x.disc||x.S>0)o.push((x.S>0?t.netvP:t.netv)+': '+money(x.net,l));
     });
     var kmTxt=String(r.kmr).replace('.',l==='fr'?',':'.');
-    if(r.pending)o.push('',t.travel+' ('+t.oneTrip+'): '+t.tpendMsg),o.push(t.estP+': '+money(r.total,l)+' ('+t.taxes+')');
-    else o.push('',t.travel+' ('+kmTxt+' km '+(kmSrc==='route'?t.kmRoute:t.kmMan)+', '+t.oneTrip+'): '+money(r.travel,l)),o.push(t.est+': '+money(r.total,l)+' ('+t.taxes+')');
+    var pv=r.hasPlan?' / '+t.perVisit:'';
+    if(r.pending)o.push('',t.travel+' ('+t.oneTrip+'): '+t.tpendMsg);
+    else o.push('',t.travel+' ('+kmTxt+' km '+(kmSrc==='route'?t.kmRoute:t.kmMan)+', '+t.oneTrip+pv+'): '+money(r.travel,l));
+    if(r.hasPlan){o.push(t.s1+': '+money(r.total1,l)),o.push(t.s2+': '+money(r.total2,l)),o.push(t.v2)}
+    o.push((r.pending?(r.hasPlan?t.estP2:t.estP):(r.hasPlan?t.est2:t.est))+': '+money(r.total,l)+' ('+t.taxes+')');
     if(r.onreq.length)o.push(t.onreqnote+r.onreq.map(function(n){return t.veh+' '+n}).join(', '));
     var n=clean($('r-notes').value);if(n)o.push('',t.notes+': '+n);
     return o.join('\n');
@@ -833,5 +877,6 @@ details p a,ul.adv a{color:var(--yellow)}
   ['a-km','a-min','a-h'].forEach(function(i){$(i).addEventListener('input',r)});r();
 })();
 </script>
+<div class="wabar"><a class="btn fill" href="https://wa.me/15145550100"><span class="fr">Réserver par WhatsApp</span><span class="en">Book on WhatsApp</span></a></div>
 </body>
 </html>
