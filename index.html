@@ -498,7 +498,7 @@ details p a,ul.adv a{color:var(--yellow)}
       onreqnote:'Prix sur demande, non inclus dans le total: ',
       nm:'Nom',svc:'Services',addr:'Adresse',date:'Date souhaitée',notes:'Remarques',hello:'Bonjour Pneu Privilège, je souhaite demander un rendez-vous.',
       oneTrip:'un seul déplacement pour tous les véhicules',tbd:'à discuter',netv:'Total du véhicule',est:'TOTAL ESTIMÉ',taxes:'taxes en sus si applicables',
-      okc:'Résumé copié.',dCalc:'Calcul en cours…',dOk:'Distance estimée (ligne droite + 20 %) depuis notre base: {km} km.',dNf:"Adresse introuvable. Précisez la rue et la ville, ou ajustez la distance à la main.",dErr:'Calcul indisponible pour le moment. Ajustez la distance à la main; nous confirmons avec votre adresse.',dGps:'Position refusée ou indisponible. Entrez votre adresse.',dMan:'Distance ajustée à la main.',dNeed:"Entrez d'abord l'adresse du rendez-vous.",kmRoute:'ligne droite + 20 %',kmMan:'estimée à la main',bad:'Indiquez votre nom et l\'adresse du rendez-vous.',nosvc:'Choisissez au moins un service pour chaque véhicule.',
+      okc:'Résumé copié.',dCalc:'Calcul en cours…',dOk:'Distance estimée (ligne droite + 20 %) depuis notre base: {km} km.',dNf:"Adresse introuvable: le déplacement sera confirmé manuellement. Vous pouvez préciser la rue et la ville, ou ajuster la distance à la main.",dErr:'Calcul indisponible pour le moment: le déplacement sera confirmé manuellement. Vous pouvez aussi ajuster la distance à la main.',dStale:"Adresse modifiée: la distance sera recalculée.",dWait:'Calcul de la distance en cours. Réessayez dans un instant.',tpend:'À confirmer',tpendNote:'Déplacement non inclus: nous le confirmons manuellement avec votre adresse.',tpendMsg:'à confirmer manuellement',estP:'TOTAL ESTIMÉ (sans le déplacement)',dGps:'Position refusée ou indisponible. Entrez votre adresse.',dMan:'Distance ajustée à la main.',dNeed:"Entrez d'abord l'adresse du rendez-vous.",kmRoute:'ligne droite + 20 %',kmMan:'estimée à la main',bad:'Indiquez votre nom et l\'adresse du rendez-vous.',nosvc:'Choisissez au moins un service pour chaque véhicule.',
       times:['Peu importe','Matin','Après-midi','Fin de journée'],mail:'Demande de rendez-vous',timeTxt:['','le matin','en après-midi','en fin de journée']},
     en:{veh:'Vehicle',cat:'Category',desc:'Model (optional)',rm:'Remove',add:'Add a vehicle',max:'Maximum of 20 vehicles per request.',qty:'Quantity',
       swap:'Swap of 4 tires already mounted on wheels',mount:'Mounting of 4 new tires on your wheels (balancing included)',bal:'Balancing of all 4 wheels',rf:'Run-flat or low-profile tires (45 and under)',
@@ -510,7 +510,7 @@ details p a,ul.adv a{color:var(--yellow)}
       onreqnote:'Price on request, not included in the total: ',
       nm:'Name',svc:'Services',addr:'Address',date:'Preferred date',notes:'Notes',hello:'Hello Pneu Privilège, I would like to request an appointment.',
       oneTrip:'one travel fee for all vehicles',tbd:'to be discussed',netv:'Vehicle total',est:'ESTIMATED TOTAL',taxes:'plus taxes if applicable',
-      okc:'Summary copied.',dCalc:'Calculating…',dOk:'Estimated distance (straight line + 20%) from our base: {km} km.',dNf:'Address not found. Add the street and city, or adjust the distance by hand.',dErr:'Calculation unavailable right now. Adjust the distance by hand; we confirm with your address.',dGps:'Location denied or unavailable. Please enter your address.',dMan:'Distance adjusted by hand.',dNeed:'Enter the appointment address first.',kmRoute:'straight line + 20%',kmMan:'estimated by hand',bad:'Please enter your name and the appointment address.',nosvc:'Choose at least one service for each vehicle.',
+      okc:'Summary copied.',dCalc:'Calculating…',dOk:'Estimated distance (straight line + 20%) from our base: {km} km.',dNf:'Address not found: travel will be confirmed manually. You can add the street and city, or adjust the distance by hand.',dErr:'Calculation unavailable right now: travel will be confirmed manually. You can also adjust the distance by hand.',dStale:'Address changed: the distance will be recalculated.',dWait:'Distance calculation in progress. Please try again in a moment.',tpend:'To be confirmed',tpendNote:'Travel not included: we confirm it manually with your address.',tpendMsg:'to be confirmed manually',estP:'ESTIMATED TOTAL (travel not included)',dGps:'Location denied or unavailable. Please enter your address.',dMan:'Distance adjusted by hand.',dNeed:'Enter the appointment address first.',kmRoute:'straight line + 20%',kmMan:'estimated by hand',bad:'Please enter your name and the appointment address.',nosvc:'Choose at least one service for each vehicle.',
       times:['Any time','Morning','Afternoon','Late afternoon'],mail:'Appointment request',timeTxt:['','morning','afternoon','late afternoon']}
   };
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -518,9 +518,9 @@ details p a,ul.adv a{color:var(--yellow)}
   function money(c,l){var s=(Math.abs(c)/100).toFixed(2);return l==='fr'?(c<0?'−':'')+s.replace('.',',')+' $':(c<0?'−$':'$')+s}
   function clampQ(n,max){n=parseInt(n,10);return isNaN(n)?1:Math.max(1,Math.min(max,n))}
 
-  var nextId=1,vehicles=[],km=8,kmSrc='manual',dstat=null,busy=false;
-  /* Point de départ: repère public (Village olympique, Montréal), pas une adresse résidentielle exacte. */
-  var ORIGIN={lat:45.5686,lon:-73.5546};
+  var nextId=1,vehicles=[],km=8,kmSrc='manual',dstat=null,busy=false,pending=false,lastAddr='';
+  /* Point de départ: repère public dans le secteur du Village olympique (Montréal), arrondi à 0,01° (environ 1 km). Ce n'est ni une adresse ni des coordonnées exactes. */
+  var ORIGIN={lat:45.57,lon:-73.55};
   function newVeh(){return{id:nextId++,cat:'car',desc:'',swap:true,mount:false,bal:false,rf:false,plug:false,plugQ:1,valve:false,valveQ:1,tp:'',tpQ:1,sys:false}}
   /* Règles de compatibilité: appliquées à chaque changement, jamais de double facturation. */
   function norm(v){
@@ -542,6 +542,7 @@ details p a,ul.adv a{color:var(--yellow)}
     return a}
   /* Calcul pur: sous-totaux par véhicule, rabais, déplacement (une seule fois) et total. */
   function calc(st){
+    var pend=!!st.pending;
     var rows=st.vehicles.map(function(v,i){var it=items(v),sub=0;it.forEach(function(x){if(x.c!=null)sub+=x.c});return{v:v,i:i,items:it,sub:sub,disc:0,kind:''}});
     var priced=rows.filter(function(r){return r.sub>0});
     if(priced.length>=P.fleetMin){priced.forEach(function(r){r.disc=Math.round(r.sub*P.fleet/100);r.kind='fleet'})}
@@ -549,9 +550,9 @@ details p a,ul.adv a{color:var(--yellow)}
       var top=priced[0];priced.forEach(function(r){if(r.sub>top.sub)top=r});
       priced.forEach(function(r){if(r!==top){r.disc=Math.round(r.sub*P.second/100);r.kind='second'}});
     }
-    var kmr=Math.round((st.km||0)*10)/10,travel=P.base+Math.round(kmr*P.rate),net=0;
+    var kmr=Math.round((st.km||0)*10)/10,travel=pend?null:P.base+Math.round(kmr*P.rate),net=0;
     rows.forEach(function(r){r.net=r.sub-r.disc;net+=r.net});
-    return{rows:rows,kmr:kmr,travel:travel,services:net,total:net+travel,
+    return{rows:rows,kmr:kmr,travel:travel,pending:pend,services:net,total:net+(travel||0),
       onreq:rows.filter(function(r){return r.items.some(function(x){return x.c==null})}).map(function(r){return r.i+1})};
   }
   function vname(r,l){var t=TX[l];return t.veh+' '+(r.i+1)+' — '+CAT[r.v.cat][l]+(clean(r.v.desc)?' ('+clean(r.v.desc)+')':'')}
@@ -600,7 +601,7 @@ details p a,ul.adv a{color:var(--yellow)}
   }
   /* ---------- Billet d'estimation et message ---------- */
   function renderTicket(){
-    var l=lang(),t=TX[l],r=calc({vehicles:vehicles,km:km}),h='';
+    var l=lang(),t=TX[l],r=calc({vehicles:vehicles,km:km,pending:pending}),h='';
     r.rows.forEach(function(x){
       h+='<tr><td class="vh" colspan="2">'+esc(vname(x,l))+'</td></tr>';
       if(!x.items.length)h+='<tr><td colspan="2"><span class="d">'+t.none+'</span></td></tr>';
@@ -612,7 +613,8 @@ details p a,ul.adv a{color:var(--yellow)}
       var sb=document.querySelector('[data-sub="'+x.v.id+'"]');if(sb)sb.textContent=money(x.net,l);
     });
     var kmTxt=String(r.kmr).replace('.',l==='fr'?',':'.');
-    h+='<tr><td>'+t.travel+'<span class="d">'+(l==='fr'?'10,00 $ ':'$10.00 ')+t.tdet.replace('{km}',kmTxt)+'</span></td><td>'+money(r.travel,l)+'</td></tr>';
+    if(r.pending)h+='<tr><td>'+t.travel+'<span class="d">'+t.tpendNote+'</span></td><td>'+t.tpend+'</td></tr>';
+    else h+='<tr><td>'+t.travel+'<span class="d">'+(l==='fr'?'10,00 $ ':'$10.00 ')+t.tdet.replace('{km}',kmTxt)+'</span></td><td>'+money(r.travel,l)+'</td></tr>';
     h+='<tr class="total"><td>'+t.total+'</td><td>'+money(r.total,l)+'</td></tr>';
     if(r.onreq.length)h+='<tr class="req2"><td colspan="2">'+t.onreqnote+r.onreq.map(function(n){return t.veh+' '+n}).join(', ')+'</td></tr>';
     $('qrows').innerHTML=h;
@@ -622,7 +624,7 @@ details p a,ul.adv a{color:var(--yellow)}
     window.PP_LAST=r;
   }
   function buildMessage(l){
-    var t=TX[l],r=calc({vehicles:vehicles,km:km}),o=[];
+    var t=TX[l],r=calc({vehicles:vehicles,km:km,pending:pending}),o=[];
     var tm=parseInt($('r-time').value,10)||0,d=$('r-date').value;
     o.push(t.hello,'');
     o.push(t.nm+': '+clean($('r-name').value));
@@ -635,8 +637,8 @@ details p a,ul.adv a{color:var(--yellow)}
       if(x.disc)o.push((x.kind==='fleet'?t.fleet:t.second)+': '+money(-x.disc,l)),o.push(t.netv+': '+money(x.net,l));
     });
     var kmTxt=String(r.kmr).replace('.',l==='fr'?',':'.');
-    o.push('',t.travel+' ('+kmTxt+' km '+(kmSrc==='route'?t.kmRoute:t.kmMan)+', '+t.oneTrip+'): '+money(r.travel,l));
-    o.push(t.est+': '+money(r.total,l)+' ('+t.taxes+')');
+    if(r.pending)o.push('',t.travel+' ('+t.oneTrip+'): '+t.tpendMsg),o.push(t.estP+': '+money(r.total,l)+' ('+t.taxes+')');
+    else o.push('',t.travel+' ('+kmTxt+' km '+(kmSrc==='route'?t.kmRoute:t.kmMan)+', '+t.oneTrip+'): '+money(r.travel,l)),o.push(t.est+': '+money(r.total,l)+' ('+t.taxes+')');
     if(r.onreq.length)o.push(t.onreqnote+r.onreq.map(function(n){return t.veh+' '+n}).join(', '));
     var n=clean($('r-notes').value);if(n)o.push('',t.notes+': '+n);
     return o.join('\n');
@@ -691,10 +693,11 @@ details p a,ul.adv a{color:var(--yellow)}
     vehicles.push(newVeh());renderBuilder();update();
     var cards=box.querySelectorAll('.veh');var last=cards[cards.length-1];var f=last&&last.querySelector('select');if(f)f.focus();
   });
-  $('km').addEventListener('input',function(){km=parseFloat($('km').value)||0;kmSrc='manual';dstat=['dMan',null];update()});
+  $('km').addEventListener('input',function(){km=parseFloat($('km').value)||0;kmSrc='manual';pending=false;dstat=['dMan',null];update()});
   ['r-name','r-addr','r-date','r-time','r-notes'].forEach(function(i){$(i).addEventListener('input',renderForm);$(i).addEventListener('change',renderForm)});
   function guard(e){
     var s=ready(),t=TX[lang()];
+    if(busy){e.preventDefault();$('r-status').textContent=t.dWait;return}
     if(!s.all){e.preventDefault();$('r-status').textContent=s.svc?t.bad:t.nosvc;
       if(!s.svc){var f=box.querySelector('input[type=checkbox]');if(f)f.focus()}else($('r-name').value.length>1?$('r-addr'):$('r-name')).focus()}
     else $('r-status').textContent='';
@@ -733,16 +736,20 @@ details p a,ul.adv a{color:var(--yellow)}
     return Promise.resolve(Math.round(d*10)/10);
   }
   function applyKm(v){
-    km=v;kmSrc='route';var s=$('km');s.max=Math.max(40,Math.ceil(v));s.value=v;dstat=['dOk',v];update();
+    km=v;kmSrc='route';pending=false;var s=$('km');s.max=Math.max(40,Math.ceil(v));s.value=v;dstat=['dOk',v];update();
   }
   function setBusy(b){busy=b;$('dist-go').disabled=b;$('dist-gps').disabled=b;if(b){dstat=['dCalc',null];renderTicket()}}
-  $('dist-go').addEventListener('click',function(){
+  function lookup(){
     if(busy)return;var q=clean($('r-addr').value);
     if(q.length<4){dstat=['dNeed',null];renderTicket();$('r-addr').focus();return}
-    setBusy(true);
-    geocode(q).then(function(p){if(!p){dstat=['dNf',null];return}return straight(p.lat,p.lon).then(applyKm)})
-      .catch(function(){dstat=['dErr',null]}).then(function(){setBusy(false);renderTicket();renderForm()});
-  });
+    setBusy(true);lastAddr=q;
+    geocode(q).then(function(p){if(!p){pending=true;dstat=['dNf',null];return}return straight(p.lat,p.lon).then(applyKm)})
+      .catch(function(){pending=true;dstat=['dErr',null]}).then(function(){setBusy(false);renderTicket();renderForm()});
+  }
+  $('dist-go').addEventListener('click',lookup);
+  /* Calcul automatique quand l'adresse est validée (sortie du champ ou touche Entrée), jamais à chaque frappe. */
+  $('r-addr').addEventListener('change',function(){var q=clean($('r-addr').value);if(q.length>=4&&q!==lastAddr)lookup()});
+  $('r-addr').addEventListener('input',function(){if(kmSrc==='route'){dstat=clean($('r-addr').value)!==lastAddr?['dStale',null]:['dOk',km];renderTicket()}});
   $('dist-gps').addEventListener('click',function(){
     if(busy)return;
     if(!navigator.geolocation){dstat=['dGps',null];renderTicket();return}
@@ -750,7 +757,7 @@ details p a,ul.adv a{color:var(--yellow)}
     navigator.geolocation.getCurrentPosition(function(pos){
       var lat=pos.coords.latitude,lon=pos.coords.longitude;
       if(!inCanada(lat,lon)){dstat=['dGps',null];setBusy(false);renderTicket();return}
-      straight(lat,lon).then(applyKm).catch(function(){dstat=['dErr',null]}).then(function(){
+      straight(lat,lon).then(applyKm).catch(function(){pending=true;dstat=['dErr',null]}).then(function(){
         setBusy(false);renderTicket();renderForm();
         if(!clean($('r-addr').value)){
           getJSON('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&lat='+lat+'&lon='+lon).then(function(a){
@@ -761,7 +768,7 @@ details p a,ul.adv a{color:var(--yellow)}
     },function(){dstat=['dGps',null];setBusy(false);renderTicket()},{timeout:10000,maximumAge:60000});
   });
 
-  window.PP_TEST={calc:calc,P:P,newVeh:newVeh,norm:norm};
+  window.PP_TEST={calc:calc,straight:straight,P:P,newVeh:newVeh,norm:norm};
   vehicles=[newVeh()];
   var saved=null;try{saved=localStorage.getItem('pp-lang')}catch(e){}
   setLang(saved||((navigator.language||'fr').slice(0,2)==='en'?'en':'fr'));
