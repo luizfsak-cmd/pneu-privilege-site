@@ -34,7 +34,7 @@ export interface SignupInput {
 }
 export interface SignupClean {
   firstName: string; lastName: string; email: string; emailKey: string; phone: string | null; phoneKey: string | null;
-  postalCode: string; marketingConsent: boolean; locale: 'fr' | 'en'; referralCode: string | null;
+  postalCode: string; marketingConsent: boolean; locale: 'fr' | 'en' | 'pt' | 'es'; referralCode: string | null;
 }
 export type SignupError = 'firstName' | 'lastName' | 'email' | 'phone' | 'postalCode' | 'privacy';
 
@@ -64,7 +64,7 @@ export function validateSignup(i: SignupInput): { bot: true } | { errors: Signup
       firstName, lastName, email, emailKey: emailKey(email),
       phone: phoneRaw || null, phoneKey: phoneRaw ? pk : null,
       postalCode: postal!, marketingConsent: i.marketingConsent === true,
-      locale: i.locale === 'en' ? 'en' : 'fr',
+      locale: (['fr', 'en', 'pt', 'es'] as const).find((l) => l === i.locale) ?? 'fr',
       referralCode: /^RF-[A-Z0-9]{8}$/.test(ref) ? ref : null,
     },
   };

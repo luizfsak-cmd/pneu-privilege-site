@@ -1,13 +1,69 @@
 {
   "main": [
-    { "href": "/services", "label": { "fr": "Services", "en": "Services" } },
-    { "href": "/tarifs", "label": { "fr": "Tarifs", "en": "Prices" } },
-    { "href": "/conseils", "label": { "fr": "Conseils", "en": "Tips" } },
-    { "href": "/faq", "label": { "fr": "FAQ", "en": "FAQ" } },
-    { "href": "/contact", "label": { "fr": "Contact", "en": "Contact" } }
+    {
+      "href": "/services",
+      "label": {
+        "fr": "Services",
+        "en": "Services",
+        "pt": "Serviços",
+        "es": "Servicios"
+      }
+    },
+    {
+      "href": "/tarifs",
+      "label": {
+        "fr": "Tarifs",
+        "en": "Prices",
+        "pt": "Preços",
+        "es": "Tarifas"
+      }
+    },
+    {
+      "href": "/conseils",
+      "label": {
+        "fr": "Conseils",
+        "en": "Tips",
+        "pt": "Dicas",
+        "es": "Consejos"
+      }
+    },
+    {
+      "href": "/faq",
+      "label": {
+        "fr": "FAQ",
+        "en": "FAQ",
+        "pt": "Perguntas frequentes",
+        "es": "Preguntas frecuentes"
+      }
+    },
+    {
+      "href": "/contact",
+      "label": {
+        "fr": "Contact",
+        "en": "Contact",
+        "pt": "Contato",
+        "es": "Contacto"
+      }
+    }
   ],
-  "cta": { "href": "/calculateur", "label": { "fr": "Calculer mon prix", "en": "Get my estimate" } },
+  "cta": {
+    "href": "/calculateur",
+    "label": {
+      "fr": "Calculer mon prix",
+      "en": "Get my estimate",
+      "pt": "Calcular meu preço",
+      "es": "Calcular mi precio"
+    }
+  },
   "extra": [
-    { "href": "/club", "label": { "fr": "Club Privilège", "en": "Club Privilège" } }
+    {
+      "href": "/club",
+      "label": {
+        "fr": "Club Privilège",
+        "en": "Club Privilège",
+        "pt": "Clube Privilège",
+        "es": "Club Privilège"
+      }
+    }
   ]
 }

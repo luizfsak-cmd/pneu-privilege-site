@@ -1,6 +1,6 @@
 # Pneu Privilège — site public (Next.js)
 
-Site vitrine bilingue (FR par défaut, EN) du service de changement de pneus à domicile **Pneu Privilège**, Montréal.
+Site vitrine en quatre langues (FR par défaut, EN, PT-BR, ES) du service de changement de pneus à domicile **Pneu Privilège**, Montréal.
 Migré du site statique d'origine vers **Next.js (App Router) + React + TypeScript strict**, exporté en HTML statique pour GitHub Pages.
 
 > **État actuel : mode test.** Les contacts (téléphone, courriel, WhatsApp) sont **fictifs**, le site est en `noindex,nofollow`, une bannière jaune de test est affichée et les liens `tel:`/`mailto:`/`wa.me` sont interceptés (mode démo). Voir `docs/PENDANT-PROPRIETAIRE.md`.
@@ -29,7 +29,7 @@ src/
   app/[locale]/…          pages (accueil, services, tarifs, calculateur, club, conseils, faq, contact)
   app/(root)/             redirection de / vers /fr/ ou /en/
   components/             layout, ui, home, pricing, services, faq, club, calculator
-  content/data/*.json     contenu bilingue {fr,en} ; content/schemas.ts = schémas Zod
+  content/data/*.json     contenu multilingue {fr,en,pt,es} ; content/schemas.ts = schémas Zod
   lib/content/            couche d'accès au contenu (point d'entrée unique, prêt pour un CMS)
   lib/calculator/         moteur pur TypeScript (aucun React) : prix, rabais, zone, message
   lib/geocoding/          Nominatim (appel navigateur, sur action de l'utilisateur seulement)
@@ -60,3 +60,10 @@ Aucune clé secrète, aucun appel au système privé. Seule donnée stockée : `
 ## Déploiement
 
 Voir `docs/DEPLOIEMENT.md` (GitHub Pages, workflow fourni en exemple, **non activé**).
+
+## Langues (FR, EN, PT, ES)
+
+- Routes `/fr/`, `/en/`, `/pt/`, `/es/` (basePath GitHub Pages respecté); sélecteur à globe dans l'en-tête; choix mémorisé dans `pp-lang`; hreflang (`fr-CA`, `en-CA`, `pt-BR`, `es`, `x-default`=fr), Open Graph et sitemap par langue.
+- Traductions statiques (aucune traduction automatique en direct). `python3 scripts/i18n-tool.py check` vérifie que chiffres, balises, `{marqueurs}` et liens sont identiques au français (exécuté par `tests/unit/i18n.test.ts`).
+- Montants: `money()` change seulement la présentation (FR `85,00 $`, EN `$85.00`, PT `$85,00`, ES `$85.00`).
+- Courriels (vérification, code promo) envoyés dans la langue choisie à l'inscription (`customers.locale`: fr/en/pt/es).

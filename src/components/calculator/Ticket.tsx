@@ -1,5 +1,6 @@
 import { groupRows, money, kmText, vehicleName, itemName, discountLabel } from '@/lib/calculator';
 import type { CalcResult } from '@/lib/calculator';
+import { commercial } from '@/lib/content/core';
 import type { Locale } from '@/types';
 import styles from './Ticket.module.css';
 
@@ -24,7 +25,7 @@ export function Ticket({ r, locale, t, title, note }: { r: CalcResult; locale: L
           {r.pending ? (
             <tr><td>{tl}<span className={styles.d}>{t.tpendNote}</span></td><td>{t.tpend}</td></tr>
           ) : (
-            <tr><td>{tl}<span className={styles.d}>{(locale === 'fr' ? '10,00 $ ' : '$10.00 ') + t.tdet!.replace('{km}', kmTxt)}</span></td><td>{money(r.travel ?? 0, locale)}</td></tr>
+            <tr><td>{tl}<span className={styles.d}>{money(commercial.travel.baseCents, locale) + ' ' + t.tdet!.replace('{km}', kmTxt)}</span></td><td>{money(r.travel ?? 0, locale)}</td></tr>
           )}
           {r.hasPlan ? (
             <>

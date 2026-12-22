@@ -3,112 +3,150 @@
     {
       "h": {
         "fr": "Qui est responsable de vos renseignements",
-        "en": "Who is responsible for your information"
+        "en": "Who is responsible for your information",
+        "pt": "Quem é responsável pelas suas informações",
+        "es": "Quién es responsable de su información"
       },
       "p": [
         {
           "fr": "Pneu Privilège, service de pneus à domicile à Montréal (Québec), est responsable des renseignements décrits ici. La personne responsable de la protection des renseignements personnels est le propriétaire de l’entreprise. Pour toute question ou demande : {email}.",
-          "en": "Pneu Privilège, a mobile tire service in Montréal (Québec), is responsible for the information described here. The person in charge of personal information protection is the business owner. For any question or request: {email}."
+          "en": "Pneu Privilège, a mobile tire service in Montréal (Québec), is responsible for the information described here. The person in charge of personal information protection is the business owner. For any question or request: {email}.",
+          "pt": "A Pneu Privilège, serviço de pneus a domicílio em Montréal (Québec), é responsável pelas informações descritas aqui. A pessoa responsável pela proteção das informações pessoais é o proprietário da empresa. Para qualquer dúvida ou pedido: {email}.",
+          "es": "Pneu Privilège, servicio de neumáticos a domicilio en Montréal (Québec), es responsable de la información descrita aquí. La persona responsable de la protección de la información personal es el propietario de la empresa. Para cualquier consulta o solicitud: {email}."
         }
       ]
     },
     {
       "h": {
         "fr": "Renseignements recueillis",
-        "en": "Information we collect"
+        "en": "Information we collect",
+        "pt": "Informações coletadas",
+        "es": "Información recopilada"
       },
       "p": [
         {
           "fr": "Lorsque vous vous inscrivez pour obtenir un code promotionnel : prénom, nom, courriel, téléphone (facultatif) et code postal. Nous conservons aussi la date de votre inscription, la version de la présente politique que vous avez acceptée et, le cas échéant, la preuve de votre consentement aux communications commerciales (date et version du texte).",
-          "en": "When you sign up for a promo code: first name, last name, email, phone (optional) and postal code. We also keep the date of your sign-up, the version of this policy you accepted and, where applicable, proof of your consent to commercial messages (date and text version)."
+          "en": "When you sign up for a promo code: first name, last name, email, phone (optional) and postal code. We also keep the date of your sign-up, the version of this policy you accepted and, where applicable, proof of your consent to commercial messages (date and text version).",
+          "pt": "Quando você se cadastra para obter um código promocional: nome, sobrenome, e-mail, telefone (opcional) e código postal. Também guardamos a data do seu cadastro, a versão desta política que você aceitou e, se for o caso, a prova do seu consentimento para comunicações comerciais (data e versão do texto).",
+          "es": "Cuando se inscribe para obtener un código promocional: nombre, apellido, correo electrónico, teléfono (opcional) y código postal. También conservamos la fecha de su inscripción, la versión de esta política que aceptó y, en su caso, la prueba de su consentimiento para comunicaciones comerciales (fecha y versión del texto)."
         },
         {
           "fr": "Pour limiter les abus, nous utilisons une empreinte chiffrée de votre adresse IP (jamais l’adresse elle-même); elle est supprimée après deux jours. Après un service, nous pouvons inscrire à votre dossier la date, la description et le montant du service.",
-          "en": "To limit abuse, we use an encrypted fingerprint of your IP address (never the address itself); it is deleted after two days. After a service, we may record the date, description and amount of the service in your file."
+          "en": "To limit abuse, we use an encrypted fingerprint of your IP address (never the address itself); it is deleted after two days. After a service, we may record the date, description and amount of the service in your file.",
+          "pt": "Para limitar abusos, usamos uma impressão criptografada do seu endereço IP (nunca o endereço em si); ela é apagada após dois dias. Depois de um serviço, podemos registrar na sua ficha a data, a descrição e o valor do serviço.",
+          "es": "Para limitar los abusos, usamos una huella cifrada de su dirección IP (nunca la dirección en sí); se elimina después de dos días. Después de un servicio, podemos registrar en su ficha la fecha, la descripción y el monto del servicio."
         }
       ]
     },
     {
       "h": {
         "fr": "Pourquoi nous les utilisons",
-        "en": "Why we use it"
+        "en": "Why we use it",
+        "pt": "Por que as usamos",
+        "es": "Para qué la usamos"
       },
       "p": [
         {
           "fr": "Pour confirmer votre courriel, créer votre code promotionnel personnel à usage unique, éviter les inscriptions en double, appliquer vos rabais (dont le programme de recommandation) et suivre l’historique de vos services. Vos renseignements ne sont jamais vendus.",
-          "en": "To confirm your email, create your personal single-use promo code, prevent duplicate sign-ups, apply your discounts (including the referral program) and keep your service history. Your information is never sold."
+          "en": "To confirm your email, create your personal single-use promo code, prevent duplicate sign-ups, apply your discounts (including the referral program) and keep your service history. Your information is never sold.",
+          "pt": "Para confirmar o seu e-mail, criar o seu código promocional pessoal de uso único, evitar cadastros duplicados, aplicar os seus descontos (incluindo o programa de indicação) e acompanhar o histórico dos seus serviços. As suas informações nunca são vendidas.",
+          "es": "Para confirmar su correo electrónico, crear su código promocional personal de un solo uso, evitar inscripciones duplicadas, aplicar sus descuentos (incluido el programa de recomendación) y dar seguimiento al historial de sus servicios. Su información nunca se vende."
         }
       ]
     },
     {
       "h": {
         "fr": "Consentement aux communications (LCAP)",
-        "en": "Consent to commercial messages (CASL)"
+        "en": "Consent to commercial messages (CASL)",
+        "pt": "Consentimento para comunicações (LCAP / CASL)",
+        "es": "Consentimiento para comunicaciones (LCAP / CASL)"
       },
       "p": [
         {
           "fr": "Recevoir des offres, des promotions et des rappels saisonniers par courriel ou texto est facultatif et demandé séparément : la case n’est jamais cochée d’avance et vous obtenez votre code promotionnel même si vous la laissez vide. Chaque message commercial identifie Pneu Privilège et contient un lien de désabonnement qui prend effet immédiatement. Vous pouvez aussi retirer votre consentement en écrivant à {email}.",
-          "en": "Receiving offers, promotions and seasonal reminders by email or text is optional and requested separately: the box is never pre-ticked and you still get your promo code if you leave it empty. Every commercial message identifies Pneu Privilège and includes an unsubscribe link that takes effect immediately. You can also withdraw your consent by writing to {email}."
+          "en": "Receiving offers, promotions and seasonal reminders by email or text is optional and requested separately: the box is never pre-ticked and you still get your promo code if you leave it empty. Every commercial message identifies Pneu Privilège and includes an unsubscribe link that takes effect immediately. You can also withdraw your consent by writing to {email}.",
+          "pt": "Receber ofertas, promoções e lembretes sazonais por e-mail ou mensagem de texto é opcional e solicitado separadamente: a caixa nunca vem marcada de antemão e você recebe o seu código promocional mesmo que a deixe em branco. Cada mensagem comercial identifica a Pneu Privilège e contém um link de cancelamento que tem efeito imediato. Você também pode retirar o consentimento escrevendo para {email}.",
+          "es": "Recibir ofertas, promociones y recordatorios de temporada por correo electrónico o mensaje de texto es opcional y se solicita por separado: la casilla nunca viene marcada de antemano y usted recibe su código promocional aunque la deje vacía. Cada mensaje comercial identifica a Pneu Privilège y contiene un enlace para darse de baja que surte efecto de inmediato. También puede retirar su consentimiento escribiendo a {email}."
         }
       ]
     },
     {
       "h": {
         "fr": "Où sont-ils conservés et qui y accède",
-        "en": "Where it is stored and who can access it"
+        "en": "Where it is stored and who can access it",
+        "pt": "Onde ficam armazenadas e quem tem acesso",
+        "es": "Dónde se almacenan y quién tiene acceso"
       },
       "p": [
         {
           "fr": "Vos renseignements sont conservés dans une base de données hébergée par notre fournisseur Supabase et les courriels sont envoyés par notre fournisseur Resend. Ces fournisseurs peuvent traiter des données à l’extérieur du Québec (Canada ou États-Unis, selon la configuration). L’accès est réservé aux personnes autorisées de l’entreprise.",
-          "en": "Your information is stored in a database hosted by our provider Supabase and emails are sent by our provider Resend. These providers may process data outside Québec (Canada or the United States, depending on configuration). Access is limited to authorized people at the business."
+          "en": "Your information is stored in a database hosted by our provider Supabase and emails are sent by our provider Resend. These providers may process data outside Québec (Canada or the United States, depending on configuration). Access is limited to authorized people at the business.",
+          "pt": "As suas informações ficam em um banco de dados hospedado pelo nosso fornecedor Supabase e os e-mails são enviados pelo nosso fornecedor Resend. Esses fornecedores podem tratar dados fora de Québec (Canadá ou Estados Unidos, conforme a configuração). O acesso é restrito às pessoas autorizadas da empresa.",
+          "es": "Su información se almacena en una base de datos alojada por nuestro proveedor Supabase y los correos los envía nuestro proveedor Resend. Estos proveedores pueden tratar datos fuera de Québec (Canadá o Estados Unidos, según la configuración). El acceso está reservado a las personas autorizadas de la empresa."
         }
       ]
     },
     {
       "h": {
         "fr": "Durée de conservation",
-        "en": "How long we keep it"
+        "en": "How long we keep it",
+        "pt": "Prazo de conservação",
+        "es": "Plazo de conservación"
       },
       "p": [
         {
           "fr": "Nous conservons vos renseignements tant que votre compte est actif ou nécessaire pour appliquer vos rabais et vous servir. Vous pouvez demander leur suppression en tout temps.",
-          "en": "We keep your information while your account is active or needed to apply your discounts and serve you. You can ask for deletion at any time."
+          "en": "We keep your information while your account is active or needed to apply your discounts and serve you. You can ask for deletion at any time.",
+          "pt": "Guardamos as suas informações enquanto a sua conta estiver ativa ou for necessária para aplicar os seus descontos e atendê-lo. Você pode pedir a exclusão a qualquer momento.",
+          "es": "Conservamos su información mientras su cuenta esté activa o sea necesaria para aplicar sus descuentos y atenderle. Puede solicitar su eliminación en cualquier momento."
         }
       ]
     },
     {
       "h": {
         "fr": "Vos droits",
-        "en": "Your rights"
+        "en": "Your rights",
+        "pt": "Seus direitos",
+        "es": "Sus derechos"
       },
       "p": [
         {
           "fr": "Vous pouvez demander l’accès à vos renseignements, leur correction, le retrait de votre consentement ou leur suppression en écrivant à {email}. Nous répondons dans un délai de 30 jours. Vous pouvez aussi déposer une plainte auprès de la Commission d’accès à l’information du Québec (cai.gouv.qc.ca).",
-          "en": "You can request access to your information, its correction, withdrawal of your consent or its deletion by writing to {email}. We respond within 30 days. You may also file a complaint with the Commission d’accès à l’information du Québec (cai.gouv.qc.ca)."
+          "en": "You can request access to your information, its correction, withdrawal of your consent or its deletion by writing to {email}. We respond within 30 days. You may also file a complaint with the Commission d’accès à l’information du Québec (cai.gouv.qc.ca).",
+          "pt": "Você pode pedir acesso às suas informações, a correção delas, a retirada do seu consentimento ou a exclusão, escrevendo para {email}. Respondemos em até 30 dias. Você também pode apresentar uma reclamação à Commission d’accès à l’information du Québec (cai.gouv.qc.ca).",
+          "es": "Puede solicitar el acceso a su información, su corrección, el retiro de su consentimiento o su eliminación escribiendo a {email}. Respondemos en un plazo de 30 días. También puede presentar una queja ante la Commission d’accès à l’information du Québec (cai.gouv.qc.ca)."
         }
       ]
     },
     {
       "h": {
         "fr": "Sécurité et stockage dans votre navigateur",
-        "en": "Security and browser storage"
+        "en": "Security and browser storage",
+        "pt": "Segurança e armazenamento no seu navegador",
+        "es": "Seguridad y almacenamiento en su navegador"
       },
       "p": [
         {
           "fr": "Les échanges avec notre service sont chiffrés. Les codes promotionnels sont créés et validés sur nos serveurs, jamais seulement dans votre navigateur. Le site n’utilise aucun témoin publicitaire; il garde dans votre navigateur seulement votre langue, la fermeture de la fenêtre promotionnelle (7 jours) et l’indication que votre courriel est confirmé.",
-          "en": "Exchanges with our service are encrypted. Promo codes are created and validated on our servers, never only in your browser. The site uses no advertising cookies; it only keeps in your browser your language, the dismissal of the promo window (7 days) and the fact that your email is confirmed."
+          "en": "Exchanges with our service are encrypted. Promo codes are created and validated on our servers, never only in your browser. The site uses no advertising cookies; it only keeps in your browser your language, the dismissal of the promo window (7 days) and the fact that your email is confirmed.",
+          "pt": "As comunicações com o nosso serviço são criptografadas. Os códigos promocionais são criados e validados nos nossos servidores, nunca apenas no seu navegador. O site não usa nenhum cookie publicitário; guarda no seu navegador somente o seu idioma, o fechamento da janela promocional (7 dias) e a indicação de que o seu e-mail foi confirmado.",
+          "es": "Las comunicaciones con nuestro servicio están cifradas. Los códigos promocionales se crean y validan en nuestros servidores, nunca solo en su navegador. El sitio no usa ninguna cookie publicitaria; conserva en su navegador solo su idioma, el cierre de la ventana promocional (7 días) y la indicación de que su correo fue confirmado."
         }
       ]
     },
     {
       "h": {
         "fr": "Mises à jour",
-        "en": "Updates"
+        "en": "Updates",
+        "pt": "Atualizações",
+        "es": "Actualizaciones"
       },
       "p": [
         {
           "fr": "Version du 22 décembre 2026. Nous indiquerons ici toute modification importante.",
-          "en": "Version of December 22, 2026. Any significant change will be posted here."
+          "en": "Version of December 22, 2026. Any significant change will be posted here.",
+          "pt": "Versão de 22 de dezembro de 2026. Indicaremos aqui qualquer alteração importante.",
+          "es": "Versión del 22 de diciembre de 2026. Indicaremos aquí cualquier modificación importante."
         }
       ]
     }

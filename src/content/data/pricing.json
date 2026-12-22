@@ -1,19 +1,25 @@
 {
   "intro": {
     "fr": "Prix en dollars canadiens, avant le déplacement, taxes en sus si applicables. Les roues plus grosses sont plus lourdes et demandent plus de temps, d'où le prix par catégorie.",
-    "en": "Prices are in Canadian dollars, before travel, plus taxes if applicable. Larger wheels are heavier and take more time, which is why the price depends on the category."
+    "en": "Prices are in Canadian dollars, before travel, plus taxes if applicable. Larger wheels are heavier and take more time, which is why the price depends on the category.",
+    "pt": "Preços em dólares canadenses, antes do deslocamento, impostos não inclusos, se aplicáveis. Rodas maiores são mais pesadas e levam mais tempo, daí o preço por categoria.",
+    "es": "Precios en dólares canadienses, antes del desplazamiento, impuestos no incluidos si corresponden. Las ruedas más grandes pesan más y requieren más tiempo, de ahí el precio por categoría."
   },
   "groups": [
     {
       "title": {
         "fr": "Changement de pneus à domicile",
-        "en": "Tire change at your home"
+        "en": "Tire change at your home",
+        "pt": "Troca de pneus a domicílio",
+        "es": "Cambio de neumáticos a domicilio"
       },
       "rows": [
         {
           "label": {
             "fr": "4 pneus déjà montés sur jantes *",
-            "en": "4 tires already mounted on wheels *"
+            "en": "4 tires already mounted on wheels *",
+            "pt": "4 pneus já montados nas rodas *",
+            "es": "4 neumáticos ya montados en sus llantas *"
           },
           "kind": "byCategory",
           "values": [
@@ -34,7 +40,9 @@
         {
           "label": {
             "fr": "Équilibrage des 4 roues (facultatif)",
-            "en": "Balancing of all 4 wheels (optional)"
+            "en": "Balancing of all 4 wheels (optional)",
+            "pt": "Balanceamento das 4 rodas (opcional)",
+            "es": "Balanceo de las 4 ruedas (opcional)"
           },
           "kind": "byCategory",
           "values": [
@@ -55,7 +63,9 @@
         {
           "label": {
             "fr": "Pneus run-flat ou profil bas, 45 et moins",
-            "en": "Run-flat or low-profile tires, 45 and under"
+            "en": "Run-flat or low-profile tires, 45 and under",
+            "pt": "Pneus run-flat ou de perfil baixo, 45 ou menos",
+            "es": "Neumáticos run-flat o de perfil bajo, 45 o menos"
           },
           "kind": "byCategory",
           "values": [
@@ -78,13 +88,17 @@
     {
       "title": {
         "fr": "Pneus neufs à monter sur vos jantes (équilibrage inclus)",
-        "en": "New tires to mount on your wheels (balancing included)"
+        "en": "New tires to mount on your wheels (balancing included)",
+        "pt": "Pneus novos para montar nas suas rodas (balanceamento incluído)",
+        "es": "Neumáticos nuevos para montar en sus llantas (balanceo incluido)"
       },
       "rows": [
         {
           "label": {
             "fr": "Montage et équilibrage de 4 pneus ***",
-            "en": "Mounting and balancing of 4 tires ***"
+            "en": "Mounting and balancing of 4 tires ***",
+            "pt": "Montagem e balanceamento de 4 pneus ***",
+            "es": "Montaje y balanceo de 4 neumáticos ***"
           },
           "kind": "byCategory",
           "values": [
@@ -107,13 +121,17 @@
     {
       "title": {
         "fr": "Réparations et capteurs",
-        "en": "Repairs and sensors"
+        "en": "Repairs and sensors",
+        "pt": "Reparos e sensores",
+        "es": "Reparaciones y sensores"
       },
       "rows": [
         {
           "label": {
             "fr": "Réparation de crevaison avec mèche, par pneu **",
-            "en": "Puncture plug repair, per tire **"
+            "en": "Puncture plug repair, per tire **",
+            "pt": "Reparo de furo com tira de borracha, por pneu **",
+            "es": "Reparación de pinchazo con tira de reparación, por neumático **"
           },
           "kind": "single",
           "value": {
@@ -124,7 +142,9 @@
         {
           "label": {
             "fr": "Valve, par unité",
-            "en": "Valve, each"
+            "en": "Valve, each",
+            "pt": "Válvula, por unidade",
+            "es": "Válvula, por unidad"
           },
           "kind": "single",
           "value": {
@@ -135,7 +155,9 @@
         {
           "label": {
             "fr": "Capteur TPMS, installation sans programmation",
-            "en": "TPMS sensor, installation without programming"
+            "en": "TPMS sensor, installation without programming",
+            "pt": "Sensor TPMS, instalação sem programação",
+            "es": "Sensor TPMS, instalación sin programación"
           },
           "kind": "single",
           "value": {
@@ -146,7 +168,9 @@
         {
           "label": {
             "fr": "Capteur TPMS, programmation seule",
-            "en": "TPMS sensor, programming only"
+            "en": "TPMS sensor, programming only",
+            "pt": "Sensor TPMS, somente programação",
+            "es": "Sensor TPMS, solo programación"
           },
           "kind": "single",
           "value": {
@@ -157,7 +181,9 @@
         {
           "label": {
             "fr": "Capteur TPMS, installation et programmation",
-            "en": "TPMS sensor, installation and programming"
+            "en": "TPMS sensor, installation and programming",
+            "pt": "Sensor TPMS, instalação e programação",
+            "es": "Sensor TPMS, instalación y programación"
           },
           "kind": "single",
           "value": {
@@ -168,13 +194,17 @@
         {
           "label": {
             "fr": "Système TPMS complet, pour véhicules sans système d'origine",
-            "en": "Complete TPMS system, for vehicles without one from the factory"
+            "en": "Complete TPMS system, for vehicles without one from the factory",
+            "pt": "Sistema TPMS completo, para veículos sem sistema de fábrica",
+            "es": "Sistema TPMS completo, para vehículos sin sistema de fábrica"
           },
           "kind": "single",
           "value": {
             "text": {
               "fr": "Prix sur demande",
-              "en": "Price on request"
+              "en": "Price on request",
+              "pt": "Preço sob consulta",
+              "es": "Precio a consultar"
             }
           }
         }
@@ -184,25 +214,35 @@
   "notes": [
     {
       "fr": "Le changement de pneus est celui d'un ensemble déjà monté sur jantes, par exemple vos pneus d'hiver sur leurs propres jantes. Des roues déjà équilibrées n'ont pas besoin d'équilibrage, sauf en cas de vibration.",
-      "en": "The tire change is for a set already mounted on wheels, for example your winter tires on their own wheels. Wheels that were already balanced do not need balancing, unless you feel a vibration."
+      "en": "The tire change is for a set already mounted on wheels, for example your winter tires on their own wheels. Wheels that were already balanced do not need balancing, unless you feel a vibration.",
+      "pt": "A troca de pneus é a de um conjunto já montado nas rodas, por exemplo os seus pneus de inverno nas próprias rodas. Rodas já balanceadas não precisam de balanceamento, exceto em caso de vibração.",
+      "es": "El cambio de neumáticos es el de un juego ya montado en sus llantas, por ejemplo sus neumáticos de invierno en sus propias llantas. Las ruedas ya balanceadas no necesitan balanceo, salvo en caso de vibración."
     },
     {
       "fr": "Nous examinons d'abord le pneu. La mèche convient à une crevaison dans la bande de roulement. Si le dommage est sur le flanc ou trop grand, nous conseillons de remplacer le pneu.",
-      "en": "We inspect the tire first. A plug suits a puncture in the tread. If the damage is on the sidewall or too large, we advise replacing the tire."
+      "en": "We inspect the tire first. A plug suits a puncture in the tread. If the damage is on the sidewall or too large, we advise replacing the tire.",
+      "pt": "Primeiro examinamos o pneu. A tira serve para um furo na banda de rodagem. Se o dano estiver na lateral ou for grande demais, aconselhamos trocar o pneu.",
+      "es": "Primero examinamos el neumático. La tira sirve para un pinchazo en la banda de rodamiento. Si el daño está en el costado o es demasiado grande, aconsejamos reemplazar el neumático."
     },
     {
       "fr": "Pneus à monter sur vos jantes: vous fournissez les pneus et les jantes. Le prix comprend le montage, le démontage des anciens pneus et l'équilibrage. Valve neuve en sus ($5 l'unité).",
-      "en": "Tires to mount on your wheels: you supply the tires and the wheels. The price includes mounting, removing the old tires and balancing. New valves extra ($5 each)."
+      "en": "Tires to mount on your wheels: you supply the tires and the wheels. The price includes mounting, removing the old tires and balancing. New valves extra ($5 each).",
+      "pt": "Pneus para montar nas suas rodas: você fornece os pneus e as rodas. O preço inclui a montagem, a desmontagem dos pneus antigos e o balanceamento. Válvula nova à parte ($5 a unidade).",
+      "es": "Neumáticos para montar en sus llantas: usted proporciona los neumáticos y las llantas. El precio incluye el montaje, el desmontaje de los neumáticos antiguos y el balanceo. Válvula nueva aparte ($5 la unidad)."
     }
   ],
   "notice": {
     "title": {
       "fr": "Pneus périmés refusés.",
-      "en": "Expired tires refused."
+      "en": "Expired tires refused.",
+      "pt": "Pneus vencidos são recusados.",
+      "es": "Se rechazan los neumáticos vencidos."
     },
     "body": {
       "fr": "Nous n'installons pas de pneus ayant dépassé leur date de validité. L'âge d'un pneu se lit sur son flanc, dans le code DOT (4 chiffres: semaine et année de fabrication). Un pneu trop vieux est dangereux, même s'il paraît neuf.",
-      "en": "We do not install tires that are past their expiry date. A tire's age is printed on its sidewall in the DOT code (4 digits: week and year of manufacture). A tire that is too old is unsafe, even if it looks new."
+      "en": "We do not install tires that are past their expiry date. A tire's age is printed on its sidewall in the DOT code (4 digits: week and year of manufacture). A tire that is too old is unsafe, even if it looks new.",
+      "pt": "Não instalamos pneus que passaram da data de validade. A idade de um pneu é lida na lateral, no código DOT (4 dígitos: semana e ano de fabricação). Um pneu velho demais é perigoso, mesmo que pareça novo.",
+      "es": "No instalamos neumáticos que superaron su fecha de validez. La edad de un neumático se lee en su costado, en el código DOT (4 dígitos: semana y año de fabricación). Un neumático demasiado viejo es peligroso, aunque parezca nuevo."
     }
   }
 }

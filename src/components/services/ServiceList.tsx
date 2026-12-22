@@ -4,7 +4,7 @@ import type { Locale } from '@/types';
 import { LocalizedLink } from '../ui/LocalizedLink';
 import styles from './ServiceList.module.css';
 
-type Cell = { cents: number; plus: boolean } | { text: { fr: string; en: string } };
+type Cell = { cents: number; plus: boolean } | { text: Record<Locale, string> };
 const cell = (c: Cell, l: Locale) => ('text' in c ? c.text[l] : (c.plus ? '+ ' : '') + money(c.cents, l).replace(',00', '').replace('.00', ''));
 
 const SERVICES = [

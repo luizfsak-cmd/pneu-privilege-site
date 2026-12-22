@@ -1,57 +1,79 @@
 {
   "intro": {
     "fr": "Un programme gratuit pour les clients qui nous gardent d'une saison à l'autre. Inscrivez-vous une fois: nous nous occupons du suivi.",
-    "en": "A free program for customers who stay with us from one season to the next. Sign up once and we take care of the follow-up."
+    "en": "A free program for customers who stay with us from one season to the next. Sign up once and we take care of the follow-up.",
+    "pt": "Um programa gratuito para os clientes que ficam conosco de estação em estação. Cadastre-se uma vez: nós cuidamos do acompanhamento.",
+    "es": "Un programa gratuito para los clientes que nos eligen temporada tras temporada. Inscríbase una vez: nosotros nos encargamos del seguimiento."
   },
   "perks": [
     {
       "title": {
         "fr": "Rappel du printemps et de l'automne",
-        "en": "Spring and fall reminder"
+        "en": "Spring and fall reminder",
+        "pt": "Lembrete de primavera e de outono",
+        "es": "Recordatorio de primavera y de otoño"
       },
       "body": {
         "fr": "Nous vous écrivons par WhatsApp avant la saison, si vous l'autorisez.",
-        "en": "We message you on WhatsApp before the season, if you allow it."
+        "en": "We message you on WhatsApp before the season, if you allow it.",
+        "pt": "Escrevemos para você pelo WhatsApp antes da estação, se você autorizar.",
+        "es": "Le escribimos por WhatsApp antes de la temporada, si usted lo autoriza."
       }
     },
     {
       "title": {
         "fr": "Priorité aux rendez-vous et réservation anticipée",
-        "en": "Priority booking and early reservation"
+        "en": "Priority booking and early reservation",
+        "pt": "Prioridade nos agendamentos e reserva antecipada",
+        "es": "Prioridad en las citas y reserva anticipada"
       },
       "body": {
         "fr": "Réservez votre prochaine saison à l'avance: les membres passent en priorité, selon l'horaire du lundi au samedi.",
-        "en": "Book your next season ahead of time: members get priority, within our Monday to Saturday schedule."
+        "en": "Book your next season ahead of time: members get priority, within our Monday to Saturday schedule.",
+        "pt": "Reserve a sua próxima estação com antecedência: os membros passam na frente, conforme o horário de segunda a sábado.",
+        "es": "Reserve su próxima temporada con anticipación: los miembros tienen prioridad, según el horario de lunes a sábado."
       }
     },
     {
       "title": {
         "fr": "Fiche de vos services",
-        "en": "Your service record"
+        "en": "Your service record",
+        "pt": "Ficha dos seus serviços",
+        "es": "Ficha de sus servicios"
       },
       "body": {
         "fr": "Date et services de chaque visite, avec le couple de serrage et la pression notés.",
-        "en": "Date and services of each visit, with the tightening torque and pressure noted."
+        "en": "Date and services of each visit, with the tightening torque and pressure noted.",
+        "pt": "Data e serviços de cada visita, com o torque de aperto e a pressão anotados.",
+        "es": "Fecha y servicios de cada visita, con el par de apriete y la presión anotados."
       }
     },
     {
       "title": {
         "fr": "Suivi de l'usure de vos pneus",
-        "en": "Tire wear tracking"
+        "en": "Tire wear tracking",
+        "pt": "Acompanhamento do desgaste dos seus pneus",
+        "es": "Seguimiento del desgaste de sus neumáticos"
       },
       "body": {
         "fr": "Nous notons l'état d'usure pour vous dire à l'avance quand il faudra les remplacer.",
-        "en": "We note the wear so we can tell you ahead of time when they will need replacing."
+        "en": "We note the wear so we can tell you ahead of time when they will need replacing.",
+        "pt": "Anotamos o estado de desgaste para avisar com antecedência quando será preciso trocá-los.",
+        "es": "Anotamos el estado de desgaste para avisarle con tiempo cuándo habrá que cambiarlos."
       }
     },
     {
       "title": {
         "fr": "Rabais pour recommandation et 2e véhicule",
-        "en": "Referral and 2nd-vehicle discounts"
+        "en": "Referral and 2nd-vehicle discounts",
+        "pt": "Desconto por indicação e no 2º veículo",
+        "es": "Descuento por recomendación y por 2.º vehículo"
       },
       "body": {
         "fr": "−5 % par client recommandé (cumulatif pendant un an) et −10 % sur le 2e véhicule à la même adresse. Voir « Rabais ».",
-        "en": "5% off per referred customer (adds up for one year) and 10% off the 2nd vehicle at the same address. See “Discounts”."
+        "en": "5% off per referred customer (adds up for one year) and 10% off the 2nd vehicle at the same address. See “Discounts”.",
+        "pt": "−5 % por cliente indicado (cumulativo durante um ano) e −10 % no 2º veículo no mesmo endereço. Veja « Descontos ».",
+        "es": "−5 % por cliente recomendado (acumulable durante un año) y −10 % en el 2.º vehículo en la misma dirección. Vea « Descuentos »."
       }
     }
   ]

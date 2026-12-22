@@ -2,15 +2,21 @@
   "steps": [
     {
       "fr": "<b>Calculez</b> votre estimation: véhicules, services, adresse et date voulue.",
-      "en": "<b>Calculate</b> your estimate: vehicles, services, address and preferred date."
+      "en": "<b>Calculate</b> your estimate: vehicles, services, address and preferred date.",
+      "pt": "<b>Calcule</b> a sua estimativa: veículos, serviços, endereço e data desejada.",
+      "es": "<b>Calcule</b> su estimación: vehículos, servicios, dirección y fecha deseada."
     },
     {
       "fr": "<b>Envoyez</b> votre demande de rendez-vous. Le message est préparé pour vous.",
-      "en": "<b>Send</b> your appointment request. The message is prepared for you."
+      "en": "<b>Send</b> your appointment request. The message is prepared for you.",
+      "pt": "<b>Envie</b> o seu pedido de agendamento. A mensagem é preparada para você.",
+      "es": "<b>Envíe</b> su solicitud de cita. El mensaje se prepara por usted."
     },
     {
       "fr": "<b>Recevez</b> la confirmation de l'heure et du prix total, taxes en sus si applicables.",
-      "en": "<b>Get</b> the confirmation of the time and total price, plus taxes if applicable."
+      "en": "<b>Get</b> the confirmation of the time and total price, plus taxes if applicable.",
+      "pt": "<b>Receba</b> a confirmação do horário e do preço total, impostos não inclusos, se aplicáveis.",
+      "es": "<b>Reciba</b> la confirmación de la hora y del precio total, impuestos no incluidos si corresponden."
     }
   ]
 }

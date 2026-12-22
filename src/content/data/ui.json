@@ -1,886 +1,1352 @@
 {
   "skip": {
     "fr": "Passer au contenu",
-    "en": "Skip to content"
+    "en": "Skip to content",
+    "pt": "Ir para o conteúdo",
+    "es": "Saltar al contenido"
   },
   "menu": {
     "fr": "Menu",
-    "en": "Menu"
+    "en": "Menu",
+    "pt": "Menu",
+    "es": "Menú"
   },
   "menuClose": {
     "fr": "Fermer le menu",
-    "en": "Close menu"
+    "en": "Close menu",
+    "pt": "Fechar o menu",
+    "es": "Cerrar el menú"
   },
   "menuOpen": {
     "fr": "Ouvrir le menu",
-    "en": "Open menu"
+    "en": "Open menu",
+    "pt": "Abrir o menu",
+    "es": "Abrir el menú"
   },
   "mainNav": {
     "fr": "Navigation principale",
-    "en": "Main navigation"
+    "en": "Main navigation",
+    "pt": "Navegação principal",
+    "es": "Navegación principal"
   },
   "mobileNav": {
     "fr": "Navigation mobile",
-    "en": "Mobile navigation"
+    "en": "Mobile navigation",
+    "pt": "Navegação móvel",
+    "es": "Navegación móvil"
   },
   "footerNav": {
     "fr": "Pages du site",
-    "en": "Site pages"
+    "en": "Site pages",
+    "pt": "Páginas do site",
+    "es": "Páginas del sitio"
   },
   "homeLink": {
     "fr": "Pneu Privilège, accueil",
-    "en": "Pneu Privilège, home"
+    "en": "Pneu Privilège, home",
+    "pt": "Pneu Privilège, início",
+    "es": "Pneu Privilège, inicio"
   },
   "langGroup": {
     "fr": "Langue / Language",
-    "en": "Langue / Language"
+    "en": "Langue / Language",
+    "pt": "Idioma",
+    "es": "Idioma"
   },
   "langFr": {
     "fr": "Français",
-    "en": "French"
+    "en": "French",
+    "pt": "Francês",
+    "es": "Francés"
   },
   "langEn": {
     "fr": "Anglais",
-    "en": "English"
+    "en": "English",
+    "pt": "Inglês",
+    "es": "Inglés"
   },
   "breadcrumb": {
     "fr": "Fil d'Ariane",
-    "en": "Breadcrumb"
+    "en": "Breadcrumb",
+    "pt": "Trilha de navegação",
+    "es": "Ruta de navegación"
   },
   "home": {
     "fr": "Accueil",
-    "en": "Home"
+    "en": "Home",
+    "pt": "Início",
+    "es": "Inicio"
   },
   "testBar": {
     "fr": "SITE DE TEST / TEST SITE: coordonnées fictives, ne pas appeler. / fictitious contact details.",
-    "en": "SITE DE TEST / TEST SITE: coordonnées fictives, ne pas appeler. / fictitious contact details."
+    "en": "SITE DE TEST / TEST SITE: coordonnées fictives, ne pas appeler. / fictitious contact details.",
+    "pt": "SITE DE TESTE / TEST SITE: dados de contato fictícios, não ligue. / fictitious contact details.",
+    "es": "SITIO DE PRUEBA / TEST SITE: datos de contacto ficticios, no llame. / fictitious contact details."
   },
   "demoBadge": {
     "fr": "démo",
-    "en": "demo"
+    "en": "demo",
+    "pt": "demo",
+    "es": "demo"
   },
   "promos": {
     "fr": "Promotions",
-    "en": "Promotions"
+    "en": "Promotions",
+    "pt": "Promoções",
+    "es": "Promociones"
   },
   "toastDemo": {
     "fr": "Mode démo: coordonnées fictives. Aucun message n'a été envoyé; vous pouvez copier le résumé.",
-    "en": "Demo mode: fictitious contact details. No message was sent; you can copy the summary."
+    "en": "Demo mode: fictitious contact details. No message was sent; you can copy the summary.",
+    "pt": "Modo demonstração: dados de contato fictícios. Nenhuma mensagem foi enviada; você pode copiar o resumo.",
+    "es": "Modo demostración: datos de contacto ficticios. No se envió ningún mensaje; puede copiar el resumen."
   },
   "toastSoon": {
     "fr": "Cette page sera bientôt disponible.",
-    "en": "This page will be available soon."
+    "en": "This page will be available soon.",
+    "pt": "Esta página estará disponível em breve.",
+    "es": "Esta página estará disponible pronto."
   },
   "soon": {
     "fr": "bientôt",
-    "en": "soon"
+    "en": "soon",
+    "pt": "em breve",
+    "es": "pronto"
   },
   "social": {
     "fr": "Réseaux sociaux",
-    "en": "Social media"
+    "en": "Social media",
+    "pt": "Redes sociais",
+    "es": "Redes sociales"
   },
   "followUs": {
     "fr": "Suivez-nous",
-    "en": "Follow us"
+    "en": "Follow us",
+    "pt": "Siga-nos",
+    "es": "Síganos"
   },
   "call": {
     "fr": "Appeler",
-    "en": "Call"
+    "en": "Call",
+    "pt": "Ligar",
+    "es": "Llamar"
   },
   "footerClub": {
     "fr": "Club Privilège",
-    "en": "Club Privilège"
+    "en": "Club Privilège",
+    "pt": "Clube Privilège",
+    "es": "Club Privilège"
   },
   "title.home": {
     "fr": "Pneu Privilège | Changement de pneus à domicile à Montréal",
-    "en": "Pneu Privilège | Mobile tire changes in Montréal"
+    "en": "Pneu Privilège | Mobile tire changes in Montréal",
+    "pt": "Pneu Privilège | Troca de pneus a domicílio em Montréal",
+    "es": "Pneu Privilège | Cambio de neumáticos a domicilio en Montréal"
   },
   "desc.home": {
     "fr": "Changement de pneus à domicile à Montréal. Calculez votre estimation en ligne; le prix total est confirmé avant le rendez-vous.",
-    "en": "Mobile tire changes in Montréal. Get an estimate online; we confirm the total before your appointment."
+    "en": "Mobile tire changes in Montréal. Get an estimate online; we confirm the total before your appointment.",
+    "pt": "Troca de pneus a domicílio em Montréal. Calcule a sua estimativa on-line; o preço total é confirmado antes do agendamento.",
+    "es": "Cambio de neumáticos a domicilio en Montréal. Calcule su estimación en línea; el precio total se confirma antes de la cita."
   },
   "title.services": {
     "fr": "Services",
-    "en": "Services"
+    "en": "Services",
+    "pt": "Serviços",
+    "es": "Servicios"
   },
   "desc.services": {
     "fr": "Changement sur roues, montage et équilibrage, réparation de crevaison et capteurs TPMS, à domicile.",
-    "en": "Tire swap on wheels, mounting and balancing, puncture repair and TPMS sensors, at your home."
+    "en": "Tire swap on wheels, mounting and balancing, puncture repair and TPMS sensors, at your home.",
+    "pt": "Troca nas rodas, montagem e balanceamento, reparo de furo e sensores TPMS, a domicílio.",
+    "es": "Cambio sobre llantas, montaje y balanceo, reparación de pinchazos y sensores TPMS, a domicilio."
   },
   "title.tarifs": {
     "fr": "Tarifs",
-    "en": "Prices"
+    "en": "Prices",
+    "pt": "Preços",
+    "es": "Tarifas"
   },
   "desc.tarifs": {
     "fr": "Tarifs par catégorie de véhicule, déplacement et rabais.",
-    "en": "Prices by vehicle category, travel fees and discounts."
+    "en": "Prices by vehicle category, travel fees and discounts.",
+    "pt": "Preços por categoria de veículo, deslocamento e descontos.",
+    "es": "Tarifas por categoría de vehículo, desplazamiento y descuentos."
   },
   "title.calculateur": {
     "fr": "Calculateur",
-    "en": "Calculator"
+    "en": "Calculator",
+    "pt": "Calculadora",
+    "es": "Calculadora"
   },
   "desc.calculateur": {
     "fr": "Calculez votre estimation et préparez votre demande de rendez-vous.",
-    "en": "Get your estimate and prepare your appointment request."
+    "en": "Get your estimate and prepare your appointment request.",
+    "pt": "Calcule a sua estimativa e prepare o seu pedido de agendamento.",
+    "es": "Calcule su estimación y prepare su solicitud de cita."
   },
   "title.club": {
     "fr": "Club Privilège",
-    "en": "Club Privilège"
+    "en": "Club Privilège",
+    "pt": "Clube Privilège",
+    "es": "Club Privilège"
   },
   "desc.club": {
     "fr": "Rappels de saison, priorité aux rendez-vous, fiche de services et rabais pour les clients réguliers.",
-    "en": "Seasonal reminders, priority booking, service record and discounts for regular customers."
+    "en": "Seasonal reminders, priority booking, service record and discounts for regular customers.",
+    "pt": "Lembretes de estação, prioridade nos agendamentos, ficha de serviços e descontos para clientes frequentes.",
+    "es": "Recordatorios de temporada, prioridad en las citas, ficha de servicios y descuentos para clientes habituales."
   },
   "title.conseils": {
     "fr": "Conseils d'entretien",
-    "en": "Maintenance tips"
+    "en": "Maintenance tips",
+    "pt": "Dicas de manutenção",
+    "es": "Consejos de mantenimiento"
   },
   "desc.conseils": {
     "fr": "Pneus d'hiver obligatoires, pression, équilibrage, usure et entreposage.",
-    "en": "Mandatory winter tires, pressure, balancing, wear and storage."
+    "en": "Mandatory winter tires, pressure, balancing, wear and storage.",
+    "pt": "Pneus de inverno obrigatórios, pressão, balanceamento, desgaste e armazenamento.",
+    "es": "Neumáticos de invierno obligatorios, presión, balanceo, desgaste y almacenamiento."
   },
   "title.faq": {
     "fr": "Questions fréquentes",
-    "en": "Common questions"
+    "en": "Common questions",
+    "pt": "Perguntas frequentes",
+    "es": "Preguntas frecuentes"
   },
   "desc.faq": {
     "fr": "Prix, déplacement, services, pneus d'hiver, rendez-vous et secteurs.",
-    "en": "Prices, travel, services, winter tires, appointments and areas."
+    "en": "Prices, travel, services, winter tires, appointments and areas.",
+    "pt": "Preço, deslocamento, serviços, pneus de inverno, agendamentos e regiões atendidas.",
+    "es": "Precio, desplazamiento, servicios, neumáticos de invierno, citas y zonas atendidas."
   },
   "title.contact": {
     "fr": "Contact",
-    "en": "Contact"
+    "en": "Contact",
+    "pt": "Contato",
+    "es": "Contacto"
   },
   "desc.contact": {
     "fr": "Téléphone, WhatsApp, courriel et réseaux sociaux.",
-    "en": "Phone, WhatsApp, email and social media."
+    "en": "Phone, WhatsApp, email and social media.",
+    "pt": "Telefone, WhatsApp, e-mail e redes sociais.",
+    "es": "Teléfono, WhatsApp, correo electrónico y redes sociales."
   },
   "home.services": {
     "fr": "Nos services",
-    "en": "Our services"
+    "en": "Our services",
+    "pt": "Nossos serviços",
+    "es": "Nuestros servicios"
   },
   "home.allServices": {
     "fr": "Voir tous les services",
-    "en": "See all services"
+    "en": "See all services",
+    "pt": "Ver todos os serviços",
+    "es": "Ver todos los servicios"
   },
   "home.how": {
     "fr": "Comment ça marche",
-    "en": "How it works"
+    "en": "How it works",
+    "pt": "Como funciona",
+    "es": "Cómo funciona"
   },
   "home.why": {
     "fr": "Pourquoi chez vous",
-    "en": "Why at home"
+    "en": "Why at home",
+    "pt": "Por que na sua casa",
+    "es": "Por qué en su casa"
   },
   "home.whyLead": {
     "fr": "Aller au garage coûte du temps et de l'essence, avant même le prix des pneus. Chez vous, ces coûts disparaissent.",
-    "en": "Going to a garage costs time and fuel before you even pay for the tires. At home, those costs disappear."
+    "en": "Going to a garage costs time and fuel before you even pay for the tires. At home, those costs disappear.",
+    "pt": "Ir à oficina custa tempo e gasolina, antes mesmo do preço dos pneus. Na sua casa, esses custos desaparecem.",
+    "es": "Ir al taller cuesta tiempo y gasolina, antes incluso del precio de los neumáticos. En su casa, esos costos desaparecen."
   },
   "home.whyMore": {
     "fr": "Calculer un aller-retour au garage",
-    "en": "Work out a garage round trip"
+    "en": "Work out a garage round trip",
+    "pt": "Calcular uma ida e volta à oficina",
+    "es": "Calcular un viaje de ida y vuelta al taller"
   },
   "home.calcTitle": {
     "fr": "Votre prix en une minute",
-    "en": "Your price in a minute"
+    "en": "Your price in a minute",
+    "pt": "Seu preço em um minuto",
+    "es": "Su precio en un minuto"
   },
   "home.calcLead": {
     "fr": "Ajoutez vos véhicules, choisissez les services et entrez votre adresse. Le prix se calcule seul; nous confirmons le total avant le rendez-vous.",
-    "en": "Add your vehicles, choose the services and enter your address. The price calculates itself; we confirm the total before the appointment."
+    "en": "Add your vehicles, choose the services and enter your address. The price calculates itself; we confirm the total before the appointment.",
+    "pt": "Adicione seus veículos, escolha os serviços e digite o seu endereço. O preço é calculado sozinho; confirmamos o total antes do agendamento.",
+    "es": "Agregue sus vehículos, elija los servicios e ingrese su dirección. El precio se calcula solo; confirmamos el total antes de la cita."
   },
   "home.promos": {
     "fr": "Promotions en cours",
-    "en": "Current promotions"
+    "en": "Current promotions",
+    "pt": "Promoções em andamento",
+    "es": "Promociones vigentes"
   },
   "home.promosAll": {
     "fr": "Voir tous les rabais",
-    "en": "See all discounts"
+    "en": "See all discounts",
+    "pt": "Ver todos os descontos",
+    "es": "Ver todos los descuentos"
   },
   "home.faq": {
     "fr": "Questions fréquentes",
-    "en": "Common questions"
+    "en": "Common questions",
+    "pt": "Perguntas frequentes",
+    "es": "Preguntas frecuentes"
   },
   "home.faqAll": {
     "fr": "Toutes les questions",
-    "en": "All questions"
+    "en": "All questions",
+    "pt": "Todas as perguntas",
+    "es": "Todas las preguntas"
   },
   "home.finalTitle": {
     "fr": "Prêt à faire changer vos pneus chez vous ?",
-    "en": "Ready to have your tires changed at home?"
+    "en": "Ready to have your tires changed at home?",
+    "pt": "Pronto para trocar seus pneus em casa?",
+    "es": "¿Listo para cambiar sus neumáticos en casa?"
   },
   "home.finalLead": {
     "fr": "Calculez votre estimation, envoyez votre demande. Nous confirmons l'heure et le prix total.",
-    "en": "Get your estimate and send your request. We confirm the time and the total price."
+    "en": "Get your estimate and send your request. We confirm the time and the total price.",
+    "pt": "Calcule a sua estimativa e envie o seu pedido. Confirmamos o horário e o preço total.",
+    "es": "Calcule su estimación y envíe su solicitud. Confirmamos la hora y el precio total."
   },
   "home.clubTitle": {
     "fr": "Club Privilège",
-    "en": "Club Privilège"
+    "en": "Club Privilège",
+    "pt": "Clube Privilège",
+    "es": "Club Privilège"
   },
   "home.clubLead": {
     "fr": "Rappels de saison, priorité aux rendez-vous et fiche de vos services, gratuitement pour nos clients réguliers.",
-    "en": "Seasonal reminders, priority booking and a record of your services, free for our regular customers."
+    "en": "Seasonal reminders, priority booking and a record of your services, free for our regular customers.",
+    "pt": "Lembretes de estação, prioridade nos agendamentos e ficha dos seus serviços, gratuitamente para os nossos clientes frequentes.",
+    "es": "Recordatorios de temporada, prioridad en las citas y ficha de sus servicios, gratis para nuestros clientes habituales."
   },
   "home.clubCta": {
     "fr": "Découvrir le Club",
-    "en": "Discover the Club"
+    "en": "Discover the Club",
+    "pt": "Conhecer o Clube",
+    "es": "Conocer el Club"
   },
   "car.label": {
     "fr": "Services et offres",
-    "en": "Services and offers"
+    "en": "Services and offers",
+    "pt": "Serviços e ofertas",
+    "es": "Servicios y ofertas"
   },
   "car.prev": {
     "fr": "Service précédent",
-    "en": "Previous service"
+    "en": "Previous service",
+    "pt": "Serviço anterior",
+    "es": "Servicio anterior"
   },
   "car.next": {
     "fr": "Service suivant",
-    "en": "Next service"
+    "en": "Next service",
+    "pt": "Próximo serviço",
+    "es": "Servicio siguiente"
   },
   "car.dots": {
     "fr": "Choisir un service",
-    "en": "Choose a service"
+    "en": "Choose a service",
+    "pt": "Escolher um serviço",
+    "es": "Elegir un servicio"
   },
   "car.goto": {
     "fr": "Aller au service {n}",
-    "en": "Go to service {n}"
+    "en": "Go to service {n}",
+    "pt": "Ir ao serviço {n}",
+    "es": "Ir al servicio {n}"
   },
   "car.details": {
     "fr": "Voir les détails",
-    "en": "See details"
+    "en": "See details",
+    "pt": "Ver detalhes",
+    "es": "Ver detalles"
   },
   "car.calc": {
     "fr": "Calculer ce service",
-    "en": "Estimate this service"
+    "en": "Estimate this service",
+    "pt": "Calcular este serviço",
+    "es": "Calcular este servicio"
   },
   "car.slide": {
     "fr": "Service {n} sur {total}",
-    "en": "Service {n} of {total}"
+    "en": "Service {n} of {total}",
+    "pt": "Serviço {n} de {total}",
+    "es": "Servicio {n} de {total}"
   },
   "prices.title": {
     "fr": "Tarifs",
-    "en": "Prices"
+    "en": "Prices",
+    "pt": "Preços",
+    "es": "Tarifas"
   },
   "travel.title": {
     "fr": "Déplacement",
-    "en": "Travel"
+    "en": "Travel",
+    "pt": "Deslocamento",
+    "es": "Desplazamiento"
   },
   "travel.formula": {
     "fr": "<b>10 $</b> + <b>1,50 $</b> du km",
-    "en": "<b>$10</b> + <b>$1.50</b> per km"
+    "en": "<b>$10</b> + <b>$1.50</b> per km",
+    "pt": "<b>$10</b> + <b>$1,50</b> por km",
+    "es": "<b>$10</b> + <b>$1.50</b> por km"
   },
   "travel.sub": {
     "fr": "Calculé entre nous et votre adresse, une seule fois par adresse, peu importe le nombre de véhicules. Vous évitez le trajet aller-retour au garage et l'attente sur place.",
-    "en": "Measured between us and your address, once per address, no matter how many vehicles. You skip the round trip to the garage and the wait there."
+    "en": "Measured between us and your address, once per address, no matter how many vehicles. You skip the round trip to the garage and the wait there.",
+    "pt": "Calculado entre nós e o seu endereço, uma única vez por endereço, não importa quantos veículos. Você evita a ida e volta à oficina e a espera no local.",
+    "es": "Calculado entre nosotros y su dirección, una sola vez por dirección, sin importar cuántos vehículos. Evita el viaje de ida y vuelta al taller y la espera en el lugar."
   },
   "travel.th1": {
     "fr": "Distance",
-    "en": "Distance"
+    "en": "Distance",
+    "pt": "Distância",
+    "es": "Distancia"
   },
   "travel.th2": {
     "fr": "Déplacement",
-    "en": "Travel"
+    "en": "Travel",
+    "pt": "Deslocamento",
+    "es": "Desplazamiento"
   },
   "travel.th3": {
     "fr": "Auto, total",
-    "en": "Car, total"
+    "en": "Car, total",
+    "pt": "Carro, total",
+    "es": "Auto, total"
   },
   "travel.note": {
     "fr": "Auto, changement de pneus seulement, taxes en sus si applicables.",
-    "en": "Car, tire change only, plus taxes if applicable."
+    "en": "Car, tire change only, plus taxes if applicable.",
+    "pt": "Carro, somente troca de pneus, impostos não inclusos, se aplicáveis.",
+    "es": "Auto, solo cambio de neumáticos, impuestos no incluidos si corresponden."
   },
   "disc.title": {
     "fr": "Rabais",
-    "en": "Discounts"
+    "en": "Discounts",
+    "pt": "Descontos",
+    "es": "Descuentos"
   },
   "prices.colCar": {
     "fr": "Auto",
-    "en": "Car"
+    "en": "Car",
+    "pt": "Carro",
+    "es": "Auto"
   },
   "prices.colSuv": {
     "fr": "VUS / fourgon.",
-    "en": "SUV / van"
+    "en": "SUV / van",
+    "pt": "SUV / van",
+    "es": "SUV / van"
   },
   "prices.colTruck": {
     "fr": "Camionnette",
-    "en": "Pickup"
+    "en": "Pickup",
+    "pt": "Picape",
+    "es": "Camioneta"
   },
   "prices.cta": {
     "fr": "Calculer mon prix",
-    "en": "Get my estimate"
+    "en": "Get my estimate",
+    "pt": "Calcular meu preço",
+    "es": "Calcular mi precio"
   },
   "sim.title": {
     "fr": "Combien coûte un aller-retour au garage ?",
-    "en": "What does a trip to the garage cost?"
+    "en": "What does a trip to the garage cost?",
+    "pt": "Quanto custa uma ida e volta à oficina?",
+    "es": "¿Cuánto cuesta un viaje de ida y vuelta al taller?"
   },
   "sim.km": {
     "fr": "Distance aller-retour (km)",
-    "en": "Round-trip distance (km)"
+    "en": "Round-trip distance (km)",
+    "pt": "Distância de ida e volta (km)",
+    "es": "Distancia de ida y vuelta (km)"
   },
   "sim.min": {
     "fr": "Temps total perdu (min)",
-    "en": "Total time lost (min)"
+    "en": "Total time lost (min)",
+    "pt": "Tempo total perdido (min)",
+    "es": "Tiempo total perdido (min)"
   },
   "sim.hour": {
     "fr": "Valeur de votre heure ($)",
-    "en": "Value of your hour ($)"
+    "en": "Value of your hour ($)",
+    "pt": "Valor da sua hora ($)",
+    "es": "Valor de su hora ($)"
   },
   "sim.fuel": {
     "fr": "Essence et usure",
-    "en": "Fuel and wear"
+    "en": "Fuel and wear",
+    "pt": "Gasolina e desgaste",
+    "es": "Gasolina y desgaste"
   },
   "sim.time": {
     "fr": "Temps",
-    "en": "Time"
+    "en": "Time",
+    "pt": "Tempo",
+    "es": "Tiempo"
   },
   "sim.total": {
     "fr": "Total",
-    "en": "Total"
+    "en": "Total",
+    "pt": "Total",
+    "es": "Total"
   },
   "sim.note": {
     "fr": "Estimation à titre indicatif: essence calculée à 0,15 $/km; modifiez les chiffres selon votre situation. Ce coût s'ajoute au prix du service en garage.",
-    "en": "Indicative estimate: fuel at $0.15/km; change the numbers to fit your situation. This cost is on top of the garage's service price."
+    "en": "Indicative estimate: fuel at $0.15/km; change the numbers to fit your situation. This cost is on top of the garage's service price.",
+    "pt": "Estimativa apenas indicativa: gasolina calculada a $0,15/km; altere os números conforme a sua situação. Esse custo se soma ao preço do serviço na oficina.",
+    "es": "Estimación solo indicativa: gasolina calculada a $0.15/km; modifique las cifras según su situación. Este costo se suma al precio del servicio en el taller."
   },
   "faq.search": {
     "fr": "Rechercher une question",
-    "en": "Search a question"
+    "en": "Search a question",
+    "pt": "Pesquisar uma pergunta",
+    "es": "Buscar una pregunta"
   },
   "faq.noResult": {
     "fr": "Aucune question ne correspond. Essayez un autre mot ou contactez-nous.",
-    "en": "No question matches. Try another word or contact us."
+    "en": "No question matches. Try another word or contact us.",
+    "pt": "Nenhuma pergunta corresponde. Tente outra palavra ou fale conosco.",
+    "es": "Ninguna pregunta coincide. Pruebe con otra palabra o contáctenos."
   },
   "faq.count": {
     "fr": "{n} questions",
-    "en": "{n} questions"
+    "en": "{n} questions",
+    "pt": "{n} perguntas",
+    "es": "{n} preguntas"
   },
   "contact.whatsapp": {
     "fr": "WhatsApp",
-    "en": "WhatsApp"
+    "en": "WhatsApp",
+    "pt": "WhatsApp",
+    "es": "WhatsApp"
   },
   "contact.phone": {
     "fr": "Téléphone",
-    "en": "Phone"
+    "en": "Phone",
+    "pt": "Telefone",
+    "es": "Teléfono"
   },
   "contact.email": {
     "fr": "Courriel",
-    "en": "Email"
+    "en": "Email",
+    "pt": "E-mail",
+    "es": "Correo electrónico"
   },
   "calc.title": {
     "fr": "Calculateur et demande de rendez-vous",
-    "en": "Calculator and appointment request"
+    "en": "Calculator and appointment request",
+    "pt": "Calculadora e pedido de agendamento",
+    "es": "Calculadora y solicitud de cita"
   },
   "calc.sub": {
     "fr": "Ajoutez vos véhicules et choisissez les services de chacun. Le prix se calcule seul. C'est une estimation : nous confirmons le prix exact avec votre adresse avant le rendez-vous.",
-    "en": "Add your vehicles and choose each one's services. The price is calculated for you. It is an estimate: we confirm the exact price with your address before the appointment."
+    "en": "Add your vehicles and choose each one's services. The price is calculated for you. It is an estimate: we confirm the exact price with your address before the appointment.",
+    "pt": "Adicione seus veículos e escolha os serviços de cada um. O preço é calculado sozinho. É uma estimativa: confirmamos o preço exato com o seu endereço antes do agendamento.",
+    "es": "Agregue sus vehículos y elija los servicios de cada uno. El precio se calcula solo. Es una estimación: confirmamos el precio exacto con su dirección antes de la cita."
   },
   "calc.step1": {
     "fr": "Véhicules et services",
-    "en": "Vehicles and services"
+    "en": "Vehicles and services",
+    "pt": "Veículos e serviços",
+    "es": "Vehículos y servicios"
   },
   "calc.step2": {
     "fr": "Adresse et déplacement",
-    "en": "Address and travel"
+    "en": "Address and travel",
+    "pt": "Endereço e deslocamento",
+    "es": "Dirección y desplazamiento"
   },
   "calc.step3": {
     "fr": "Code promo ou carte-cadeau",
-    "en": "Promo code or gift card"
+    "en": "Promo code or gift card",
+    "pt": "Código promocional ou cartão-presente",
+    "es": "Código promocional o tarjeta de regalo"
   },
   "calc.step4": {
     "fr": "Revue et demande",
-    "en": "Review and request"
+    "en": "Review and request",
+    "pt": "Revisão e pedido",
+    "es": "Revisión y solicitud"
   },
   "calc.addr": {
     "fr": "Adresse complète (numéro, rue, ville)",
-    "en": "Full address (number, street, city)"
+    "en": "Full address (number, street, city)",
+    "pt": "Endereço completo (número, rua, cidade)",
+    "es": "Dirección completa (número, calle, ciudad)"
   },
   "calc.post": {
     "fr": "Code postal",
-    "en": "Postal code"
+    "en": "Postal code",
+    "pt": "Código postal",
+    "es": "Código postal"
   },
   "calc.distGo": {
     "fr": "Calculer la distance",
-    "en": "Calculate the distance"
+    "en": "Calculate the distance",
+    "pt": "Calcular a distância",
+    "es": "Calcular la distancia"
   },
   "calc.distGps": {
     "fr": "Utiliser ma position actuelle",
-    "en": "Use my current location"
+    "en": "Use my current location",
+    "pt": "Usar a minha localização atual",
+    "es": "Usar mi ubicación actual"
   },
   "calc.addrOk": {
     "fr": "Oui, c'est la bonne adresse",
-    "en": "Yes, this is the right address"
+    "en": "Yes, this is the right address",
+    "pt": "Sim, é o endereço correto",
+    "es": "Sí, es la dirección correcta"
   },
   "calc.addrFix": {
     "fr": "Corriger l'adresse",
-    "en": "Correct the address"
+    "en": "Correct the address",
+    "pt": "Corrigir o endereço",
+    "es": "Corregir la dirección"
   },
   "calc.distHint": {
     "fr": "Distance en ligne droite jusqu'à votre adresse, plus 20 % pour les courbes. Pour trouver l'adresse, elle est envoyée à OpenStreetMap (Nominatim) seulement quand vous la validez ou cliquez; ce site ne l'enregistre pas. « Utiliser ma position actuelle » lit votre position une seule fois, avec votre permission, sans suivi; la distance se calcule dans votre navigateur et seule l'adresse affichée est retrouvée via OpenStreetMap. Un lien vers l'adresse repérée est ajouté à votre message WhatsApp.",
-    "en": "Straight-line distance to your address, plus 20% for the curves. To find the address, it is sent to OpenStreetMap (Nominatim) only when you confirm it or click; this site does not store it. \"Use my current location\" reads your position once, with your permission, with no tracking; the distance is calculated in your browser and only the displayed address is looked up via OpenStreetMap. A link to the located address is added to your WhatsApp message."
+    "en": "Straight-line distance to your address, plus 20% for the curves. To find the address, it is sent to OpenStreetMap (Nominatim) only when you confirm it or click; this site does not store it. \"Use my current location\" reads your position once, with your permission, with no tracking; the distance is calculated in your browser and only the displayed address is looked up via OpenStreetMap. A link to the located address is added to your WhatsApp message.",
+    "pt": "Distância em linha reta até o seu endereço, mais 20 % para as curvas. Para localizar o endereço, ele é enviado ao OpenStreetMap (Nominatim) somente quando você o valida ou clica; este site não o registra. « Usar a minha localização atual » lê a sua posição uma única vez, com a sua permissão, sem rastreamento; a distância é calculada no seu navegador e apenas o endereço exibido é obtido via OpenStreetMap. Um link para o endereço localizado é adicionado à sua mensagem de WhatsApp.",
+    "es": "Distancia en línea recta hasta su dirección, más 20 % por las curvas. Para localizar la dirección, esta se envía a OpenStreetMap (Nominatim) solo cuando usted la valida o hace clic; este sitio no la registra. « Usar mi ubicación actual » lee su posición una sola vez, con su permiso, sin seguimiento; la distancia se calcula en su navegador y solo la dirección mostrada se obtiene mediante OpenStreetMap. Se agrega un enlace a la dirección localizada en su mensaje de WhatsApp."
   },
   "calc.kmLabel": {
     "fr": "Distance de déplacement",
-    "en": "Travel distance"
+    "en": "Travel distance",
+    "pt": "Distância de deslocamento",
+    "es": "Distancia de desplazamiento"
   },
   "calc.kmUnit": {
     "fr": "km",
-    "en": "km"
+    "en": "km",
+    "pt": "km",
+    "es": "km"
   },
   "calc.kmHint": {
     "fr": "Vous pouvez aussi ajuster la distance à la main. Tous les véhicules sont à la même adresse: un seul déplacement. Pour une autre adresse, faites une demande séparée.",
-    "en": "You can also adjust the distance by hand. All vehicles are at the same address: one travel fee only. For another address, send a separate request."
+    "en": "You can also adjust the distance by hand. All vehicles are at the same address: one travel fee only. For another address, send a separate request.",
+    "pt": "Você também pode ajustar a distância manualmente. Todos os veículos estão no mesmo endereço: um único deslocamento. Para outro endereço, faça um pedido separado.",
+    "es": "También puede ajustar la distancia a mano. Todos los vehículos están en la misma dirección: un solo desplazamiento. Para otra dirección, haga una solicitud aparte."
   },
   "calc.cpnTitle": {
     "fr": "Code promo ou carte-cadeau",
-    "en": "Promo code or gift card"
+    "en": "Promo code or gift card",
+    "pt": "Código promocional ou cartão-presente",
+    "es": "Código promocional o tarjeta de regalo"
   },
   "calc.cpnLabel": {
     "fr": "Votre code (facultatif)",
-    "en": "Your code (optional)"
+    "en": "Your code (optional)",
+    "pt": "Seu código (opcional)",
+    "es": "Su código (opcional)"
   },
   "calc.cpnApply": {
     "fr": "Appliquer",
-    "en": "Apply"
+    "en": "Apply",
+    "pt": "Aplicar",
+    "es": "Aplicar"
   },
   "calc.cpnRemove": {
     "fr": "Retirer",
-    "en": "Remove"
+    "en": "Remove",
+    "pt": "Remover",
+    "es": "Quitar"
   },
   "calc.cpnHint": {
     "fr": "Nouveau client? Essayez BIENVENUE10. Programme de recommandation: voir « Rabais ».",
-    "en": "New customer? Try BIENVENUE10. Referral program: see “Discounts”."
+    "en": "New customer? Try BIENVENUE10. Referral program: see “Discounts”.",
+    "pt": "Cliente novo? Experimente BIENVENUE10. Programa de indicação: veja « Descontos ».",
+    "es": "¿Cliente nuevo? Pruebe BIENVENUE10. Programa de recomendación: vea « Descuentos »."
   },
   "calc.ticket": {
     "fr": "Estimation",
-    "en": "Estimate"
+    "en": "Estimate",
+    "pt": "Estimativa",
+    "es": "Estimación"
   },
   "calc.ticketNote": {
     "fr": "Un seul déplacement, même avec plusieurs véhicules. Estimation non contractuelle, taxes en sus si applicables.",
-    "en": "One travel fee only, even with several vehicles. Estimate only, plus taxes if applicable."
+    "en": "One travel fee only, even with several vehicles. Estimate only, plus taxes if applicable.",
+    "pt": "Um único deslocamento, mesmo com vários veículos. Estimativa não contratual, impostos não inclusos, se aplicáveis.",
+    "es": "Un solo desplazamiento, aunque haya varios vehículos. Estimación no contractual, impuestos no incluidos si corresponden."
   },
   "calc.reqTitle": {
     "fr": "Votre demande de rendez-vous",
-    "en": "Your appointment request"
+    "en": "Your appointment request",
+    "pt": "Seu pedido de agendamento",
+    "es": "Su solicitud de cita"
   },
   "calc.reqNote": {
     "fr": "Votre estimation est jointe automatiquement. Le formulaire prépare un message à envoyer dans WhatsApp. Rien n'est enregistré sur ce site. Nous confirmons l'heure et le prix total par message.",
-    "en": "Your estimate is attached automatically. The form prepares a message to send in WhatsApp. Nothing is stored on this site. We confirm the time and total price by message."
+    "en": "Your estimate is attached automatically. The form prepares a message to send in WhatsApp. Nothing is stored on this site. We confirm the time and total price by message.",
+    "pt": "A sua estimativa é anexada automaticamente. O formulário prepara uma mensagem para enviar pelo WhatsApp. Nada é registrado neste site. Confirmamos o horário e o preço total por mensagem.",
+    "es": "Su estimación se adjunta automáticamente. El formulario prepara un mensaje para enviar por WhatsApp. Nada se registra en este sitio. Confirmamos la hora y el precio total por mensaje."
   },
   "calc.name": {
     "fr": "Votre nom",
-    "en": "Your name"
+    "en": "Your name",
+    "pt": "Seu nome",
+    "es": "Su nombre"
   },
   "calc.date": {
     "fr": "Date souhaitée",
-    "en": "Preferred date"
+    "en": "Preferred date",
+    "pt": "Data desejada",
+    "es": "Fecha deseada"
   },
   "calc.time": {
     "fr": "Moment de la journée",
-    "en": "Time of day"
+    "en": "Time of day",
+    "pt": "Período do dia",
+    "es": "Momento del día"
   },
   "calc.refTitle": {
     "fr": "Recommandé par un ami? (facultatif)",
-    "en": "Referred by a friend? (optional)"
+    "en": "Referred by a friend? (optional)",
+    "pt": "Indicado por um amigo? (opcional)",
+    "es": "¿Recomendado por un amigo? (opcional)"
   },
   "calc.refName": {
     "fr": "Nom de la personne",
-    "en": "Person's name"
+    "en": "Person's name",
+    "pt": "Nome da pessoa",
+    "es": "Nombre de la persona"
   },
   "calc.refPhone": {
     "fr": "Téléphone de la personne",
-    "en": "Person's phone"
+    "en": "Person's phone",
+    "pt": "Telefone da pessoa",
+    "es": "Teléfono de la persona"
   },
   "calc.refNote": {
     "fr": "Indiquez-le seulement avec l'accord de cette personne. Il sert à lui attribuer son rabais de recommandation; rien n'est enregistré sur ce site.",
-    "en": "Enter it only with this person's consent. It is used to credit their referral discount; nothing is stored on this site."
+    "en": "Enter it only with this person's consent. It is used to credit their referral discount; nothing is stored on this site.",
+    "pt": "Informe somente com a autorização dessa pessoa. Serve para atribuir a ela o desconto de indicação; nada é registrado neste site.",
+    "es": "Indíquelo solo con la autorización de esa persona. Sirve para otorgarle su descuento por recomendación; nada se registra en este sitio."
   },
   "calc.notes": {
     "fr": "Remarques (facultatif)",
-    "en": "Notes (optional)"
+    "en": "Notes (optional)",
+    "pt": "Observações (opcional)",
+    "es": "Observaciones (opcional)"
   },
   "calc.dateNote": {
     "fr": "Rendez-vous du lundi au samedi, de 7 h à 19 h, sur confirmation. Fermé le dimanche.",
-    "en": "Appointments Monday to Saturday, 7 a.m. to 7 p.m., subject to confirmation. Closed on Sundays."
+    "en": "Appointments Monday to Saturday, 7 a.m. to 7 p.m., subject to confirmation. Closed on Sundays.",
+    "pt": "Agendamentos de segunda a sábado, das 7 h às 19 h, sob confirmação. Fechado aos domingos.",
+    "es": "Citas de lunes a sábado, de 7 h a 19 h, sujetas a confirmación. Cerrado los domingos."
   },
   "calc.sendWa": {
     "fr": "Demander un rendez-vous (WhatsApp)",
-    "en": "Request an appointment (WhatsApp)"
+    "en": "Request an appointment (WhatsApp)",
+    "pt": "Solicitar agendamento (WhatsApp)",
+    "es": "Solicitar una cita (WhatsApp)"
   },
   "calc.sendMail": {
     "fr": "Ou par courriel",
-    "en": "Or by email"
+    "en": "Or by email",
+    "pt": "Ou por e-mail",
+    "es": "O por correo electrónico"
   },
   "calc.copy": {
     "fr": "Copier le résumé",
-    "en": "Copy summary"
+    "en": "Copy summary",
+    "pt": "Copiar o resumo",
+    "es": "Copiar el resumen"
   },
   "calc.bar": {
     "fr": "Estimation",
-    "en": "Estimate"
+    "en": "Estimate",
+    "pt": "Estimativa",
+    "es": "Estimación"
   },
   "calc.errName": {
     "fr": "Indiquez votre nom.",
-    "en": "Enter your name."
+    "en": "Enter your name.",
+    "pt": "Informe o seu nome.",
+    "es": "Indique su nombre."
   },
   "calc.errAddr": {
     "fr": "Indiquez l'adresse du rendez-vous.",
-    "en": "Enter the appointment address."
+    "en": "Enter the appointment address.",
+    "pt": "Informe o endereço do atendimento.",
+    "es": "Indique la dirección de la cita."
   },
   "calc.preselected": {
     "fr": "Service présélectionné depuis la page précédente.",
-    "en": "Service preselected from the previous page."
+    "en": "Service preselected from the previous page.",
+    "pt": "Serviço pré-selecionado a partir da página anterior.",
+    "es": "Servicio preseleccionado desde la página anterior."
   },
   "club.title": {
     "fr": "Club Privilège",
-    "en": "Club Privilège"
+    "en": "Club Privilège",
+    "pt": "Clube Privilège",
+    "es": "Club Privilège"
   },
   "club.join": {
     "fr": "Rejoindre le Club Privilège",
-    "en": "Join Club Privilège"
+    "en": "Join Club Privilège",
+    "pt": "Entrar no Clube Privilège",
+    "es": "Unirse al Club Privilège"
   },
   "club.name": {
     "fr": "Votre nom",
-    "en": "Your name"
+    "en": "Your name",
+    "pt": "Seu nome",
+    "es": "Su nombre"
   },
   "club.phone": {
     "fr": "Téléphone (WhatsApp)",
-    "en": "Phone (WhatsApp)"
+    "en": "Phone (WhatsApp)",
+    "pt": "Telefone (WhatsApp)",
+    "es": "Teléfono (WhatsApp)"
   },
   "club.veh": {
     "fr": "Véhicule (marque, modèle, année)",
-    "en": "Vehicle (make, model, year)"
+    "en": "Vehicle (make, model, year)",
+    "pt": "Veículo (marca, modelo, ano)",
+    "es": "Vehículo (marca, modelo, año)"
   },
   "club.size": {
     "fr": "Dimension des pneus (facultatif)",
-    "en": "Tire size (optional)"
+    "en": "Tire size (optional)",
+    "pt": "Medida dos pneus (opcional)",
+    "es": "Medida de los neumáticos (opcional)"
   },
   "club.consent": {
     "fr": "J'accepte que Pneu Privilège conserve ces renseignements pour tenir ma fiche de services.",
-    "en": "I agree that Pneu Privilège keeps this information to maintain my service record."
+    "en": "I agree that Pneu Privilège keeps this information to maintain my service record.",
+    "pt": "Aceito que a Pneu Privilège guarde essas informações para manter a minha ficha de serviços.",
+    "es": "Acepto que Pneu Privilège conserve esta información para mantener mi ficha de servicios."
   },
   "club.reminders": {
     "fr": "J'autorise des rappels de printemps et d'automne par WhatsApp. Je peux retirer cette autorisation en tout temps.",
-    "en": "I allow spring and fall reminders on WhatsApp. I can withdraw this permission at any time."
+    "en": "I allow spring and fall reminders on WhatsApp. I can withdraw this permission at any time.",
+    "pt": "Autorizo lembretes de primavera e de outono por WhatsApp. Posso retirar essa autorização a qualquer momento.",
+    "es": "Autorizo recordatorios de primavera y de otoño por WhatsApp. Puedo retirar esta autorización en cualquier momento."
   },
   "club.fine": {
     "fr": "Rien n'est enregistré sur ce site: le formulaire prépare un message à envoyer dans WhatsApp. Votre fiche est tenue par Pneu Privilège, pas par le site. Pour la consulter, la corriger ou la supprimer, écrivez-nous.",
-    "en": "Nothing is stored on this site: the form prepares a message to send on WhatsApp. Your record is kept by Pneu Privilège, not by the site. To view, correct or delete it, write to us."
+    "en": "Nothing is stored on this site: the form prepares a message to send on WhatsApp. Your record is kept by Pneu Privilège, not by the site. To view, correct or delete it, write to us.",
+    "pt": "Nada é registrado neste site: o formulário prepara uma mensagem para enviar pelo WhatsApp. A sua ficha é mantida pela Pneu Privilège, não pelo site. Para consultá-la, corrigi-la ou excluí-la, escreva-nos.",
+    "es": "Nada se registra en este sitio: el formulario prepara un mensaje para enviar por WhatsApp. Su ficha la mantiene Pneu Privilège, no el sitio. Para consultarla, corregirla o eliminarla, escríbanos."
   },
   "club.send": {
     "fr": "M'inscrire par WhatsApp",
-    "en": "Join on WhatsApp"
+    "en": "Join on WhatsApp",
+    "pt": "Inscrever-me pelo WhatsApp",
+    "es": "Inscribirme por WhatsApp"
   },
   "club.copy": {
     "fr": "Copier le message",
-    "en": "Copy message"
+    "en": "Copy message",
+    "pt": "Copiar a mensagem",
+    "es": "Copiar el mensaje"
   },
   "club.demoNote": {
     "fr": "Mode démonstration: le numéro WhatsApp est fictif, aucun message n'est envoyé.",
-    "en": "Demo mode: the WhatsApp number is fictitious, no message is sent."
+    "en": "Demo mode: the WhatsApp number is fictitious, no message is sent.",
+    "pt": "Modo demonstração: o número de WhatsApp é fictício, nenhuma mensagem é enviada.",
+    "es": "Modo demostración: el número de WhatsApp es ficticio, no se envía ningún mensaje."
   },
   "notfound.title": {
     "fr": "Page introuvable",
-    "en": "Page not found"
+    "en": "Page not found",
+    "pt": "Página não encontrada",
+    "es": "Página no encontrada"
   },
   "notfound.body": {
     "fr": "Cette page n'existe pas ou a changé d'adresse.",
-    "en": "This page does not exist or has moved."
+    "en": "This page does not exist or has moved.",
+    "pt": "Esta página não existe ou mudou de endereço.",
+    "es": "Esta página no existe o cambió de dirección."
   },
   "footer.legal": {
     "fr": "Pneu Privilège",
-    "en": "Pneu Privilège"
+    "en": "Pneu Privilège",
+    "pt": "Pneu Privilège",
+    "es": "Pneu Privilège"
   },
   "tips.group1": {
     "fr": "Entretien au quotidien",
-    "en": "Everyday care"
+    "en": "Everyday care",
+    "pt": "Manutenção no dia a dia",
+    "es": "Mantenimiento diario"
   },
   "tips.group2": {
     "fr": "Entreposage et âge des pneus",
-    "en": "Storage and tire age"
+    "en": "Storage and tire age",
+    "pt": "Armazenamento e idade dos pneus",
+    "es": "Almacenamiento y edad de los neumáticos"
   },
   "tips.group0": {
     "fr": "Hiver, été et la loi",
-    "en": "Winter, summer and the law"
+    "en": "Winter, summer and the law",
+    "pt": "Inverno, verão e a lei",
+    "es": "Invierno, verano y la ley"
   },
   "tips.intro": {
     "fr": "Quelques gestes simples pour des pneus plus sûrs et plus durables.",
-    "en": "A few simple habits for safer, longer-lasting tires."
+    "en": "A few simple habits for safer, longer-lasting tires.",
+    "pt": "Alguns gestos simples para pneus mais seguros e duráveis.",
+    "es": "Algunos gestos simples para neumáticos más seguros y duraderos."
   },
   "services.title": {
     "fr": "Nos services",
-    "en": "Our services"
+    "en": "Our services",
+    "pt": "Nossos serviços",
+    "es": "Nuestros servicios"
   },
   "services.detailPrices": {
     "fr": "Tarifs de ce service",
-    "en": "Prices for this service"
+    "en": "Prices for this service",
+    "pt": "Preços deste serviço",
+    "es": "Tarifas de este servicio"
   },
   "services.group.swap": {
     "fr": "Changement de pneus",
-    "en": "Tire change"
+    "en": "Tire change",
+    "pt": "Troca de pneus",
+    "es": "Cambio de neumáticos"
   },
   "services.group.mount": {
     "fr": "Montage de pneus neufs",
-    "en": "Mounting new tires"
+    "en": "Mounting new tires",
+    "pt": "Montagem de pneus novos",
+    "es": "Montaje de neumáticos nuevos"
   },
   "services.group.repair": {
     "fr": "Réparation de crevaison",
-    "en": "Puncture repair"
+    "en": "Puncture repair",
+    "pt": "Reparo de furo",
+    "es": "Reparación de pinchazos"
   },
   "services.group.tpms": {
     "fr": "Capteurs TPMS",
-    "en": "TPMS sensors"
+    "en": "TPMS sensors",
+    "pt": "Sensores TPMS",
+    "es": "Sensores TPMS"
   },
   "services.calc": {
     "fr": "Calculer ce service",
-    "en": "Estimate this service"
+    "en": "Estimate this service",
+    "pt": "Calcular este serviço",
+    "es": "Calcular este servicio"
   },
   "services.seePrices": {
     "fr": "Voir tous les tarifs",
-    "en": "See all prices"
+    "en": "See all prices",
+    "pt": "Ver todos os preços",
+    "es": "Ver todas las tarifas"
   },
   "services.repairLabel": {
     "fr": "Réparation et valves",
-    "en": "Repair and valves"
+    "en": "Repair and valves",
+    "pt": "Reparo e válvulas",
+    "es": "Reparación y válvulas"
   },
   "services.tpmsLabel": {
     "fr": "Capteurs TPMS",
-    "en": "TPMS sensors"
+    "en": "TPMS sensors",
+    "pt": "Sensores TPMS",
+    "es": "Sensores TPMS"
   },
   "contact.hours": {
     "fr": "Heures et zone",
-    "en": "Hours and area"
+    "en": "Hours and area",
+    "pt": "Horário e área",
+    "es": "Horario y zona"
   },
   "contact.follow": {
     "fr": "Suivez-nous",
-    "en": "Follow us"
+    "en": "Follow us",
+    "pt": "Siga-nos",
+    "es": "Síganos"
   },
   "club.perks": {
     "fr": "Avantages du Club",
-    "en": "Club benefits"
+    "en": "Club benefits",
+    "pt": "Vantagens do Clube",
+    "es": "Ventajas del Club"
   },
   "club.demoLabel": {
     "fr": "Démonstration",
-    "en": "Demonstration"
+    "en": "Demonstration",
+    "pt": "Demonstração",
+    "es": "Demostración"
   },
   "prices.travelCta": {
     "fr": "Calculer mon déplacement",
-    "en": "Estimate my travel"
+    "en": "Estimate my travel",
+    "pt": "Calcular o meu deslocamento",
+    "es": "Calcular mi desplazamiento"
   },
   "hero.video.pause": {
     "fr": "Mettre la vidéo en pause",
-    "en": "Pause background video"
+    "en": "Pause background video",
+    "pt": "Pausar o vídeo",
+    "es": "Pausar el video"
   },
   "hero.video.play": {
     "fr": "Lire la vidéo",
-    "en": "Play background video"
+    "en": "Play background video",
+    "pt": "Reproduzir o vídeo",
+    "es": "Reproducir el video"
   },
   "promo.title": {
     "fr": "Bienvenue chez Pneu Privilège !",
-    "en": "Welcome to Pneu Privilège!"
+    "en": "Welcome to Pneu Privilège!",
+    "pt": "Bem-vindo à Pneu Privilège!",
+    "es": "¡Bienvenido a Pneu Privilège!"
   },
   "promo.text": {
     "fr": "Profitez de 10 % de rabais sur votre premier service à domicile.",
-    "en": "Enjoy 10% off your first at-home service."
+    "en": "Enjoy 10% off your first at-home service.",
+    "pt": "Aproveite 10 % de desconto no seu primeiro serviço a domicílio.",
+    "es": "Aproveche 10 % de descuento en su primer servicio a domicilio."
   },
   "promo.sub": {
     "fr": "Inscrivez-vous pour obtenir votre code promotionnel personnalisé.",
-    "en": "Sign up to get your personalized promo code."
+    "en": "Sign up to get your personalized promo code.",
+    "pt": "Cadastre-se para obter o seu código promocional personalizado.",
+    "es": "Inscríbase para obtener su código promocional personalizado."
   },
   "promo.cta": {
     "fr": "Obtenir mon rabais",
-    "en": "Get my discount"
+    "en": "Get my discount",
+    "pt": "Obter meu desconto",
+    "es": "Obtener mi descuento"
   },
   "promo.close": {
     "fr": "Fermer",
-    "en": "Close"
+    "en": "Close",
+    "pt": "Fechar",
+    "es": "Cerrar"
   },
   "promo.later": {
     "fr": "Non merci, continuer sur le site",
-    "en": "No thanks, keep browsing"
+    "en": "No thanks, keep browsing",
+    "pt": "Não, obrigado, continuar no site",
+    "es": "No, gracias, continuar en el sitio"
   },
   "promo.form.title": {
     "fr": "Vos coordonnées",
-    "en": "Your details"
+    "en": "Your details",
+    "pt": "Seus dados",
+    "es": "Sus datos"
   },
   "promo.f.first": {
     "fr": "Prénom",
-    "en": "First name"
+    "en": "First name",
+    "pt": "Nome",
+    "es": "Nombre"
   },
   "promo.f.last": {
     "fr": "Nom",
-    "en": "Last name"
+    "en": "Last name",
+    "pt": "Sobrenome",
+    "es": "Apellido"
   },
   "promo.f.email": {
     "fr": "Courriel",
-    "en": "Email"
+    "en": "Email",
+    "pt": "E-mail",
+    "es": "Correo electrónico"
   },
   "promo.f.phone": {
     "fr": "Téléphone (facultatif)",
-    "en": "Phone (optional)"
+    "en": "Phone (optional)",
+    "pt": "Telefone (opcional)",
+    "es": "Teléfono (opcional)"
   },
   "promo.f.postal": {
     "fr": "Code postal",
-    "en": "Postal code"
+    "en": "Postal code",
+    "pt": "Código postal",
+    "es": "Código postal"
   },
   "promo.f.ref": {
     "fr": "Code de recommandation (facultatif)",
-    "en": "Referral code (optional)"
+    "en": "Referral code (optional)",
+    "pt": "Código de indicação (opcional)",
+    "es": "Código de recomendación (opcional)"
   },
   "promo.consent": {
     "fr": "Je veux recevoir les offres, promotions et rappels saisonniers de Pneu Privilège par courriel ou texto. Facultatif; je peux me désabonner en tout temps.",
-    "en": "I want to receive offers, promotions and seasonal reminders from Pneu Privilège by email or text message. Optional; I can unsubscribe at any time."
+    "en": "I want to receive offers, promotions and seasonal reminders from Pneu Privilège by email or text message. Optional; I can unsubscribe at any time.",
+    "pt": "Quero receber as ofertas, promoções e lembretes sazonais da Pneu Privilège por e-mail ou mensagem de texto. Opcional; posso cancelar a qualquer momento.",
+    "es": "Quiero recibir las ofertas, promociones y recordatorios de temporada de Pneu Privilège por correo electrónico o mensaje de texto. Opcional; puedo darme de baja en cualquier momento."
   },
   "promo.privacy.pre": {
     "fr": "J’ai lu la ",
-    "en": "I have read the "
+    "en": "I have read the ",
+    "pt": "Li a ",
+    "es": "Leí la "
   },
   "promo.privacy.link": {
     "fr": "politique de confidentialité",
-    "en": "privacy policy"
+    "en": "privacy policy",
+    "pt": "política de privacidade",
+    "es": "política de privacidad"
   },
   "promo.privacy.post": {
     "fr": " et j’accepte que mes renseignements servent à créer mon compte et mon code promotionnel.",
-    "en": " and I agree that my information is used to create my account and promo code."
+    "en": " and I agree that my information is used to create my account and promo code.",
+    "pt": " e aceito que as minhas informações sejam usadas para criar a minha conta e o meu código promocional.",
+    "es": " y acepto que mi información se use para crear mi cuenta y mi código promocional."
   },
   "promo.submit": {
     "fr": "Recevoir mon code",
-    "en": "Send me my code"
+    "en": "Send me my code",
+    "pt": "Receber meu código",
+    "es": "Recibir mi código"
   },
   "promo.sending": {
     "fr": "Envoi en cours…",
-    "en": "Sending…"
+    "en": "Sending…",
+    "pt": "Enviando…",
+    "es": "Enviando…"
   },
   "promo.err.fields": {
     "fr": "Vérifiez les champs indiqués.",
-    "en": "Please check the highlighted fields."
+    "en": "Please check the highlighted fields.",
+    "pt": "Verifique os campos indicados.",
+    "es": "Revise los campos indicados."
   },
   "promo.err.privacy": {
     "fr": "Acceptez la politique de confidentialité pour continuer.",
-    "en": "Please accept the privacy policy to continue."
+    "en": "Please accept the privacy policy to continue.",
+    "pt": "Aceite a política de privacidade para continuar.",
+    "es": "Acepte la política de privacidad para continuar."
   },
   "promo.err.network": {
     "fr": "Service momentanément indisponible. Réessayez plus tard.",
-    "en": "Service temporarily unavailable. Please try again later."
+    "en": "Service temporarily unavailable. Please try again later.",
+    "pt": "Serviço temporariamente indisponível. Tente novamente mais tarde.",
+    "es": "Servicio temporalmente no disponible. Intente de nuevo más tarde."
   },
   "promo.err.rate": {
     "fr": "Trop de tentatives. Réessayez plus tard.",
-    "en": "Too many attempts. Please try again later."
+    "en": "Too many attempts. Please try again later.",
+    "pt": "Muitas tentativas. Tente novamente mais tarde.",
+    "es": "Demasiados intentos. Intente de nuevo más tarde."
   },
   "promo.sent.title": {
     "fr": "Vérifiez votre courriel",
-    "en": "Check your email"
+    "en": "Check your email",
+    "pt": "Verifique o seu e-mail",
+    "es": "Revise su correo electrónico"
   },
   "promo.sent.text": {
     "fr": "Nous venons de vous envoyer un lien de confirmation. Une fois votre courriel confirmé, votre code personnel vous est envoyé et s’affiche à l’écran.",
-    "en": "We just sent you a confirmation link. Once your email is confirmed, your personal code is emailed to you and shown on screen."
+    "en": "We just sent you a confirmation link. Once your email is confirmed, your personal code is emailed to you and shown on screen.",
+    "pt": "Acabamos de enviar um link de confirmação. Depois que o seu e-mail for confirmado, o seu código pessoal é enviado e aparece na tela.",
+    "es": "Acabamos de enviarle un enlace de confirmación. Una vez confirmado su correo, su código personal se le envía y aparece en pantalla."
   },
   "promo.sent.close": {
     "fr": "Continuer sur le site",
-    "en": "Continue browsing"
+    "en": "Continue browsing",
+    "pt": "Continuar no site",
+    "es": "Continuar en el sitio"
   },
   "verify.title": {
     "fr": "Confirmation du courriel",
-    "en": "Email confirmation"
+    "en": "Email confirmation",
+    "pt": "Confirmação do e-mail",
+    "es": "Confirmación del correo electrónico"
   },
   "verify.loading": {
     "fr": "Vérification en cours…",
-    "en": "Verifying…"
+    "en": "Verifying…",
+    "pt": "Verificando…",
+    "es": "Verificando…"
   },
   "verify.ok.title": {
     "fr": "Courriel confirmé !",
-    "en": "Email confirmed!"
+    "en": "Email confirmed!",
+    "pt": "E-mail confirmado!",
+    "es": "¡Correo confirmado!"
   },
   "verify.ok.text": {
     "fr": "Voici votre code promotionnel personnel, à usage unique :",
-    "en": "Here is your personal, single-use promo code:"
+    "en": "Here is your personal, single-use promo code:",
+    "pt": "Aqui está o seu código promocional pessoal, de uso único:",
+    "es": "Aquí está su código promocional personal, de un solo uso:"
   },
   "verify.used": {
     "fr": "Ce code a déjà été utilisé.",
-    "en": "This code has already been used."
+    "en": "This code has already been used.",
+    "pt": "Este código já foi utilizado.",
+    "es": "Este código ya fue utilizado."
   },
   "verify.referral": {
     "fr": "Votre code de recommandation (5 % par client recommandé qui réalise un service) :",
-    "en": "Your referral code (5% per referred customer who completes a service):"
+    "en": "Your referral code (5% per referred customer who completes a service):",
+    "pt": "Seu código de indicação (5 % por cliente indicado que realizar um serviço):",
+    "es": "Su código de recomendación (5 % por cada cliente recomendado que realice un servicio):"
   },
   "verify.use": {
     "fr": "Utiliser mon code dans le calculateur",
-    "en": "Use my code in the calculator"
+    "en": "Use my code in the calculator",
+    "pt": "Usar o meu código na calculadora",
+    "es": "Usar mi código en la calculadora"
   },
   "verify.invalid": {
     "fr": "Ce lien est invalide. Vérifiez le dernier courriel reçu ou inscrivez-vous de nouveau.",
-    "en": "This link is invalid. Check the latest email you received or sign up again."
+    "en": "This link is invalid. Check the latest email you received or sign up again.",
+    "pt": "Este link é inválido. Verifique o último e-mail recebido ou cadastre-se novamente.",
+    "es": "Este enlace no es válido. Revise el último correo recibido o inscríbase de nuevo."
   },
   "verify.expired": {
     "fr": "Ce lien a expiré. Inscrivez-vous de nouveau pour en recevoir un nouveau.",
-    "en": "This link has expired. Sign up again to receive a new one."
+    "en": "This link has expired. Sign up again to receive a new one.",
+    "pt": "Este link expirou. Cadastre-se novamente para receber um novo.",
+    "es": "Este enlace caducó. Inscríbase de nuevo para recibir uno nuevo."
   },
   "verify.error": {
     "fr": "Vérification impossible pour le moment. Réessayez plus tard.",
-    "en": "Verification is not possible right now. Please try again later."
+    "en": "Verification is not possible right now. Please try again later.",
+    "pt": "Verificação impossível no momento. Tente novamente mais tarde.",
+    "es": "Verificación imposible por el momento. Intente de nuevo más tarde."
   },
   "verify.copy": {
     "fr": "Copier le code",
-    "en": "Copy code"
+    "en": "Copy code",
+    "pt": "Copiar o código",
+    "es": "Copiar el código"
   },
   "verify.copied": {
     "fr": "Code copié",
-    "en": "Code copied"
+    "en": "Code copied",
+    "pt": "Código copiado",
+    "es": "Código copiado"
   },
   "unsub.title": {
     "fr": "Désabonnement",
-    "en": "Unsubscribe"
+    "en": "Unsubscribe",
+    "pt": "Cancelamento da inscrição",
+    "es": "Baja de suscripción"
   },
   "unsub.ok": {
     "fr": "Vous êtes désabonné des offres et rappels commerciaux de Pneu Privilège. Vous recevrez seulement les messages liés à vos demandes.",
-    "en": "You are unsubscribed from Pneu Privilège offers and reminders. You will only receive messages related to your requests."
+    "en": "You are unsubscribed from Pneu Privilège offers and reminders. You will only receive messages related to your requests.",
+    "pt": "Você cancelou o recebimento das ofertas e lembretes comerciais da Pneu Privilège. Você receberá apenas as mensagens ligadas aos seus pedidos.",
+    "es": "Se dio de baja de las ofertas y recordatorios comerciales de Pneu Privilège. Solo recibirá los mensajes relacionados con sus solicitudes."
   },
   "unsub.invalid": {
     "fr": "Ce lien de désabonnement est invalide.",
-    "en": "This unsubscribe link is invalid."
+    "en": "This unsubscribe link is invalid.",
+    "pt": "Este link de cancelamento é inválido.",
+    "es": "Este enlace para darse de baja no es válido."
   },
   "unsub.error": {
     "fr": "Désabonnement impossible pour le moment. Réessayez plus tard ou écrivez-nous.",
-    "en": "Unsubscribing is not possible right now. Try again later or write to us."
+    "en": "Unsubscribing is not possible right now. Try again later or write to us.",
+    "pt": "Cancelamento impossível no momento. Tente novamente mais tarde ou escreva-nos.",
+    "es": "No fue posible darse de baja por el momento. Intente de nuevo más tarde o escríbanos."
   },
   "title.confidentialite": {
     "fr": "Politique de confidentialité",
-    "en": "Privacy policy"
+    "en": "Privacy policy",
+    "pt": "Política de privacidade",
+    "es": "Política de privacidad"
   },
   "desc.confidentialite": {
     "fr": "Comment Pneu Privilège recueille, utilise et protège vos renseignements personnels (Loi 25) et vos consentements (LCAP).",
-    "en": "How Pneu Privilège collects, uses and protects your personal information (Quebec Law 25) and your consents (CASL)."
+    "en": "How Pneu Privilège collects, uses and protects your personal information (Quebec Law 25) and your consents (CASL).",
+    "pt": "Como a Pneu Privilège coleta, usa e protege as suas informações pessoais (Lei 25) e os seus consentimentos (LCAP).",
+    "es": "Cómo Pneu Privilège recopila, usa y protege su información personal (Ley 25) y sus consentimientos (LCAP)."
   },
   "title.verifier": {
     "fr": "Confirmation du courriel",
-    "en": "Email confirmation"
+    "en": "Email confirmation",
+    "pt": "Confirmação do e-mail",
+    "es": "Confirmación del correo electrónico"
   },
   "desc.verifier": {
     "fr": "Confirmez votre courriel pour recevoir votre code promotionnel.",
-    "en": "Confirm your email to receive your promo code."
+    "en": "Confirm your email to receive your promo code.",
+    "pt": "Confirme o seu e-mail para receber o seu código promocional.",
+    "es": "Confirme su correo electrónico para recibir su código promocional."
   },
   "title.desabonnement": {
     "fr": "Désabonnement",
-    "en": "Unsubscribe"
+    "en": "Unsubscribe",
+    "pt": "Cancelamento da inscrição",
+    "es": "Baja de suscripción"
   },
   "desc.desabonnement": {
     "fr": "Désabonnez-vous des offres et rappels commerciaux.",
-    "en": "Unsubscribe from offers and reminders."
+    "en": "Unsubscribe from offers and reminders.",
+    "pt": "Cancele o recebimento das ofertas e lembretes comerciais.",
+    "es": "Dése de baja de las ofertas y recordatorios comerciales."
   },
   "footer.privacy": {
     "fr": "Politique de confidentialité",
-    "en": "Privacy policy"
+    "en": "Privacy policy",
+    "pt": "Política de privacidade",
+    "es": "Política de privacidad"
   },
   "calc.cpnChecking": {
     "fr": "Vérification du code…",
-    "en": "Checking code…"
+    "en": "Checking code…",
+    "pt": "Verificando o código…",
+    "es": "Verificando el código…"
   },
   "calc.cpnNetwork": {
     "fr": "Vérification impossible pour le moment. Réessayez dans un instant.",
-    "en": "Could not check the code right now. Please try again shortly."
+    "en": "Could not check the code right now. Please try again shortly.",
+    "pt": "Verificação impossível no momento. Tente novamente em instantes.",
+    "es": "Verificación imposible por el momento. Intente de nuevo en un momento."
   },
   "calc.cpnRemote": {
     "fr": "Code {c} validé : {p} % de rabais sur les services (déplacement exclu).",
-    "en": "Code {c} validated: {p}% off services (travel excluded)."
+    "en": "Code {c} validated: {p}% off services (travel excluded).",
+    "pt": "Código {c} validado: {p} % de desconto nos serviços (deslocamento excluído).",
+    "es": "Código {c} validado: {p} % de descuento en los servicios (desplazamiento excluido)."
   },
   "unsub.loading": {
     "fr": "Désabonnement en cours…",
-    "en": "Unsubscribing…"
+    "en": "Unsubscribing…",
+    "pt": "Cancelando a inscrição…",
+    "es": "Procesando la baja…"
+  },
+  "calc.demo": {
+    "fr": "démo",
+    "en": "demo",
+    "pt": "demo",
+    "es": "demo"
+  },
+  "footer.terms": {
+    "fr": "Conditions d’utilisation",
+    "en": "Terms and conditions",
+    "pt": "Termos e condições",
+    "es": "Términos y condiciones"
+  },
+  "title.conditions": {
+    "fr": "Conditions d’utilisation",
+    "en": "Terms and conditions",
+    "pt": "Termos e condições",
+    "es": "Términos y condiciones"
+  },
+  "desc.conditions": {
+    "fr": "Conditions d’utilisation du site et des services de Pneu Privilège: estimations, déplacement, codes promotionnels, recommandations et confidentialité.",
+    "en": "Terms of use for the Pneu Privilège website and services: estimates, travel fee, promo codes, referrals and privacy.",
+    "pt": "Condições de uso do site e dos serviços da Pneu Privilège: estimativas, deslocamento, cupons, indicações e privacidade.",
+    "es": "Condiciones de uso del sitio y de los servicios de Pneu Privilège: estimaciones, desplazamiento, cupones, recomendaciones y privacidad."
   }
 }

@@ -21,7 +21,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           locale={locale}
           items={items}
           cta={{ href: nav.cta.href, label: nav.cta.label[locale] }}
-          labels={{ main: ui('mainNav'), mobile: ui('mobileNav'), open: ui('menuOpen'), close: ui('menuClose'), menu: ui('menu'), lang: ui('langGroup'), fr: ui('langFr'), en: ui('langEn') }}
+          labels={{ main: ui('mainNav'), mobile: ui('mobileNav'), open: ui('menuOpen'), close: ui('menuClose'), menu: ui('menu'), lang: ui('langGroup'), home: ui('home') }}
         />
       </div>
     </header>

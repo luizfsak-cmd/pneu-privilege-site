@@ -31,7 +31,7 @@ function build(spec: Spec['spec']): { vehicles: Vehicle[]; km: number; pending: 
 
 describe('mensagens WhatsApp/e-mail vs. legado', () => {
   for (const f of fixtures as unknown as Spec[]) {
-    for (const locale of ['fr', 'en'] as Locale[]) {
+    for (const locale of ['fr', 'en'] as const) {
       it(`${f.name} (${locale})`, () => {
         const { vehicles, km, pending, code } = build(f.spec);
         const cr = code ? resolveCoupon(code, { ...coupons, DEMO10: { pct: 10 } }) : null;

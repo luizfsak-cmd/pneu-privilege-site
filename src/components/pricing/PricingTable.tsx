@@ -4,7 +4,7 @@ import type { Locale } from '@/types';
 import { RichText } from '../ui/RichText';
 import styles from './PricingTable.module.css';
 
-type Cell = { cents: number; plus: boolean } | { text: { fr: string; en: string } };
+type Cell = { cents: number; plus: boolean } | { text: Record<Locale, string> };
 
 function cellText(c: Cell, locale: Locale) {
   if ('text' in c) return c.text[locale];

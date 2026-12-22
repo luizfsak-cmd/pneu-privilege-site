@@ -3,31 +3,43 @@
     {
       "title": {
         "fr": "Votre temps",
-        "en": "Your time"
+        "en": "Your time",
+        "pt": "Seu tempo",
+        "es": "Su tiempo"
       },
       "body": {
         "fr": "Pas d'aller-retour, pas de salle d'attente, pas de congé à prendre. Vous gardez votre journée.",
-        "en": "No round trip, no waiting room, no time off work. You keep your day."
+        "en": "No round trip, no waiting room, no time off work. You keep your day.",
+        "pt": "Sem ida e volta, sem sala de espera, sem precisar tirar folga. Você mantém o seu dia.",
+        "es": "Sin ir y volver, sin sala de espera, sin pedir el día libre. Usted conserva su jornada."
       }
     },
     {
       "title": {
         "fr": "Zéro déplacement",
-        "en": "No driving"
+        "en": "No driving",
+        "pt": "Zero deslocamento",
+        "es": "Cero traslados"
       },
       "body": {
         "fr": "Pas d'essence, pas de stationnement, pas de roulage sur des pneus usés ou crevés pour vous rendre au garage.",
-        "en": "No fuel, no parking, and no driving on worn or flat tires to reach a garage."
+        "en": "No fuel, no parking, and no driving on worn or flat tires to reach a garage.",
+        "pt": "Sem gasolina, sem estacionamento, sem rodar com pneus gastos ou furados até a oficina.",
+        "es": "Sin gasolina, sin estacionamiento, sin rodar con neumáticos gastados o pinchados hasta el taller."
       }
     },
     {
       "title": {
         "fr": "Votre argent",
-        "en": "Your money"
+        "en": "Your money",
+        "pt": "Seu dinheiro",
+        "es": "Su dinero"
       },
       "body": {
         "fr": "Un seul déplacement par adresse, 10 % de moins dès le 2e véhicule, 15 % dès 10 véhicules. Le prix total est confirmé avant le rendez-vous.",
-        "en": "One trip per address, 10% off from the 2nd vehicle, 15% from 10 vehicles. The total price is confirmed before the appointment."
+        "en": "One trip per address, 10% off from the 2nd vehicle, 15% from 10 vehicles. The total price is confirmed before the appointment.",
+        "pt": "Um único deslocamento por endereço, 10 % a menos a partir do 2º veículo, 15 % a partir de 10 veículos. O preço total é confirmado antes do agendamento.",
+        "es": "Un solo desplazamiento por dirección, 10 % menos desde el 2.º vehículo, 15 % desde 10 vehículos. El precio total se confirma antes de la cita."
       }
     }
   ]

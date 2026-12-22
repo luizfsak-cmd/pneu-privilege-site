@@ -2,90 +2,126 @@
   "law": {
     "title": {
       "fr": "Pneus d'hiver obligatoires: du 1er décembre au 15 mars",
-      "en": "Winter tires required: December 1 to March 15"
+      "en": "Winter tires required: December 1 to March 15",
+      "pt": "Pneus de inverno obrigatórios: de 1º de dezembro a 15 de março",
+      "es": "Neumáticos de invierno obligatorios: del 1 de diciembre al 15 de marzo"
     },
     "body": {
       "fr": "Amende de <b>200 $ à 300 $</b>. Le pneu doit porter le pictogramme alpin (montagne et flocon) ou être muni de crampons; la mention M+S seule ne suffit pas. Sources: <a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">Gouvernement du Québec</a> et <a href=\"https://saaq.gouv.qc.ca/securite-routiere/moyens-deplacement/auto/entretien-securite/pneus-hiver\" target=\"_blank\" rel=\"noopener\">SAAQ</a>.",
-      "en": "Fine of <b>$200 to $300</b>. The tire must show the winter pictogram (mountain and snowflake) or be studded; M+S alone is not enough. Sources: <a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">Government of Québec</a> and <a href=\"https://saaq.gouv.qc.ca/securite-routiere/moyens-deplacement/auto/entretien-securite/pneus-hiver\" target=\"_blank\" rel=\"noopener\">SAAQ</a> (in French)."
+      "en": "Fine of <b>$200 to $300</b>. The tire must show the winter pictogram (mountain and snowflake) or be studded; M+S alone is not enough. Sources: <a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">Government of Québec</a> and <a href=\"https://saaq.gouv.qc.ca/securite-routiere/moyens-deplacement/auto/entretien-securite/pneus-hiver\" target=\"_blank\" rel=\"noopener\">SAAQ</a> (in French).",
+      "pt": "Multa de <b>$200 a $300</b>. O pneu deve ter o pictograma alpino (montanha e floco de neve) ou ser dotado de cravos; a marcação M+S sozinha não basta. Fontes: <a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">Governo de Québec</a> e <a href=\"https://saaq.gouv.qc.ca/securite-routiere/moyens-deplacement/auto/entretien-securite/pneus-hiver\" target=\"_blank\" rel=\"noopener\">SAAQ</a> (em francês).",
+      "es": "Multa de <b>$200 a $300</b>. El neumático debe llevar el pictograma alpino (montaña y copo de nieve) o tener clavos; la marca M+S sola no basta. Fuentes: <a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">Gobierno de Québec</a> y <a href=\"https://saaq.gouv.qc.ca/securite-routiere/moyens-deplacement/auto/entretien-securite/pneus-hiver\" target=\"_blank\" rel=\"noopener\">SAAQ</a> (en francés)."
     }
   },
   "summer": {
     "title": {
       "fr": "Pourquoi ne pas garder les pneus d'hiver l'été ?",
-      "en": "Why not keep winter tires on in summer?"
+      "en": "Why not keep winter tires on in summer?",
+      "pt": "Por que não manter os pneus de inverno no verão?",
+      "es": "¿Por qué no conservar los neumáticos de invierno en verano?"
     },
     "items": [
       {
         "fr": "<b>Usure et sécurité:</b> la chaleur accélère la détérioration du caoutchouc et augmente le risque d'éclatement.",
-        "en": "<b>Wear and safety:</b> heat speeds up rubber deterioration and raises the risk of a blowout."
+        "en": "<b>Wear and safety:</b> heat speeds up rubber deterioration and raises the risk of a blowout.",
+        "pt": "<b>Desgaste e segurança:</b> o calor acelera a deterioração da borracha e aumenta o risco de estouro.",
+        "es": "<b>Desgaste y seguridad:</b> el calor acelera el deterioro del caucho y aumenta el riesgo de reventón."
       },
       {
         "fr": "<b>Pluie:</b> ils évacuent moins bien l'eau, donc le risque d'aquaplanage augmente.",
-        "en": "<b>Rain:</b> they drain water less well, so hydroplaning risk goes up."
+        "en": "<b>Rain:</b> they drain water less well, so hydroplaning risk goes up.",
+        "pt": "<b>Chuva:</b> eles escoam pior a água, e o risco de aquaplanagem aumenta.",
+        "es": "<b>Lluvia:</b> evacuan peor el agua, por lo que aumenta el riesgo de hidroplaneo."
       },
       {
         "fr": "<b>Freinage:</b> la distance d'arrêt peut être plus longue qu'avec un pneu quatre saisons, surtout sur chaussée mouillée.",
-        "en": "<b>Braking:</b> stopping distance can be longer than with an all-season tire, especially on wet pavement."
+        "en": "<b>Braking:</b> stopping distance can be longer than with an all-season tire, especially on wet pavement.",
+        "pt": "<b>Frenagem:</b> a distância de parada pode ser maior do que com um pneu de quatro estações, sobretudo em pista molhada.",
+        "es": "<b>Frenado:</b> la distancia de frenado puede ser mayor que con un neumático de cuatro estaciones, sobre todo en pavimento mojado."
       },
       {
         "fr": "<b>Économie:</b> vous usez un pneu d'hiver coûteux hors saison. Gardez-le pour l'hiver et il durera plus longtemps.",
-        "en": "<b>Savings:</b> you wear out an expensive winter tire off-season. Keep it for winter and it lasts longer."
+        "en": "<b>Savings:</b> you wear out an expensive winter tire off-season. Keep it for winter and it lasts longer.",
+        "pt": "<b>Economia:</b> você gasta um pneu de inverno caro fora de temporada. Guarde-o para o inverno e ele durará mais.",
+        "es": "<b>Ahorro:</b> desgasta un neumático de invierno costoso fuera de temporada. Guárdelo para el invierno y durará más."
       }
     ],
     "footer": {
       "fr": "Au printemps, attendez quelques semaines après le 15 mars avant de poser vos pneus d'été ou quatre saisons. Source: <a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">Gouvernement du Québec</a>.",
-      "en": "In spring, wait a few weeks after March 15 before fitting summer or all-season tires. Source: <a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">Government of Québec</a>."
+      "en": "In spring, wait a few weeks after March 15 before fitting summer or all-season tires. Source: <a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">Government of Québec</a>.",
+      "pt": "Na primavera, espere algumas semanas depois de 15 de março para colocar os seus pneus de verão ou de quatro estações. Fonte: <a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">Governo de Québec</a>.",
+      "es": "En primavera, espere algunas semanas después del 15 de marzo para colocar sus neumáticos de verano o de cuatro estaciones. Fuente: <a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">Gobierno de Québec</a>."
     }
   },
   "tips": [
     {
       "title": {
         "fr": "Pression chaque mois",
-        "en": "Check pressure monthly"
+        "en": "Check pressure monthly",
+        "pt": "Pressão todo mês",
+        "es": "Presión cada mes"
       },
       "body": {
         "fr": "Mesurez à froid, avec la valeur inscrite sur l'étiquette de la portière. Un pneu sous-gonflé s'use plus vite et chauffe davantage.",
-        "en": "Measure when cold, using the value on the door-jamb label. An underinflated tire wears faster and runs hotter."
+        "en": "Measure when cold, using the value on the door-jamb label. An underinflated tire wears faster and runs hotter.",
+        "pt": "Meça com o pneu frio, usando o valor indicado na etiqueta da porta. Um pneu murcho desgasta mais rápido e esquenta mais.",
+        "es": "Mida con el neumático frío, con el valor indicado en la etiqueta de la puerta. Un neumático con poco aire se desgasta más rápido y se calienta más."
       }
     },
     {
       "title": {
         "fr": "Équilibrage",
-        "en": "Balancing"
+        "en": "Balancing",
+        "pt": "Balanceamento",
+        "es": "Balanceo"
       },
       "body": {
         "fr": "Pensez-y à chaque changement de saison. Un volant ou un siège qui vibre à haute vitesse est le signe le plus courant d'un déséquilibre.",
-        "en": "Think of it at every seasonal change. A steering wheel or seat that vibrates at highway speed is the most common sign of imbalance."
+        "en": "Think of it at every seasonal change. A steering wheel or seat that vibrates at highway speed is the most common sign of imbalance.",
+        "pt": "Pense nisso a cada troca de estação. Volante ou banco vibrando em alta velocidade é o sinal mais comum de desbalanceamento.",
+        "es": "Piénselo en cada cambio de temporada. Un volante o un asiento que vibra a alta velocidad es la señal más común de desbalanceo."
       }
     },
     {
       "title": {
         "fr": "Sillons et usure",
-        "en": "Tread and wear"
+        "en": "Tread and wear",
+        "pt": "Sulcos e desgaste",
+        "es": "Ranuras y desgaste"
       },
       "body": {
         "fr": "Le minimum légal est de 1,6 mm; le gouvernement du Québec recommande au moins 4,8 mm l'hiver (<a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">source</a>). Fissures, hernies et usure inégale: faites vérifier le pneu.",
-        "en": "The legal minimum is 1.6 mm; the Québec government recommends at least 4.8 mm in winter (<a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">source</a>). Cracks, bulges or uneven wear: have the tire checked."
+        "en": "The legal minimum is 1.6 mm; the Québec government recommends at least 4.8 mm in winter (<a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">source</a>). Cracks, bulges or uneven wear: have the tire checked.",
+        "pt": "O mínimo legal é de 1,6 mm; o governo de Québec recomenda pelo menos 4,8 mm no inverno (<a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">fonte</a>). Rachaduras, bolhas e desgaste irregular: mande verificar o pneu.",
+        "es": "El mínimo legal es de 1,6 mm; el gobierno de Québec recomienda al menos 4,8 mm en invierno (<a href=\"https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver\" target=\"_blank\" rel=\"noopener\">fuente</a>). Grietas, hernias y desgaste irregular: haga revisar el neumático."
       }
     },
     {
       "title": {
         "fr": "Entreposage",
-        "en": "Storage"
+        "en": "Storage",
+        "pt": "Armazenamento",
+        "es": "Almacenamiento"
       },
       "body": {
         "fr": "Gardez les pneus dans un endroit frais, sec et sombre, loin des moteurs électriques et des produits pétroliers.",
-        "en": "Keep tires somewhere cool, dry and dark, away from electric motors and petroleum products."
+        "en": "Keep tires somewhere cool, dry and dark, away from electric motors and petroleum products.",
+        "pt": "Guarde os pneus em local fresco, seco e escuro, longe de motores elétricos e de produtos derivados de petróleo.",
+        "es": "Guarde los neumáticos en un lugar fresco, seco y oscuro, lejos de motores eléctricos y de productos derivados del petróleo."
       }
     },
     {
       "title": {
         "fr": "L'âge compte",
-        "en": "Age matters"
+        "en": "Age matters",
+        "pt": "A idade conta",
+        "es": "La edad cuenta"
       },
       "body": {
         "fr": "Le code DOT sur le flanc indique la semaine et l'année de fabrication. Un pneu vieillit même sans rouler.",
-        "en": "The DOT code on the sidewall gives the week and year of manufacture. A tire ages even when it is not driven."
+        "en": "The DOT code on the sidewall gives the week and year of manufacture. A tire ages even when it is not driven.",
+        "pt": "O código DOT na lateral indica a semana e o ano de fabricação. Um pneu envelhece mesmo sem rodar.",
+        "es": "El código DOT en el costado indica la semana y el año de fabricación. Un neumático envejece aunque no ruede."
       }
     }
   ]

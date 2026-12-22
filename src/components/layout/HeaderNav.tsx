@@ -1,18 +1,18 @@
 'use client';
 import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { localizedPath, pageFromPathname, switchLocalePath } from '@/lib/i18n/paths';
+import { localizedPath, pageFromPathname } from '@/lib/i18n/paths';
+import { LanguageMenu } from './LanguageMenu';
 import type { Locale } from '@/types';
 import styles from './HeaderNav.module.css';
 
 interface Item { href: string; label: string; main: boolean }
-interface Labels { main: string; mobile: string; open: string; close: string; menu: string; lang: string; fr: string; en: string }
+interface Labels { main: string; mobile: string; open: string; close: string; menu: string; lang: string; home: string }
 
 export function HeaderNav({ locale, items, cta, labels }: { locale: Locale; items: Item[]; cta: { href: string; label: string }; labels: Labels }) {
   const pathname = usePathname() ?? '/';
-  const router = useRouter();
   const current = pageFromPathname(pathname);
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
@@ -48,22 +48,6 @@ export function HeaderNav({ locale, items, cta, labels }: { locale: Locale; item
     return () => { document.documentElement.style.overflow = ''; document.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize); };
   }, [open, close]);
 
-  const switchTo = (to: Locale) => (e: React.MouseEvent) => {
-    e.preventDefault();
-    try { localStorage.setItem('pp-lang', to); } catch { /* stockage indisponible */ }
-    router.push(switchLocalePath(pathname, to) + window.location.search + window.location.hash);
-  };
-
-  const Lang = (
-    <div className={styles.lang} role="group" aria-label={labels.lang}>
-      {(['fr', 'en'] as Locale[]).map((l) => (
-        <a key={l} href={switchLocalePath(pathname, l)} lang={l} hrefLang={l} aria-label={l === 'fr' ? labels.fr : labels.en} aria-current={l === locale ? 'true' : undefined} onClick={switchTo(l)} className={l === locale ? styles.on : undefined}>
-          {l.toUpperCase()}
-        </a>
-      ))}
-    </div>
-  );
-
   return (
     <>
       <nav className={styles.main} aria-label={labels.main}>
@@ -72,7 +56,7 @@ export function HeaderNav({ locale, items, cta, labels }: { locale: Locale; item
         ))}
       </nav>
       <div className={styles.right}>
-        {Lang}
+        <LanguageMenu locale={locale} label={labels.lang} />
         <Link className={`btn fill ${styles.cta}`} href={localizedPath(locale, cta.href)}>{cta.label}</Link>
         <button ref={btn} type="button" className={styles.burger} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? labels.close : labels.open} onClick={() => (open ? close() : setOpen(true))}>
           <Menu aria-hidden="true" size={26} />
@@ -87,7 +71,7 @@ export function HeaderNav({ locale, items, cta, labels }: { locale: Locale; item
         </div>
         <nav aria-label={labels.mobile}>
           <ul>
-            <li><Link href={localizedPath(locale, '/')} aria-current={current === '' ? 'page' : undefined}>{locale === 'fr' ? 'Accueil' : 'Home'}</Link></li>
+            <li><Link href={localizedPath(locale, '/')} aria-current={current === '' ? 'page' : undefined}>{labels.home}</Link></li>
             {items.map((i) => (
               <li key={i.href}><Link href={localizedPath(locale, i.href)} aria-current={isCurrent(i.href) ? 'page' : undefined}>{i.label}</Link></li>
             ))}

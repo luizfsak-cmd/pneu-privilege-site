@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { emailKey, normalizePostal, phoneKey, validateSignup } from '../../backend/supabase/functions/_shared/normalize';
 import { hmacHex, isToken, newToken, safeEqual, sha256Hex } from '../../backend/supabase/functions/_shared/token';
-import { couponEmail, verificationEmail } from '../../backend/supabase/functions/_shared/emails';
+import { couponEmail, verificationEmail, asLang, LANGS } from '../../backend/supabase/functions/_shared/emails';
 
 const base = { firstName: 'Marie', lastName: 'Tremblay', email: 'marie@example.com', postalCode: 'h1a1a1', privacyAccepted: true };
 const sender = { businessName: 'Pneu Privilège', address: 'Montréal, QC', contactEmail: 'contact@example.com' };
@@ -29,6 +29,9 @@ describe('validateSignup', () => {
     const r = validateSignup(base) as { ok: { postalCode: string; marketingConsent: boolean; phone: string | null; locale: string } };
     expect(r.ok).toMatchObject({ postalCode: 'H1A 1A1', marketingConsent: false, phone: null, locale: 'fr' });
     expect((validateSignup({ ...base, marketingConsent: true, locale: 'en' }) as typeof r).ok).toMatchObject({ marketingConsent: true, locale: 'en' });
+    for (const l of ['pt', 'es'])
+      expect((validateSignup({ ...base, locale: l }) as typeof r).ok.locale).toBe(l);
+    expect((validateSignup({ ...base, locale: 'de' }) as typeof r).ok.locale).toBe('fr');
   });
   it('exige aceite da política de privacidade e campos obrigatórios', () => {
     expect(validateSignup({ ...base, privacyAccepted: false })).toEqual({ errors: ['privacy'] });
@@ -62,5 +65,23 @@ describe('e-mails', () => {
     expect(c1.html).toContain('Unsubscribe'); expect(c1.html).toContain('RF-1'); expect(c1.subject).toContain('promo code');
     const c2 = couponEmail('fr', sender, { firstName: 'A', code: 'PP-1', pct: 10, calcLink: 'https://s/c', referralCode: null, unsubLink: null });
     expect(c2.html).not.toContain('désabonner');
+  });
+});
+
+describe('e-mails em 4 idiomas', () => {
+  const sender = { businessName: 'Pneu Privilège', address: 'Montréal', contactEmail: 'exemple@example.com' };
+  it('asLang cai em fr', () => { expect(asLang('pt')).toBe('pt'); expect(asLang('xx')).toBe('fr'); expect(asLang(undefined)).toBe('fr'); });
+  it.each(LANGS)('verificação e cupom em %s', (l) => {
+    const v = verificationEmail(l, sender, 'Ana', 'https://x.test/v?token=abc');
+    const c = couponEmail(l, sender, { firstName: 'Ana', code: 'PP-ABCDEFGHIJ', pct: 10, calcLink: 'https://x.test/c', referralCode: 'RF-ABCDEFGH', unsubLink: 'https://x.test/u' });
+    expect(v.subject.length).toBeGreaterThan(5);
+    expect(v.html).toContain('https://x.test/v?token=abc');
+    expect(c.html).toContain('PP-ABCDEFGHIJ');
+    expect(c.html).toContain('RF-ABCDEFGH');
+    expect(c.html).toMatch(/10 ?%/);
+  });
+  it('textos diferem por idioma', () => {
+    const subs = new Set(LANGS.map((l) => verificationEmail(l, sender, 'A', 'x').subject));
+    expect(subs.size).toBe(4);
   });
 });

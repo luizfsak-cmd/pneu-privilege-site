@@ -13,7 +13,7 @@ create table public.customers (
   phone text check (phone is null or char_length(phone) <= 30),
   phone_key text unique,                           -- só dígitos (10 últimos); nulo se não informado
   postal_code text not null check (postal_code ~ '^[A-Z][0-9][A-Z] [0-9][A-Z][0-9]$'),
-  locale text not null default 'fr' check (locale in ('fr', 'en')),
+  locale text not null default 'fr' check (locale in ('fr', 'en', 'pt', 'es')),
   -- consentimento comercial: facultativo, separado, com prova (data + versão do texto)
   marketing_consent boolean not null default false,
   consent_at timestamptz,

@@ -27,5 +27,5 @@
   .burger { display: none; }
   .overlay, .drawer { display: none; }
 }
-@media (max-width: 1023px) { .right { gap: 0.5rem; } .dhead .lang { display: none; } }
+@media (max-width: 1023px) { .right { gap: 0.5rem; }  }
 .dtitle { font: 800 1.4rem var(--font-display); font-style: italic; }

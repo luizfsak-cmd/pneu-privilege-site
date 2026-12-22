@@ -1,49 +1,69 @@
 {
   "intro": {
     "fr": "Le changement sur roues remplace vos pneus déjà montés sur leurs jantes. Le montage s'adresse aux pneus neufs que nous installons sur vos jantes, équilibrage inclus.",
-    "en": "The tire change swaps tires that are already mounted on their wheels. Mounting is for new tires that we fit on your wheels, balancing included."
+    "en": "The tire change swaps tires that are already mounted on their wheels. Mounting is for new tires that we fit on your wheels, balancing included.",
+    "pt": "A troca nas rodas substitui os seus pneus já montados nas respectivas rodas. A montagem é para pneus novos que instalamos nas suas rodas, balanceamento incluído.",
+    "es": "El cambio sobre llantas reemplaza sus neumáticos ya montados en sus llantas. El montaje es para neumáticos nuevos que instalamos en sus llantas, balanceo incluido."
   },
   "items": [
     {
       "title": {
         "fr": "Changement sur roues",
-        "en": "Tires on wheels"
+        "en": "Tires on wheels",
+        "pt": "Troca nas rodas",
+        "es": "Cambio sobre llantas"
       },
       "price": {
         "fr": "dès 85 $",
-        "en": "from $85"
+        "en": "from $85",
+        "pt": "a partir de $85",
+        "es": "desde $85"
       },
       "body": {
         "fr": "Vos pneus d'hiver ou d'été sont déjà sur leurs jantes. Nous les changeons à votre adresse. Équilibrage en option.",
-        "en": "Your winter or summer tires are already on their wheels. We swap them at your address. Balancing is optional."
+        "en": "Your winter or summer tires are already on their wheels. We swap them at your address. Balancing is optional.",
+        "pt": "Seus pneus de inverno ou de verão já estão nas rodas. Nós os trocamos no seu endereço. Balanceamento opcional.",
+        "es": "Sus neumáticos de invierno o de verano ya están en sus llantas. Los cambiamos en su dirección. Balanceo opcional."
       }
     },
     {
       "title": {
         "fr": "Montage et équilibrage",
-        "en": "Mounting and balancing"
+        "en": "Mounting and balancing",
+        "pt": "Montagem e balanceamento",
+        "es": "Montaje y balanceo"
       },
       "price": {
         "fr": "dès 110 $",
-        "en": "from $110"
+        "en": "from $110",
+        "pt": "a partir de $110",
+        "es": "desde $110"
       },
       "body": {
         "fr": "Vous fournissez des pneus neufs et vos jantes. Nous montons les pneus et équilibrons les 4 roues.",
-        "en": "You supply new tires and your wheels. We mount the tires and balance all 4 wheels."
+        "en": "You supply new tires and your wheels. We mount the tires and balance all 4 wheels.",
+        "pt": "Você fornece pneus novos e as suas rodas. Montamos os pneus e balanceamos as 4 rodas.",
+        "es": "Usted proporciona neumáticos nuevos y sus llantas. Montamos los neumáticos y balanceamos las 4 ruedas."
       }
     },
     {
       "title": {
         "fr": "Réparation et TPMS",
-        "en": "Repair and TPMS"
+        "en": "Repair and TPMS",
+        "pt": "Reparo e TPMS",
+        "es": "Reparación y TPMS"
       },
       "price": {
         "fr": "dès 5 $",
-        "en": "from $5"
+        "en": "from $5",
+        "pt": "a partir de $5",
+        "es": "desde $5"
       },
       "body": {
         "fr": "Mèche pour une crevaison, valves et capteurs de pression TPMS, avec ou sans programmation.",
-        "en": "Plug repair for a puncture, valves and TPMS pressure sensors, with or without programming."
+        "en": "Plug repair for a puncture, valves and TPMS pressure sensors, with or without programming.",
+        "pt": "Tira de borracha para furo, válvulas e sensores de pressão TPMS, com ou sem programação.",
+        "es": "Tira de reparación para pinchazos, válvulas y sensores de presión TPMS, con o sin programación."
       }
     }
   ]

@@ -4,11 +4,15 @@
       "badge": "−15 %",
       "title": {
         "fr": "Flotte de 10 véhicules et plus",
-        "en": "Fleet of 10 vehicles or more"
+        "en": "Fleet of 10 vehicles or more",
+        "pt": "Frota de 10 veículos ou mais",
+        "es": "Flota de 10 vehículos o más"
       },
       "body": {
         "fr": "Sur chaque véhicule, au même endroit, pour les entreprises et les stationnements d'entreprise.",
-        "en": "On every vehicle at the same location, for businesses and company parking lots."
+        "en": "On every vehicle at the same location, for businesses and company parking lots.",
+        "pt": "Em cada veículo, no mesmo local, para empresas e estacionamentos empresariais.",
+        "es": "En cada vehículo, en el mismo lugar, para empresas y estacionamientos empresariales."
       }
     },
     {
@@ -16,33 +20,45 @@
       "badge": "−10 %",
       "title": {
         "fr": "Nouveau client",
-        "en": "New customer"
+        "en": "New customer",
+        "pt": "Cliente novo",
+        "es": "Cliente nuevo"
       },
       "body": {
         "fr": "Sur les services de votre premier rendez-vous, avec le code <b class=\"code\">BIENVENUE10</b>. Entrez-le dans le calculateur: le rabais s'applique aux services, pas au déplacement.",
-        "en": "On the services of your first appointment, with the code <b class=\"code\">BIENVENUE10</b>. Enter it in the calculator: the discount applies to services, not to travel."
+        "en": "On the services of your first appointment, with the code <b class=\"code\">BIENVENUE10</b>. Enter it in the calculator: the discount applies to services, not to travel.",
+        "pt": "Nos serviços do seu primeiro agendamento, com o código <b class=\"code\">BIENVENUE10</b>. Digite-o na calculadora: o desconto vale para os serviços, não para o deslocamento.",
+        "es": "En los servicios de su primera cita, con el código <b class=\"code\">BIENVENUE10</b>. Ingréselo en la calculadora: el descuento se aplica a los servicios, no al desplazamiento."
       }
     },
     {
       "badge": "−10 %",
       "title": {
         "fr": "Deuxième véhicule",
-        "en": "Second vehicle"
+        "en": "Second vehicle",
+        "pt": "Segundo veículo",
+        "es": "Segundo vehículo"
       },
       "body": {
         "fr": "Sur le service du deuxième véhicule à la même adresse. Le véhicule le plus cher paie le plein prix.",
-        "en": "On the second vehicle's service at the same address. The most expensive vehicle pays full price."
+        "en": "On the second vehicle's service at the same address. The most expensive vehicle pays full price.",
+        "pt": "No serviço do segundo veículo no mesmo endereço. O veículo mais caro paga o preço integral.",
+        "es": "En el servicio del segundo vehículo en la misma dirección. El vehículo más caro paga el precio completo."
       }
     },
     {
       "badge": "−10 %",
       "title": {
         "fr": "Plan annuel: deux saisons",
-        "en": "Annual plan: two seasons"
+        "en": "Annual plan: two seasons",
+        "pt": "Plano anual: duas estações",
+        "es": "Plan anual: dos temporadas"
       },
       "body": {
         "fr": "Réservez vos deux changements de l'année, pneus d'hiver à l'automne et pneus d'été au printemps, pour le même véhicule: 10 % de rabais sur le service des deux visites. Déplacement facturé normalement; non cumulable avec les autres rabais (le plus avantageux s'applique).",
-        "en": "Book both changes of the year for the same vehicle, winter tires in fall and summer tires in spring: 10% off the service on both visits. Travel is charged as usual; cannot be combined with other discounts (the best one applies)."
+        "en": "Book both changes of the year for the same vehicle, winter tires in fall and summer tires in spring: 10% off the service on both visits. Travel is charged as usual; cannot be combined with other discounts (the best one applies).",
+        "pt": "Reserve as suas duas trocas do ano, pneus de inverno no outono e pneus de verão na primavera, para o mesmo veículo: 10 % de desconto no serviço das duas visitas. Deslocamento cobrado normalmente; não cumulativo com os outros descontos (vale o mais vantajoso).",
+        "es": "Reserve sus dos cambios del año, neumáticos de invierno en otoño y de verano en primavera, para el mismo vehículo: 10 % de descuento en el servicio de las dos visitas. El desplazamiento se cobra normalmente; no acumulable con los demás descuentos (se aplica el más conveniente)."
       }
     },
     {
@@ -50,22 +66,30 @@
       "badge": "−5 %",
       "title": {
         "fr": "Recommandez-nous",
-        "en": "Refer a friend"
+        "en": "Refer a friend",
+        "pt": "Indique-nos",
+        "es": "Recomiéndenos"
       },
       "body": {
         "fr": "5 % de rabais sur votre prochain service pour chaque client recommandé qui effectue le service. Les rabais s'additionnent pendant un an. Votre ami indique votre nom dans « Recommandé par » en demandant son rendez-vous; nous vous remettons ensuite votre code personnel.",
-        "en": "5% off your next service for each referred customer who completes a service. Discounts add up for one year. Your friend enters your name in “Referred by” when requesting an appointment; we then give you your personal code."
+        "en": "5% off your next service for each referred customer who completes a service. Discounts add up for one year. Your friend enters your name in “Referred by” when requesting an appointment; we then give you your personal code.",
+        "pt": "5 % de desconto no seu próximo serviço para cada cliente indicado que realizar o serviço. Os descontos se somam durante um ano. Seu amigo informa o seu nome em « Indicado por » ao pedir o agendamento; depois lhe entregamos o seu código pessoal.",
+        "es": "5 % de descuento en su próximo servicio por cada cliente recomendado que realice el servicio. Los descuentos se suman durante un año. Su amigo indica su nombre en « Recomendado por » al pedir su cita; luego le entregamos su código personal."
       }
     },
     {
       "badge": "1 ×",
       "title": {
         "fr": "Un seul déplacement",
-        "en": "One trip only"
+        "en": "One trip only",
+        "pt": "Um único deslocamento",
+        "es": "Un solo desplazamiento"
       },
       "body": {
         "fr": "Peu importe le nombre de véhicules à votre adresse.",
-        "en": "No matter how many vehicles are at your address."
+        "en": "No matter how many vehicles are at your address.",
+        "pt": "Não importa quantos veículos haja no seu endereço.",
+        "es": "No importa cuántos vehículos haya en su dirección."
       }
     }
   ]

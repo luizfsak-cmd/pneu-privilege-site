@@ -1,0 +1,13 @@
+.root { position: relative; }
+.btn { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; min-width: 44px; padding: 0 0.7rem; color: var(--text); background: transparent; border: 1px solid var(--line-strong); border-radius: var(--radius); font: 700 0.9rem var(--font-body); cursor: pointer; }
+.btn:hover, .btn[aria-expanded='true'] { border-color: var(--ice); color: var(--ice); }
+.list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; min-width: 11rem; margin: 0; padding: 0.35rem; list-style: none; background: var(--graphite); border: 1px solid var(--line-strong); border-top: 3px solid var(--yellow); border-radius: var(--radius); box-shadow: 0 14px 40px rgb(0 0 0 / 0.55); }
+.list a { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 44px; padding: 0 0.75rem; color: var(--text); text-decoration: none; border-radius: var(--radius); font-weight: 600; }
+.list a:hover { background: rgb(255 255 255 / 0.07); color: var(--yellow); }
+.list a[aria-current='true'] { color: var(--yellow); }
+
+/* Petits écrans: la liste s'ancre au bord de l'en-tête (position: sticky/relative) pour ne pas sortir de l'écran. */
+@media (max-width: 640px) {
+  .root { position: static; }
+  .list { right: 0.75rem; left: auto; top: calc(100% - 6px); }
+}

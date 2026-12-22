@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['', 'services/', 'tarifs/', 'calculateur/', 'club/', 'conseils/', 'faq/', 'contact/'];
+const PAGES = ['', 'services/', 'tarifs/', 'calculateur/', 'club/', 'conseils/', 'faq/', 'contact/', 'confidentialite/', 'conditions/'];
 const WIDTHS = [320, 375, 768, 1024, 1440];
 
-for (const lang of ['fr', 'en']) {
+for (const lang of ['fr', 'en', 'pt', 'es']) {
   for (const w of WIDTHS) {
     test(`sans débordement horizontal ${lang} ${w}px`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: 900 });
@@ -19,16 +19,46 @@ for (const lang of ['fr', 'en']) {
 
 test('la racine redirige vers /fr/ ou /en/', async ({ page }) => {
   await page.goto('/');
-  await page.waitForURL(/\/(fr|en)\/$/);
+  await page.waitForURL(/\/(fr|en|pt|es)\/$/);
 });
 
-test('changement de langue conserve la page équivalente', async ({ page }) => {
+test('sélecteur de langue: 4 langues, page équivalente conservée, html lang', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/fr/tarifs/');
-  await page.getByRole('link', { name: 'Anglais' }).first().click();
-  await page.waitForURL('**/en/tarifs/');
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Prices' })).toHaveAttribute('aria-current', 'page');
+  const expected: Record<string, [string, string]> = { en: ['en-CA', 'Prices'], pt: ['pt-BR', 'Preços'], es: ['es', 'Tarifas'] };
+  for (const [code, name, htmlLang, tab] of [['en', 'English', 'en-CA', 'Prices'], ['pt', 'Português', 'pt-BR', 'Preços'], ['es', 'Español', 'es', 'Tarifas'], ['fr', 'Français', 'fr-CA', 'Tarifs']]) {
+    void expected;
+    await page.locator('header').getByRole('button', { name: /Langue|Language|Idioma/ }).first().click();
+    const list = page.locator('#lang-list');
+    await expect(list.getByRole('link')).toHaveCount(4);
+    await list.getByRole('link', { name }).click();
+    await page.waitForURL(`**/${code}/tarifs/`);
+    await expect(page.locator('html')).toHaveAttribute('lang', htmlLang!);
+    await expect(page.getByRole('navigation').first().getByRole('link', { name: tab })).toBeVisible();
+    expect(await page.evaluate(() => localStorage.getItem('pp-lang'))).toBe(code);
+  }
+});
+
+test('sélecteur de langue: Échap ferme et rend le focus; clic extérieur ferme', async ({ page }) => {
+  await page.goto('/en/');
+  const btn = page.locator('header').getByRole('button', { name: /Language/ }).first();
+  await btn.click();
+  await expect(page.locator('#lang-list')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#lang-list')).toHaveCount(0);
+  await expect(btn).toBeFocused();
+  await btn.click();
+  await page.locator('main').click({ position: { x: 5, y: 5 }, force: true });
+  await expect(page.locator('#lang-list')).toHaveCount(0);
+});
+
+test('sélecteur de langue sur mobile et SEO hreflang', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto('/fr/faq/');
+  await expect(page.locator('header').getByRole('button', { name: /Langue/ }).first()).toBeVisible();
+  const hl = await page.locator('link[rel="alternate"][hreflang]').evaluateAll((els) => els.map((e) => e.getAttribute('hreflang')));
+  expect(hl.sort()).toEqual(['en-CA', 'es', 'fr-CA', 'pt-BR', 'x-default']);
+  await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'fr_CA');
 });
 
 test('menu mobile: ouverture, focus piégé, Escape, retour du focus, page courante', async ({ page }) => {

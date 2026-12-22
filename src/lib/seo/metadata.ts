@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getUi, site } from '@/lib/content';
 import { localizedPath } from '@/lib/i18n/paths';
 import type { Locale } from '@/types';
-import { LOCALES } from '@/types';
+import { LOCALES, LOCALE_META } from '@/types';
 
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 export const absoluteUrl = (path: string) => `${site.origin}${BASE_PATH}${path}`;
@@ -24,7 +24,7 @@ export function pageMetadata(locale: Locale, page: string, opts: { noindex?: boo
     alternates: {
       canonical: absoluteUrl(path),
       languages: {
-        ...Object.fromEntries(LOCALES.map((l) => [l, absoluteUrl(localizedPath(l, `/${page}`))])),
+        ...Object.fromEntries(LOCALES.map((l) => [LOCALE_META[l].hreflang, absoluteUrl(localizedPath(l, `/${page}`))])),
         'x-default': absoluteUrl(localizedPath('fr', `/${page}`)),
       },
     },
@@ -34,7 +34,8 @@ export function pageMetadata(locale: Locale, page: string, opts: { noindex?: boo
       title: full,
       description,
       url: absoluteUrl(path),
-      locale: locale === 'fr' ? 'fr_CA' : 'en_CA',
+      locale: LOCALE_META[locale].og,
+      alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => LOCALE_META[l].og),
     },
     icons: { icon: `${BASE_PATH}/icon.webp` },
   };

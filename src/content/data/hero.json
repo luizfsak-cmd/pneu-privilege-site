@@ -1,69 +1,95 @@
 {
   "eyebrow": {
     "fr": "Service à domicile",
-    "en": "Mobile tire service"
+    "en": "Mobile tire service",
+    "pt": "Serviço a domicílio",
+    "es": "Servicio a domicilio"
   },
   "title": {
     "fr": "Vos pneus. Votre domicile. Votre tranquillité.",
-    "en": "Your tires. Your home. Your peace of mind."
+    "en": "Your tires. Your home. Your peace of mind.",
+    "pt": "Seus pneus. Sua casa. Sua tranquilidade.",
+    "es": "Sus neumáticos. Su hogar. Su tranquilidad."
   },
   "lead": {
     "fr": "Changement, installation et équilibrage de pneus, directement chez vous.",
-    "en": "Tire changes, installation and balancing, right at your home."
+    "en": "Tire changes, installation and balancing, right at your home.",
+    "pt": "Troca, instalação e balanceamento de pneus, direto na sua casa.",
+    "es": "Cambio, instalación y balanceo de neumáticos, directamente en su domicilio."
   },
   "primaryCta": {
     "fr": "Calculer mon prix",
-    "en": "Calculate my price"
+    "en": "Calculate my price",
+    "pt": "Calcular meu preço",
+    "es": "Calcular mi precio"
   },
   "secondaryCta": {
     "fr": "Prendre rendez-vous",
-    "en": "Book an appointment"
+    "en": "Book an appointment",
+    "pt": "Agendar",
+    "es": "Reservar una cita"
   },
   "facts": [
     {
       "fr": "Un seul déplacement par adresse",
-      "en": "One trip per address"
+      "en": "One trip per address",
+      "pt": "Um único deslocamento por endereço",
+      "es": "Un solo desplazamiento por dirección"
     },
     {
       "fr": "Rabais dès le 2e véhicule",
-      "en": "Discount from the 2nd vehicle"
+      "en": "Discount from the 2nd vehicle",
+      "pt": "Desconto a partir do 2º veículo",
+      "es": "Descuento desde el 2.º vehículo"
     },
     {
       "fr": "Prix total confirmé avant le rendez-vous",
-      "en": "Total price confirmed before the appointment"
+      "en": "Total price confirmed before the appointment",
+      "pt": "Preço total confirmado antes do agendamento",
+      "es": "Precio total confirmado antes de la cita"
     }
   ],
   "startingPrices": {
     "title": {
       "fr": "Prix de départ",
-      "en": "Starting prices"
+      "en": "Starting prices",
+      "pt": "Preços a partir de",
+      "es": "Precios desde"
     },
     "items": [
       {
         "label": {
           "fr": "Changement sur roues, auto",
-          "en": "Tires on wheels, car"
+          "en": "Tires on wheels, car",
+          "pt": "Troca nas rodas, carro",
+          "es": "Cambio sobre llantas, auto"
         },
         "cents": 8500
       },
       {
         "label": {
           "fr": "Montage et équilibrage, auto",
-          "en": "Mount and balance, car"
+          "en": "Mount and balance, car",
+          "pt": "Montagem e balanceamento, carro",
+          "es": "Montaje y balanceo, auto"
         },
         "cents": 11000
       },
       {
         "label": {
           "fr": "Réparation de crevaison",
-          "en": "Puncture repair"
+          "en": "Puncture repair",
+          "pt": "Reparo de furo",
+          "es": "Reparación de pinchazo"
         },
         "cents": 2000
       }
     ],
     "note": {
       "fr": "Déplacement en sus selon la distance. Taxes en sus si applicables.",
-      "en": "Travel extra, based on distance. Plus taxes if applicable."
+      "en": "Travel extra, based on distance. Plus taxes if applicable.",
+      "pt": "Deslocamento à parte, conforme a distância. Impostos não inclusos, se aplicáveis.",
+      "es": "Desplazamiento aparte, según la distancia. Impuestos no incluidos, si corresponden."
     }
   }
 }

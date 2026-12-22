@@ -238,8 +238,8 @@ export function Calculator({ locale, strings, ui, contact, coupons, demo, promoA
         <p className="fineprint" id={dateNoteId}>{ui['calc.dateNote']}</p>
         <p className="status" id="r-status" role="status" aria-live="polite">{status}</p>
         <div className={styles.actions}>
-          <a className="btn fill" id="r-wa" href={waHref} target="_blank" rel="noopener noreferrer" aria-disabled={!ready.all || undefined} onClick={guard}>{ui['calc.sendWa']}{demo && <span className={styles.badge}>{locale === 'fr' ? 'démo' : 'demo'}</span>}</a>
-          <a className="btn line" id="r-mail" href={mailHref} aria-disabled={!ready.all || undefined} onClick={guard}>{ui['calc.sendMail']}{demo && <span className={styles.badge}>{locale === 'fr' ? 'démo' : 'demo'}</span>}</a>
+          <a className="btn fill" id="r-wa" href={waHref} target="_blank" rel="noopener noreferrer" aria-disabled={!ready.all || undefined} onClick={guard}>{ui['calc.sendWa']}{demo && <span className={styles.badge}>{ui['calc.demo']}</span>}</a>
+          <a className="btn line" id="r-mail" href={mailHref} aria-disabled={!ready.all || undefined} onClick={guard}>{ui['calc.sendMail']}{demo && <span className={styles.badge}>{ui['calc.demo']}</span>}</a>
           <button className="btn line" id="r-copy" type="button" onClick={copy}>{ui['calc.copy']}</button>
         </div>
       </form>

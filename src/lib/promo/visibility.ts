@@ -12,7 +12,7 @@ export interface VisibilityInput {
 }
 
 /** Páginas onde o modal nunca aparece (confirmação, desinscrição, privacidade, painel). */
-export const SUPPRESSED_PAGES = ['verifier', 'desabonnement', 'confidentialite', 'admin'];
+export const SUPPRESSED_PAGES = ['verifier', 'desabonnement', 'confidentialite', 'conditions', 'admin'];
 
 export function shouldShowPromo(i: VisibilityInput): boolean {
   if (!i.apiConfigured || i.registered || i.shownThisVisit) return false;

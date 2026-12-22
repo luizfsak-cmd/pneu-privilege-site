@@ -38,7 +38,7 @@ export function ClubForm({ locale, labels, strings, whatsapp, demo }: { locale: 
     document.getElementById(`${id}-${first}`)?.focus();
   };
   const copy = async () => {
-    try { await navigator.clipboard.writeText(message); setStatus(strings.okc!); } catch { setStatus(''); showToast(message.slice(0, 0) + (locale === 'fr' ? 'Copie impossible.' : 'Copy failed.'), 3000); }
+    try { await navigator.clipboard.writeText(message); setStatus(strings.okc!); } catch { setStatus(''); showToast(message.slice(0, 0) + strings.copyFail!, 3000); }
   };
   const bad = (k: 'name' | 'phone' | 'ok') => status === strings.bad && ((k === 'name' && clean(name).length < 2) || (k === 'phone' && clean(phone).replace(/\D/g, '').length < 10) || (k === 'ok' && !ok));
 

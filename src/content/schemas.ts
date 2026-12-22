@@ -9,7 +9,7 @@ const rich = z.string().min(1).refine(
   { message: 'Só <b> e <a> são permitidos no texto rico' },
 ).refine((s) => !/href="(?!https:\/\/)/.test(s), { message: 'Links no texto rico devem ser https://' });
 
-export const L = z.object({ fr: rich, en: rich });
+export const L = z.object({ fr: rich, en: rich, pt: rich, es: rich });
 export type LText = z.infer<typeof L>;
 
 const cents = z.number().int().nonnegative();
@@ -130,11 +130,12 @@ export const pricingSchema = z.object({
 });
 
 const strings = z.record(z.string(), z.union([z.string(), z.array(z.string())]));
-export const calculatorStringsSchema = z.object({ fr: strings, en: strings }).refine(
-  (d) => JSON.stringify(Object.keys(d.fr).sort()) === JSON.stringify(Object.keys(d.en).sort()),
-  { message: 'Chaves FR/EN da calculadora divergem' },
+export const calculatorStringsSchema = z.object({ fr: strings, en: strings, pt: strings, es: strings }).refine(
+  (d) => [d.en, d.pt, d.es].every((x) => JSON.stringify(Object.keys(d.fr).sort()) === JSON.stringify(Object.keys(x).sort())),
+  { message: 'Chaves FR/EN/PT/ES da calculadora divergem' },
 );
-export const clubStringsSchema = z.object({ fr: z.record(z.string(), z.string()), en: z.record(z.string(), z.string()) });
+const clubStr = z.record(z.string(), z.string());
+export const clubStringsSchema = z.object({ fr: clubStr, en: clubStr, pt: clubStr, es: clubStr });
 
 export const uiSchema = z.record(z.string(), L);
 
@@ -147,4 +148,5 @@ export const carouselSchema = z.object({
   ).min(3),
 });
 
+export const termsSchema = z.object({ sections: z.array(z.object({ h: L, p: z.array(L).min(1) })).min(1) });
 export const privacySchema = z.object({ sections: z.array(z.object({ h: L, p: z.array(L).min(1) })).min(1) });

@@ -1,5 +1,8 @@
-/** Modelos de e-mail FR/EN. Os e-mails de verificação e de cupom são transacionais (pedidos pelo cliente). */
-export type Lang = 'fr' | 'en';
+/** Modelos de e-mail FR/EN/PT/ES (idioma escolhido pelo cliente). Os e-mails de verificação e de cupom são transacionais (pedidos pelo cliente). */
+export type Lang = 'fr' | 'en' | 'pt' | 'es';
+export const LANGS: readonly Lang[] = ['fr', 'en', 'pt', 'es'];
+export const asLang = (v: unknown): Lang => (typeof v === 'string' && (LANGS as readonly string[]).includes(v) ? (v as Lang) : 'fr');
+const HTML_LANG: Record<Lang, string> = { fr: 'fr-CA', en: 'en-CA', pt: 'pt-BR', es: 'es' };
 export interface Sender { businessName: string; address: string; contactEmail: string }
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
@@ -32,11 +35,39 @@ const T = {
     unsub: 'Unsubscribe',
     sender: 'Sender',
   },
+  pt: {
+    verifySubject: 'Confirme o seu e-mail — Pneu Privilège',
+    verifyHi: (n: string) => `Olá, ${n},`,
+    verifyBody: 'Obrigado pelo seu interesse! Confirme o seu endereço de e-mail para receber o seu código promocional pessoal (10 % de desconto no seu primeiro serviço a domicílio).',
+    verifyBtn: 'Confirmar meu e-mail',
+    verifyNote: 'Este link é válido por 48 horas. Se você não fez este pedido, ignore esta mensagem.',
+    couponSubject: 'Seu código promocional Pneu Privilège',
+    couponBody: (pct: number) => `Aqui está o seu código pessoal: ${pct} % de desconto no seu primeiro serviço a domicílio. É de uso único e vinculado à sua conta.`,
+    couponBtn: 'Usar meu código na calculadora',
+    referral: 'Seu código de indicação pessoal (5 % por cliente indicado que realizar um serviço):',
+    marketing: 'Você escolheu receber as nossas ofertas. Pode cancelar a inscrição a qualquer momento:',
+    unsub: 'Cancelar inscrição',
+    sender: 'Remetente',
+  },
+  es: {
+    verifySubject: 'Confirme su correo electrónico — Pneu Privilège',
+    verifyHi: (n: string) => `Hola, ${n}:`,
+    verifyBody: '¡Gracias por su interés! Confirme su dirección de correo electrónico para recibir su código promocional personal (10 % de descuento en su primer servicio a domicilio).',
+    verifyBtn: 'Confirmar mi correo',
+    verifyNote: 'Este enlace es válido por 48 horas. Si usted no hizo esta solicitud, ignore este mensaje.',
+    couponSubject: 'Su código promocional de Pneu Privilège',
+    couponBody: (pct: number) => `Aquí está su código personal: ${pct} % de descuento en su primer servicio a domicilio. Es de un solo uso y está vinculado a su cuenta.`,
+    couponBtn: 'Usar mi código en la calculadora',
+    referral: 'Su código de recomendación personal (5 % por cada cliente recomendado que realice un servicio):',
+    marketing: 'Usted eligió recibir nuestras ofertas. Puede darse de baja en cualquier momento:',
+    unsub: 'Darme de baja',
+    sender: 'Remitente',
+  },
 } as const;
 
 function frame(lang: Lang, s: Sender, inner: string): string {
   const t = T[lang];
-  return `<!doctype html><html lang="${lang}"><body style="margin:0;background:#0b0b0c;font-family:Arial,Helvetica,sans-serif;color:#f4f1e8"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px"><table role="presentation" width="560" style="max-width:560px;background:#17191c;border-top:4px solid #ffd326;border-radius:6px"><tr><td style="padding:28px">${inner}<hr style="border:0;border-top:1px solid #2f3236;margin:24px 0"><p style="font-size:12px;color:#b4b5ba;margin:0">${t.sender} : ${esc(s.businessName)}, ${esc(s.address)} — ${esc(s.contactEmail)}</p></td></tr></table></td></tr></table></body></html>`;
+  return `<!doctype html><html lang="${HTML_LANG[lang]}"><body style="margin:0;background:#0b0b0c;font-family:Arial,Helvetica,sans-serif;color:#f4f1e8"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px"><table role="presentation" width="560" style="max-width:560px;background:#17191c;border-top:4px solid #ffd326;border-radius:6px"><tr><td style="padding:28px">${inner}<hr style="border:0;border-top:1px solid #2f3236;margin:24px 0"><p style="font-size:12px;color:#b4b5ba;margin:0">${t.sender} : ${esc(s.businessName)}, ${esc(s.address)} — ${esc(s.contactEmail)}</p></td></tr></table></td></tr></table></body></html>`;
 }
 const button = (href: string, label: string) => `<p><a href="${esc(href)}" style="display:inline-block;background:#ffd326;color:#0b0b0c;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:4px">${esc(label)}</a></p>`;
 

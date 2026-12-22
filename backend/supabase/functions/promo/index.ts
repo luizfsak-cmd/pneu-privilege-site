@@ -4,7 +4,7 @@
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 import { PRIVACY_VERSION, CONSENT_TEXT_VERSION, validateSignup } from '../_shared/normalize.ts';
 import { hmacHex, isToken, newToken, safeEqual, sha256Hex } from '../_shared/token.ts';
-import { couponEmail, verificationEmail, type Lang, type Sender } from '../_shared/emails.ts';
+import { asLang, couponEmail, verificationEmail, type Sender } from '../_shared/emails.ts';
 
 const env = (k: string) => Deno.env.get(k) ?? '';
 const SITE_URL = env('SITE_URL').replace(/\/$/, '');        // ex.: https://luizfsak-cmd.github.io/pneu-privilege-site
@@ -63,7 +63,7 @@ Deno.serve(async (req) => {
       if (error) throw error;
       // « exists »: resposta idêntica (não revela se o e-mail já está cadastrado) e nenhum novo cupom.
       if (data.status === 'created' || data.status === 'resent') {
-        const lang = (data.locale as Lang) ?? 'fr';
+        const lang = asLang(data.locale);
         await sendMail(data.email, verificationEmail(lang, sender, data.first_name, `${SITE_URL}/${lang}/verifier/?token=${token}`));
       }
       return json({ status: 'sent' }, 200, origin);
@@ -74,7 +74,7 @@ Deno.serve(async (req) => {
       const { data, error } = await db.rpc('app_verify', { p_token_hash: await sha256Hex(body.token) });
       if (error) throw error;
       if (data.status !== 'ok') return json({ status: data.status }, 200, origin);
-      const lang = (data.locale as Lang) ?? 'fr';
+      const lang = asLang(data.locale);
       if (data.first_time) {                                  // e-mail do cupom enviado uma única vez
         const t = await hmacHex(env('UNSUB_SECRET'), data.customer_id);
         await sendMail(data.email, couponEmail(lang, sender, {

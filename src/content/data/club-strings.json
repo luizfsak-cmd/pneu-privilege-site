@@ -10,7 +10,8 @@
     "ok": "J'accepte la conservation de mes renseignements pour ma fiche de services",
     "rem": "J'autorise les rappels de printemps et d'automne par WhatsApp",
     "bad": "Entrez votre nom et votre téléphone, et acceptez la conservation de votre fiche.",
-    "okc": "Message copié."
+    "okc": "Message copié.",
+    "copyFail": "Copie impossible."
   },
   "en": {
     "h": "Hello Pneu Privilège, I would like to join Club Privilège.",
@@ -23,6 +24,35 @@
     "ok": "I agree to the keeping of my information for my service record",
     "rem": "I allow spring and fall reminders on WhatsApp",
     "bad": "Enter your name and phone, and agree to the keeping of your record.",
-    "okc": "Message copied."
+    "okc": "Message copied.",
+    "copyFail": "Copy failed."
+  },
+  "pt": {
+    "h": "Olá, Pneu Privilège, quero entrar no Clube Privilège.",
+    "nm": "Nome",
+    "ph": "Telefone",
+    "veh": "Veículo",
+    "sz": "Pneus",
+    "yes": "Sim",
+    "no": "Não",
+    "ok": "Aceito que as minhas informações sejam guardadas na minha ficha de serviços",
+    "rem": "Autorizo lembretes de primavera e outono por WhatsApp",
+    "bad": "Informe o seu nome e telefone e aceite a guarda da sua ficha.",
+    "okc": "Mensagem copiada.",
+    "copyFail": "Não foi possível copiar."
+  },
+  "es": {
+    "h": "Hola, Pneu Privilège, quiero unirme al Club Privilège.",
+    "nm": "Nombre",
+    "ph": "Teléfono",
+    "veh": "Vehículo",
+    "sz": "Neumáticos",
+    "yes": "Sí",
+    "no": "No",
+    "ok": "Acepto que se conserve mi información en mi ficha de servicios",
+    "rem": "Autorizo recordatorios de primavera y otoño por WhatsApp",
+    "bad": "Indique su nombre y teléfono y acepte la conservación de su ficha.",
+    "okc": "Mensaje copiado.",
+    "copyFail": "No se pudo copiar."
   }
 }

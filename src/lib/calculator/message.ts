@@ -5,9 +5,9 @@ import { clean, kmText, money } from './format';
 import type { AppliedCoupon, CalcItem, GroupedRow, Vehicle } from './types';
 
 export const CATEGORY_LABEL: Record<Category, Record<Locale, string>> = {
-  car: { fr: 'Auto', en: 'Car' },
-  suv: { fr: 'VUS / fourgonnette', en: 'SUV / van' },
-  truck: { fr: 'Camionnette', en: 'Pickup' },
+  car: { fr: 'Auto', en: 'Car', pt: 'Carro', es: 'Auto' },
+  suv: { fr: 'VUS / fourgonnette', en: 'SUV / van', pt: 'SUV / van', es: 'SUV / van' },
+  truck: { fr: 'Camionnette', en: 'Pickup', pt: 'Picape', es: 'Camioneta (pickup)' },
 };
 
 /** Textos da calculadora no idioma pedido. */

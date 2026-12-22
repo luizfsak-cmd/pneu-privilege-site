@@ -1,0 +1,148 @@
+{
+  "sections": [
+    {
+      "h": {
+        "fr": "Objet et acceptation",
+        "en": "Purpose and acceptance",
+        "pt": "Objeto e aceitação",
+        "es": "Objeto y aceptación"
+      },
+      "p": [
+        {
+          "fr": "Les présentes conditions encadrent l’utilisation du site de Pneu Privilège et de son service de pneus à domicile à Montréal (Québec). En utilisant le site, le calculateur ou la demande de rendez-vous, vous les acceptez.",
+          "en": "These terms govern the use of the Pneu Privilège website and its mobile tire service in Montréal, Québec. By using the site, the calculator or the appointment request, you accept them.",
+          "pt": "Estes termos regem o uso do site da Pneu Privilège e do seu serviço de pneus a domicílio em Montréal (Québec). Ao usar o site, a calculadora ou o pedido de agendamento, você os aceita.",
+          "es": "Estos términos rigen el uso del sitio de Pneu Privilège y de su servicio de neumáticos a domicilio en Montréal (Québec). Al usar el sitio, la calculadora o la solicitud de cita, usted los acepta."
+        }
+      ]
+    },
+    {
+      "h": {
+        "fr": "Estimations et prix",
+        "en": "Estimates and prices",
+        "pt": "Estimativas e preços",
+        "es": "Estimaciones y precios"
+      },
+      "p": [
+        {
+          "fr": "Les prix sont en dollars canadiens, taxes en sus si applicables. Le calculateur produit une estimation non contractuelle: le prix final est confirmé avec vous avant le rendez-vous. Les tarifs par catégorie de véhicule, les suppléments et les rabais affichés sur le site sont ceux qui servent à établir cette estimation.",
+          "en": "Prices are in Canadian dollars, plus applicable taxes. The calculator produces a non-binding estimate: the final price is confirmed with you before the appointment. The rates by vehicle category, surcharges and discounts shown on the site are the ones used to produce this estimate.",
+          "pt": "Os preços são em dólares canadenses, impostos não inclusos, se aplicáveis. A calculadora gera uma estimativa não contratual: o preço final é confirmado com você antes do agendamento. As tarifas por categoria de veículo, os adicionais e os descontos exibidos no site são os usados para gerar essa estimativa.",
+          "es": "Los precios están en dólares canadienses, impuestos no incluidos si corresponden. La calculadora genera una estimación no contractual: el precio final se confirma con usted antes de la cita. Las tarifas por categoría de vehículo, los recargos y los descuentos mostrados en el sitio son los que se usan para generar esta estimación."
+        }
+      ]
+    },
+    {
+      "h": {
+        "fr": "Déplacement et zone de service",
+        "en": "Travel fee and service area",
+        "pt": "Deslocamento e área de atendimento",
+        "es": "Desplazamiento y zona de servicio"
+      },
+      "p": [
+        {
+          "fr": "Le déplacement coûte 10 $ de base plus 1,50 $ par kilomètre, calculé en ligne droite plus 20 % entre notre point de départ et votre adresse. Un seul déplacement est facturé par adresse, quel que soit le nombre de véhicules. Notre zone de service s’étend jusqu’à 100 km de notre point de départ; les flottes de plus de 10 véhicules font exception et sont confirmées au cas par cas.",
+          "en": "The travel fee is $10 base plus $1.50 per kilometre, calculated as a straight line plus 20 % between our starting point and your address. A single trip is charged per address, regardless of the number of vehicles. Our service area extends up to 100 km from our starting point; fleets of more than 10 vehicles are an exception and are confirmed case by case.",
+          "pt": "O deslocamento custa $10 de base mais $1,50 por quilômetro, calculado em linha reta mais 20 % entre o nosso ponto de partida e o seu endereço. Cobra-se um único deslocamento por endereço, qualquer que seja o número de veículos. A nossa área de atendimento vai até 100 km do nosso ponto de partida; frotas de mais de 10 veículos são uma exceção e são confirmadas caso a caso.",
+          "es": "El desplazamiento cuesta $10 de base más $1.50 por kilómetro, calculado en línea recta más 20 % entre nuestro punto de partida y su dirección. Se cobra un solo desplazamiento por dirección, sea cual sea el número de vehículos. Nuestra zona de servicio llega hasta 100 km de nuestro punto de partida; las flotas de más de 10 vehículos son una excepción y se confirman caso por caso."
+        }
+      ]
+    },
+    {
+      "h": {
+        "fr": "Rendez-vous et horaires",
+        "en": "Appointments and hours",
+        "pt": "Agendamentos e horários",
+        "es": "Citas y horarios"
+      },
+      "p": [
+        {
+          "fr": "Les rendez-vous se prennent du lundi au samedi, de 7 h à 19 h, sur confirmation. Nous ne servons pas le dimanche. Une demande peut compter jusqu’à 50 véhicules à la même adresse. La demande envoyée par le calculateur n’est pas une réservation: le rendez-vous n’est établi qu’une fois l’heure et le prix total confirmés par Pneu Privilège.",
+          "en": "Appointments are available Monday to Saturday, 7 a.m. to 7 p.m., subject to confirmation. We do not serve on Sundays. A request may include up to 50 vehicles at the same address. The request sent from the calculator is not a booking: the appointment is only set once Pneu Privilège has confirmed the time and the total price.",
+          "pt": "Os agendamentos são feitos de segunda a sábado, das 7 h às 19 h, sob confirmação. Não atendemos aos domingos. Um pedido pode incluir até 50 veículos no mesmo endereço. O pedido enviado pela calculadora não é uma reserva: o agendamento só é estabelecido depois que a Pneu Privilège confirma o horário e o preço total.",
+          "es": "Las citas se programan de lunes a sábado, de 7 h a 19 h, sujetas a confirmación. No atendemos los domingos. Una solicitud puede incluir hasta 50 vehículos en la misma dirección. La solicitud enviada desde la calculadora no es una reserva: la cita solo queda establecida cuando Pneu Privilège confirma la hora y el precio total."
+        }
+      ]
+    },
+    {
+      "h": {
+        "fr": "Pneus et jantes fournis par le client",
+        "en": "Tires and wheels supplied by the customer",
+        "pt": "Pneus e rodas fornecidos pelo cliente",
+        "es": "Neumáticos y llantas proporcionados por el cliente"
+      },
+      "p": [
+        {
+          "fr": "Vous fournissez vos pneus et vos jantes. Nous refusons d’installer des pneus qui ont dépassé leur date de validité (code DOT) et, pour votre sécurité, nous pouvons déconseiller ou refuser l’installation d’un pneu endommagé. La réparation d’une crevaison par mèche n’est possible que si le pneu convient à ce type de réparation, après examen.",
+          "en": "You supply your own tires and wheels. We refuse to install tires that are past their expiry date (DOT code) and, for your safety, we may advise against or refuse to install a damaged tire. A puncture can only be repaired with a plug if the tire is suitable for this type of repair, after inspection.",
+          "pt": "Você fornece os seus pneus e as suas rodas. Recusamos instalar pneus que passaram da data de validade (código DOT) e, pela sua segurança, podemos desaconselhar ou recusar a instalação de um pneu danificado. O reparo de um furo com tira de borracha só é possível se o pneu for adequado a esse tipo de reparo, após exame.",
+          "es": "Usted proporciona sus neumáticos y sus llantas. Rechazamos instalar neumáticos que superaron su fecha de validez (código DOT) y, por su seguridad, podemos desaconsejar o rechazar la instalación de un neumático dañado. La reparación de un pinchazo con tira solo es posible si el neumático es apto para este tipo de reparación, tras su examen."
+        }
+      ]
+    },
+    {
+      "h": {
+        "fr": "Rabais, codes promotionnels et recommandation",
+        "en": "Discounts, promo codes and referrals",
+        "pt": "Descontos, códigos promocionais e indicações",
+        "es": "Descuentos, códigos promocionales y recomendaciones"
+      },
+      "p": [
+        {
+          "fr": "Les rabais s’appliquent aux services, jamais au déplacement. Ils ne se cumulent pas entre eux (rabais du 2e véhicule, rabais flotte, plan annuel, code nouveau client): le plus avantageux s’applique. Le rabais de recommandation est de 5 % par client recommandé qui réalise un service, et les rabais s’additionnent pendant un an. Un code promotionnel personnel est à usage unique et non transférable; Pneu Privilège peut refuser un code expiré, déjà utilisé ou obtenu en double.",
+          "en": "Discounts apply to services, never to the travel fee. They cannot be combined with one another (2nd vehicle discount, fleet discount, annual plan, new customer code): the most advantageous one applies. The referral discount is 5 % per referred customer who completes a service, and the discounts add up for one year. A personal promo code is single-use and non-transferable; Pneu Privilège may refuse a code that is expired, already used or obtained more than once.",
+          "pt": "Os descontos valem para os serviços, nunca para o deslocamento. Não são cumulativos entre si (desconto do 2º veículo, desconto de frota, plano anual, código de cliente novo): vale o mais vantajoso. O desconto por indicação é de 5 % por cliente indicado que realizar um serviço, e os descontos se somam durante um ano. Um código promocional pessoal é de uso único e intransferível; a Pneu Privilège pode recusar um código expirado, já utilizado ou obtido em duplicidade.",
+          "es": "Los descuentos se aplican a los servicios, nunca al desplazamiento. No se acumulan entre sí (descuento del 2.º vehículo, descuento de flota, plan anual, código de cliente nuevo): se aplica el más conveniente. El descuento por recomendación es de 5 % por cada cliente recomendado que realice un servicio, y los descuentos se suman durante un año. Un código promocional personal es de un solo uso e intransferible; Pneu Privilège puede rechazar un código caducado, ya utilizado u obtenido por duplicado."
+        }
+      ]
+    },
+    {
+      "h": {
+        "fr": "Renseignements personnels et communications",
+        "en": "Personal information and communications",
+        "pt": "Informações pessoais e comunicações",
+        "es": "Información personal y comunicaciones"
+      },
+      "p": [
+        {
+          "fr": "Les renseignements que vous nous transmettez sont traités selon notre politique de confidentialité, qui fait partie des présentes conditions. Les communications commerciales exigent votre consentement distinct et facultatif, et vous pouvez vous désabonner en tout temps. Vous pouvez choisir la langue de vos communications; elle est conservée avec votre inscription.",
+          "en": "The information you send us is handled according to our privacy policy, which forms part of these terms. Commercial communications require your separate, optional consent, and you can unsubscribe at any time. You can choose the language of your communications; it is kept with your registration.",
+          "pt": "As informações que você nos envia são tratadas conforme a nossa política de privacidade, que faz parte destes termos. As comunicações comerciais exigem o seu consentimento separado e opcional, e você pode cancelar a inscrição a qualquer momento. Você pode escolher o idioma das suas comunicações; ele é guardado com o seu cadastro.",
+          "es": "La información que nos envía se trata conforme a nuestra política de privacidad, que forma parte de estos términos. Las comunicaciones comerciales requieren su consentimiento separado y opcional, y puede darse de baja en cualquier momento. Puede elegir el idioma de sus comunicaciones; se conserva con su inscripción."
+        }
+      ]
+    },
+    {
+      "h": {
+        "fr": "Limites du site et droit applicable",
+        "en": "Site limits and governing law",
+        "pt": "Limites do site e lei aplicável",
+        "es": "Límites del sitio y ley aplicable"
+      },
+      "p": [
+        {
+          "fr": "Nous nous efforçons de garder le site exact et à jour, mais il est fourni tel quel et ses informations (y compris les sources officielles citées) peuvent évoluer. Les présentes conditions sont régies par les lois du Québec et les lois fédérales du Canada qui s’y appliquent. Rien ici ne limite les droits que la loi vous reconnaît comme consommateur.",
+          "en": "We work to keep the site accurate and up to date, but it is provided as is and its information (including the official sources cited) may change. These terms are governed by the laws of Québec and the federal laws of Canada that apply there. Nothing here limits the rights the law gives you as a consumer.",
+          "pt": "Procuramos manter o site correto e atualizado, mas ele é fornecido no estado em que se encontra e as suas informações (inclusive as fontes oficiais citadas) podem mudar. Estes termos são regidos pelas leis de Québec e pelas leis federais do Canadá aplicáveis. Nada aqui limita os direitos que a lei lhe reconhece como consumidor.",
+          "es": "Nos esforzamos por mantener el sitio exacto y actualizado, pero se ofrece tal cual y su información (incluidas las fuentes oficiales citadas) puede cambiar. Estos términos se rigen por las leyes de Québec y las leyes federales de Canadá que apliquen. Nada aquí limita los derechos que la ley le reconoce como consumidor."
+        }
+      ]
+    },
+    {
+      "h": {
+        "fr": "Langues et mises à jour",
+        "en": "Languages and updates",
+        "pt": "Idiomas e atualizações",
+        "es": "Idiomas y actualizaciones"
+      },
+      "p": [
+        {
+          "fr": "Le site est offert en français, en anglais, en portugais et en espagnol. Les versions anglaise, portugaise et espagnole sont des traductions de courtoisie: en cas de divergence, le texte français prévaut. Version du 21 décembre 2026. Nous indiquerons ici toute modification importante. Pour toute question: {email}.",
+          "en": "The site is offered in French, English, Portuguese and Spanish. The English, Portuguese and Spanish versions are courtesy translations: if they differ, the French text prevails. Version of December 21, 2026. We will indicate any important change here. For any question: {email}.",
+          "pt": "O site é oferecido em francês, inglês, português e espanhol. As versões em inglês, português e espanhol são traduções de cortesia: em caso de divergência, prevalece o texto em francês. Versão de 21 de dezembro de 2026. Indicaremos aqui qualquer alteração importante. Para qualquer dúvida: {email}.",
+          "es": "El sitio se ofrece en francés, inglés, portugués y español. Las versiones en inglés, portugués y español son traducciones de cortesía: en caso de discrepancia, prevalece el texto en francés. Versión del 21 de diciembre de 2026. Indicaremos aquí cualquier modificación importante. Para cualquier consulta: {email}."
+        }
+      ]
+    }
+  ]
+}

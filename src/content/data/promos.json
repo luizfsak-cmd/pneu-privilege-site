@@ -4,14 +4,18 @@
       "href": "/tarifs#nouveau-client",
       "text": {
         "fr": "<b>Nouveau client: −10 %</b> avec le code BIENVENUE10",
-        "en": "<b>New customer: 10% off</b> with code BIENVENUE10"
+        "en": "<b>New customer: 10% off</b> with code BIENVENUE10",
+        "pt": "<b>Cliente novo: −10 %</b> com o código BIENVENUE10",
+        "es": "<b>Cliente nuevo: −10 %</b> con el código BIENVENUE10"
       }
     },
     {
       "href": "/tarifs#recommandation",
       "text": {
         "fr": "<b>Recommandez-nous: −5 %</b> par client recommandé",
-        "en": "<b>Refer a friend: 5% off</b> per referred customer"
+        "en": "<b>Refer a friend: 5% off</b> per referred customer",
+        "pt": "<b>Indique-nos: −5 %</b> por cliente indicado",
+        "es": "<b>Recomiéndenos: −5 %</b> por cliente recomendado"
       }
     }
   ]

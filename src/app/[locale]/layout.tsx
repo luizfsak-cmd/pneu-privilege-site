@@ -7,7 +7,7 @@ import { PromoModal } from '@/components/promo/PromoModal';
 import { Toast } from '@/components/ui/Toast';
 import { getUi, site, uiKeys } from '@/lib/content';
 import { LocaleProvider } from '@/lib/i18n/context';
-import { LOCALES, isLocale } from '@/types';
+import { LOCALES, LOCALE_META, isLocale } from '@/types';
 import { barlow, barlowCondensed } from '../fonts';
 import '@/styles/globals.css';
 
@@ -22,7 +22,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const ui = getUi(locale);
   const promoLabels = Object.fromEntries(uiKeys().filter((k) => k.startsWith('promo.')).map((k) => [k, ui(k)]));
   return (
-    <html lang={locale} className={`${barlow.variable} ${barlowCondensed.variable}`}>
+    <html lang={LOCALE_META[locale].htmlLang} className={`${barlow.variable} ${barlowCondensed.variable}`}>
       <body>
         <a className="skip" href="#main">{ui('skip')}</a>
         <TestBar locale={locale} />
