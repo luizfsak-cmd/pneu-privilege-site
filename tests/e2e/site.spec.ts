@@ -266,3 +266,25 @@ test('mobile: titre, description et deux boutons visibles sans défilement', asy
     }
   }
 });
+
+test.describe('seção « Nos services »: artes oficiais', () => {
+  for (const lang of ['fr', 'en', 'pt', 'es']) {
+    test(`artes 1:1 sem corte, lazy, modal (${lang})`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      const bad: string[] = [];
+      page.on('response', (r) => { if (r.status() >= 400) bad.push(r.url()); });
+      await page.goto(`/${lang}/`);
+      const imgs = page.locator('#car-h').locator('xpath=ancestor::section').locator('img');
+      await expect(imgs).toHaveCount(5);
+      const info = await imgs.evaluateAll((els) => els.map((e) => { const i = e as HTMLImageElement; const r = i.getBoundingClientRect(); return { src: i.getAttribute('src'), alt: i.alt, lazy: i.loading, fit: getComputedStyle(i).objectFit, ratio: Math.round((r.width / r.height) * 100) / 100 }; }));
+      for (const x of info) { expect(x.src).toMatch(/\/img\/services\/service-[a-z-]+\.webp$/); expect(x.alt.length).toBeGreaterThan(8); expect(x.lazy).toBe('lazy'); expect(x.fit).toBe('contain'); expect(x.ratio).toBe(1); }
+      expect(new Set(info.map((x) => x.src)).size).toBe(5);
+      await page.locator('#car-h').locator('xpath=ancestor::section').getByRole('button', { name: /^(Agrandir|Enlarge|Ampliar)/ }).first().click();
+      const dlg = page.locator('dialog[open]');
+      await expect(dlg).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(dlg).toHaveCount(0);
+      expect(bad).toEqual([]);
+    });
+  }
+});

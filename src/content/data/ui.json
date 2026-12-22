@@ -1348,5 +1348,89 @@
     "en": "Terms of use for the Pneu Privilège website and services: estimates, travel fee, promo codes, referrals and privacy.",
     "pt": "Condições de uso do site e dos serviços da Pneu Privilège: estimativas, deslocamento, cupons, indicações e privacidade.",
     "es": "Condiciones de uso del sitio y de los servicios de Pneu Privilège: estimaciones, desplazamiento, cupones, recomendaciones y privacidad."
+  },
+  "img.swap": {
+    "fr": "Changement de pneus: technicien utilisant une clé à chocs sur une roue",
+    "en": "Tire change: technician using an impact wrench on a wheel",
+    "pt": "Troca de pneus: técnico usando uma chave de impacto em uma roda",
+    "es": "Cambio de neumáticos: técnico usando una llave de impacto en una rueda"
+  },
+  "img.mount": {
+    "fr": "Équilibrage: machine à équilibrer les roues",
+    "en": "Balancing: wheel balancing machine",
+    "pt": "Balanceamento: máquina balanceadora de rodas",
+    "es": "Balanceo: máquina balanceadora de ruedas"
+  },
+  "img.repair": {
+    "fr": "Petites réparations: vis plantée dans un pneu",
+    "en": "Small repairs: screw in a tire",
+    "pt": "Pequenos reparos: parafuso em um pneu",
+    "es": "Pequeñas reparaciones: tornillo clavado en un neumático"
+  },
+  "img.rims": {
+    "fr": "Changement de jantes: jantes en alliage",
+    "en": "Wheel change: alloy wheels",
+    "pt": "Troca de rodas: rodas de liga leve",
+    "es": "Cambio de llantas: llantas de aleación"
+  },
+  "img.more": {
+    "fr": "Et plus encore: pneu avec effets de feu et de glace",
+    "en": "And more: tire with fire and ice effects",
+    "pt": "E muito mais: pneu com efeitos de fogo e gelo",
+    "es": "Y mucho más: neumático con efectos de fuego y hielo"
+  },
+  "car.zoom": {
+    "fr": "Agrandir l’image: {t}",
+    "en": "Enlarge image: {t}",
+    "pt": "Ampliar a imagem: {t}",
+    "es": "Ampliar la imagen: {t}"
+  },
+  "car.zoomClose": {
+    "fr": "Fermer l’image",
+    "en": "Close image",
+    "pt": "Fechar a imagem",
+    "es": "Cerrar la imagen"
+  },
+  "car.rims.title": {
+    "fr": "Changement de jantes",
+    "en": "Wheel change",
+    "pt": "Troca de rodas",
+    "es": "Cambio de llantas"
+  },
+  "car.rims.price": {
+    "fr": "Prix sur demande",
+    "en": "Price on request",
+    "pt": "Preço sob consulta",
+    "es": "Precio a consultar"
+  },
+  "car.rims.body": {
+    "fr": "Besoin de changer vos jantes? Écrivez-nous votre véhicule et vos jantes: nous confirmons si nous pouvons le faire et le prix.",
+    "en": "Need to change your wheels? Send us your vehicle and wheels: we confirm whether we can do it and the price.",
+    "pt": "Precisa trocar as suas rodas? Envie o seu veículo e as suas rodas: confirmamos se podemos fazer e o preço.",
+    "es": "¿Necesita cambiar sus llantas? Envíenos su vehículo y sus llantas: confirmamos si podemos hacerlo y el precio."
+  },
+  "car.more.title": {
+    "fr": "Et plus encore",
+    "en": "And more",
+    "pt": "E muito mais",
+    "es": "Y mucho más"
+  },
+  "car.more.price": {
+    "fr": "Sur demande",
+    "en": "On request",
+    "pt": "Sob consulta",
+    "es": "A consultar"
+  },
+  "car.more.body": {
+    "fr": "Une autre demande liée à vos pneus? Contactez-nous: nous vous disons si nous pouvons vous aider.",
+    "en": "Another tire-related request? Contact us: we will tell you whether we can help.",
+    "pt": "Outro pedido relacionado aos seus pneus? Fale conosco: dizemos se podemos ajudar.",
+    "es": "¿Otra solicitud relacionada con sus neumáticos? Contáctenos: le diremos si podemos ayudarle."
+  },
+  "car.contact": {
+    "fr": "Nous contacter",
+    "en": "Contact us",
+    "pt": "Falar conosco",
+    "es": "Contáctenos"
   }
 }

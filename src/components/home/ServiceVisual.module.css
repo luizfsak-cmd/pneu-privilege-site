@@ -1,4 +1,0 @@
-.v { position: relative; display: grid; place-items: center; height: 150px; background: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; color: var(--line-strong); }
-.v::before { content: ''; position: absolute; left: -10%; top: 0; bottom: 0; width: 26%; background: var(--yellow); transform: skewX(-20deg); opacity: 0.9; }
-.rim { position: absolute; width: 78%; height: auto; right: -6%; }
-.icon { position: relative; color: var(--ice); }

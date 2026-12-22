@@ -13,8 +13,8 @@
 .arrow { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: transparent; color: var(--ice); border: 1px solid var(--ice-line); border-radius: var(--radius); cursor: pointer; transition: background-color 0.18s var(--ease), transform 0.18s var(--ease); }
 .arrow:hover:not(:disabled) { background: var(--ice-bg); }
 .arrow:disabled { color: var(--line-strong); border-color: var(--line); cursor: not-allowed; }
-.dots { display: flex; gap: 0; }
-.dot { position: relative; width: 44px; height: 44px; background: none; border: 0; cursor: pointer; }
+.dots { display: flex; gap: 0; min-width: 0; flex: 0 1 auto; }
+.dot { position: relative; flex: 0 1 44px; min-width: 20px; height: 44px; background: none; border: 0; cursor: pointer; }
 .dot::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; transform: translate(-50%, -50%) skewX(-20deg); background: var(--line-strong); transition: background-color 0.18s var(--ease), width 0.25s var(--ease); }
 .dot[aria-current='true']::after { background: var(--ice); width: 26px; }
 @media (min-width: 640px) { .slide { flex-basis: 50%; } }

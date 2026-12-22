@@ -26,7 +26,7 @@ describe('conteúdo FR/EN', () => {
     expect(n.slice(0, 5)).toEqual([15, 10, 10, 10, 5]);
   });
   it('carrossel referencia itens existentes; dicas de inverno presentes', () => {
-    getCarousel().items.forEach((i) => expect(i.kind === 'service' ? getServices().items[i.ref] : getDiscounts().items[i.ref]).toBeTruthy());
+    getCarousel().items.forEach((i) => { if (i.kind !== 'extra') expect(i.kind === 'service' ? getServices().items[i.ref] : getDiscounts().items[i.ref]).toBeTruthy(); });
     expect(getTips().tips.length).toBe(5);
   });
 });

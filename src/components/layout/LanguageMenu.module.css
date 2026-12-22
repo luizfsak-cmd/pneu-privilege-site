@@ -11,3 +11,9 @@
   .root { position: static; }
   .list { right: 0.75rem; left: auto; top: calc(100% - 6px); }
 }
+
+/* Très petits écrans: icône seule (le nom accessible contient la langue courante). */
+@media (max-width: 420px) {
+  .btn { padding: 0; justify-content: center; width: 44px; }
+  .btn span { display: none; }
+}

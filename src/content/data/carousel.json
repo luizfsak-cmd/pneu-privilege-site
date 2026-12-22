@@ -1,9 +1,54 @@
 {
   "items": [
-    { "kind": "service", "ref": 0, "service": "swap", "anchor": "changement-sur-roues" },
-    { "kind": "service", "ref": 1, "service": "mount", "anchor": "montage-equilibrage" },
-    { "kind": "service", "ref": 2, "service": "repair", "anchor": "reparation-tpms" },
-    { "kind": "offer", "ref": 3, "service": "plan", "link": "/tarifs#rabais" },
-    { "kind": "offer", "ref": 0, "service": null, "link": "/tarifs#rabais" }
+    {
+      "kind": "service",
+      "ref": 0,
+      "service": "swap",
+      "anchor": "changement-sur-roues",
+      "image": "changement-de-pneus",
+      "imageAlt": "img.swap"
+    },
+    {
+      "kind": "service",
+      "ref": 1,
+      "service": "mount",
+      "anchor": "montage-equilibrage",
+      "image": "equilibrage",
+      "imageAlt": "img.mount"
+    },
+    {
+      "kind": "extra",
+      "extra": "rims",
+      "image": "changement-de-jantes",
+      "imageAlt": "img.rims",
+      "link": "/contact"
+    },
+    {
+      "kind": "service",
+      "ref": 2,
+      "service": "repair",
+      "anchor": "reparation-tpms",
+      "image": "petites-reparations",
+      "imageAlt": "img.repair"
+    },
+    {
+      "kind": "extra",
+      "extra": "more",
+      "image": "et-plus-encore",
+      "imageAlt": "img.more",
+      "link": "/contact"
+    },
+    {
+      "kind": "offer",
+      "ref": 3,
+      "service": "plan",
+      "link": "/tarifs#rabais"
+    },
+    {
+      "kind": "offer",
+      "ref": 0,
+      "service": null,
+      "link": "/tarifs#rabais"
+    }
   ]
 }

@@ -5,21 +5,24 @@ import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { localizedPath } from '@/lib/i18n/paths';
 import type { Locale } from '@/types';
-import { ServiceVisual, type VisualKind } from './ServiceVisual';
+import { ZoomImage } from './ZoomImage';
 import styles from './ServiceCarousel.module.css';
 
 export interface Slide {
   id: string;
-  visual: VisualKind;
+  image?: { src: string; alt: string };
+  detailsLabel?: string;
   title: string;
   price: string;
   body: string;
   detailsHref: string;
   calcHref?: string;
 }
-export interface CarouselLabels { region: string; prev: string; next: string; dots: string; details: string; calc: string; goto: string; slide: string }
+export interface CarouselLabels { region: string; prev: string; next: string; dots: string; details: string; calc: string; goto: string; slide: string; zoom: string; zoomClose: string }
 
 const fill = (s: string, vars: Record<string, number>) => Object.entries(vars).reduce((a, [k, v]) => a.replace(`{${k}}`, String(v)), s);
+
+const fill2 = (s: string, t: string) => s.replace('{t}', t);
 
 /**
  * Carrossel acessível (Embla): swipe/arrasto, botões, indicadores, setas do teclado, sem autoplay.
@@ -72,12 +75,12 @@ export function ServiceCarousel({ locale, slides, labels }: { locale: Locale; sl
           {slides.map((s, i) => (
             <li key={s.id} className={styles.slide} role="group" aria-roledescription="slide" aria-label={fill(labels.slide, { n: i + 1, total: slides.length })}>
               <article className={styles.card}>
-                <ServiceVisual kind={s.visual} />
+                {s.image && <ZoomImage src={s.image.src} alt={s.image.alt} zoomLabel={fill2(labels.zoom, s.title)} closeLabel={labels.zoomClose} />}
                 <h3>{s.title}</h3>
                 <p className={styles.price}>{s.price}</p>
                 <p className={styles.body}>{s.body}</p>
                 <div className={styles.links}>
-                  <Link href={localizedPath(locale, s.detailsHref)}>{labels.details}</Link>
+                  <Link href={localizedPath(locale, s.detailsHref)}>{s.detailsLabel ?? labels.details}</Link>
                   {s.calcHref && <Link className="btn fill" href={localizedPath(locale, s.calcHref)}>{labels.calc}</Link>}
                 </div>
               </article>
