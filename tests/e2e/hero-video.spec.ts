@@ -15,6 +15,7 @@ test('vidéo de fond: lecture réelle, boucle, cover, sans 404 ni erreur console
   const v = page.locator('section[aria-labelledby="hero-title"] video');
   await expect(v).toHaveAttribute('src', /video\/hero-720\.mp4$/);
   await expect.poll(() => v.evaluate((el: HTMLVideoElement) => el.currentTime), { timeout: 25_000 }).toBeGreaterThan(0.5);
+  await expect.poll(() => v.evaluate((el: HTMLVideoElement) => getComputedStyle(el).opacity)).toBe('1'); // fin du fondu d'entrée
   expect(await v.evaluate((el: HTMLVideoElement) => [el.paused, el.muted, el.loop, el.error?.code ?? null, getComputedStyle(el).objectFit, getComputedStyle(el).opacity])).toEqual([false, true, true, null, 'cover', '1']);
   const box = await v.boundingBox();
   const hero = await page.locator('section[aria-labelledby="hero-title"]').boundingBox();
