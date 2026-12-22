@@ -4,7 +4,8 @@ import hero1280 from '@/assets/hero-1280.webp';
 import hero800 from '@/assets/hero-800.webp';
 import hero480 from '@/assets/hero-480.webp';
 import heroMobile from '@/assets/hero-m.webp';
-import { getContact, getHero, getPromos } from '@/lib/content';
+import { getContact, getHero, getPromos, getUi } from '@/lib/content';
+import { HeroVideo } from './HeroVideo';
 import { RichText } from '../ui/RichText';
 import { money } from '@/lib/calculator/format';
 import type { Locale } from '@/types';
@@ -13,12 +14,14 @@ import styles from './Hero.module.css';
 
 /**
  * Hero plein écran avec photo de fond (camion Pneu Privilège, service à domicile) et voile sombre.
+ * Vidéo de fond (HeroVideo, MP4 léger) par-dessus l'image; l'image reste le fallback.
  * Image: quatre fichiers WebP (480/800/1280 + recadrage mobile) servis via <picture>; chargement prioritaire (LCP).
  * Boutons: « Calculer mon prix » → /calculateur ; « Prendre rendez-vous » → formulaire de demande (#request) de la calculatrice.
  * Les règles de prix et la logique de demande ne sont pas touchées ici.
  */
 export function Hero({ locale }: { locale: Locale }) {
   const hero = getHero();
+  const ui = getUi(locale);
   const promo = getPromos().items[0]!;
   const contact = getContact();
   const sp = hero.startingPrices;
@@ -30,6 +33,7 @@ export function Hero({ locale }: { locale: Locale }) {
         <source srcSet={`${hero480.src} 480w, ${hero800.src} 800w, ${hero1280.src} 1280w`} sizes="100vw" type="image/webp" />
         <img src={hero1280.src} width={hero1280.width} height={hero1280.height} alt="" fetchPriority="high" decoding="async" className={styles.img} />
       </picture>
+      <HeroVideo pauseLabel={ui('hero.video.pause')} playLabel={ui('hero.video.play')} />
       <div className={styles.shade} aria-hidden="true" />
 
       <div className={`container ${styles.inner}`}>
