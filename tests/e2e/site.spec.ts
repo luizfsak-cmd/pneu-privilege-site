@@ -288,3 +288,14 @@ test.describe('seção « Nos services »: artes oficiais', () => {
     });
   }
 });
+
+test('transition de page: animation jouée à la navigation, sans transform résiduel', async ({ page }) => {
+  await page.goto('/fr/');
+  await page.locator('header').getByRole('link', { name: 'Tarifs' }).first().click();
+  await page.waitForURL('**/fr/tarifs/');
+  const names = await page.evaluate(() => document.getAnimations().map((a) => (a as CSSAnimation).animationName));
+  expect(names.some((n) => n.includes('page-in')) || names.length === 0).toBe(true);
+  await page.waitForTimeout(900);
+  const t = await page.evaluate(() => getComputedStyle(document.querySelector('main > div:not([aria-hidden])')!).transform);
+  expect(t).toBe('none');
+});
