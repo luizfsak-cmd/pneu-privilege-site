@@ -1,5 +1,3 @@
-import Image from 'next/image';
-import logo from '@/assets/logo.webp';
 import hero1280 from '@/assets/hero-1280.webp';
 import hero800 from '@/assets/hero-800.webp';
 import hero480 from '@/assets/hero-480.webp';
@@ -38,7 +36,6 @@ export function Hero({ locale }: { locale: Locale }) {
 
       <div className={`container ${styles.inner}`}>
         <div className={styles.text}>
-          <Image src={logo} alt="Pneu Privilège" width={88} height={88} priority className={styles.logo} />
           <p className={styles.eyebrow}>{hero.eyebrow[locale]}</p>
           <h1 id="hero-title" className={styles.title}>
             {lines.map((l, i) => <span key={i} className={i === lines.length - 1 ? styles.last : undefined}>{l}</span>)}

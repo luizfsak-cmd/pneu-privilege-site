@@ -5,6 +5,7 @@ export default defineConfig({
   testDir: 'tests/e2e',
   timeout: 45_000,
   fullyParallel: true,
+  workers: 2, // le décodage vidéo en parallèle sature les petites machines de CI
   reporter: 'list',
   use: {
     baseURL: `http://localhost:${port}`,

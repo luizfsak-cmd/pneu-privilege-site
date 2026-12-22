@@ -188,7 +188,8 @@ test.describe('hero', () => {
     await page.goto('/fr/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Vos pneus\.\s*Votre domicile\.\s*Votre tranquillité\./);
     await expect(page.getByText('Changement, installation et équilibrage de pneus, directement chez vous.')).toBeVisible();
-    await expect(page.locator('section[aria-labelledby="hero-title"]').getByRole('img', { name: 'Pneu Privilège' })).toBeVisible();
+    await expect(page.locator('section[aria-labelledby="hero-title"]').getByRole('img', { name: 'Pneu Privilège' })).toHaveCount(0); // logo seulement dans l'en-tête
+    await expect(page.locator('header img').first()).toBeVisible(); // logo originale conservée dans l'en-tête
     await page.locator('section[aria-labelledby="hero-title"]').getByRole('link', { name: 'Calculer mon prix' }).click();
     await page.waitForURL('**/fr/calculateur/');
     await page.goBack();
@@ -222,4 +223,16 @@ test('selo du hero: texte sans la ville', async ({ page }) => {
   await expect(page.locator('section[aria-labelledby="hero-title"] p').first()).toHaveText('Service à domicile');
   await page.goto('/en/');
   await expect(page.locator('section[aria-labelledby="hero-title"] p').first()).toHaveText('Mobile tire service');
+});
+
+test('mobile: titre, description et deux boutons visibles sans défilement', async ({ page }) => {
+  for (const [w, h] of [[390, 844], [360, 780], [412, 915]] as const) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto('/fr/');
+    const hero = page.locator('section[aria-labelledby="hero-title"]');
+    for (const loc of [hero.getByRole('heading', { level: 1 }), hero.getByText('Changement, installation'), hero.getByRole('link', { name: 'Calculer mon prix' }), hero.getByRole('link', { name: 'Prendre rendez-vous' })]) {
+      const b = await loc.boundingBox();
+      expect(b!.y + b!.height, `${w}x${h}`).toBeLessThanOrEqual(h);
+    }
+  }
 });
