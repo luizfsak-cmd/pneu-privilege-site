@@ -670,5 +670,217 @@
   "hero.video.play": {
     "fr": "Lire la vidéo",
     "en": "Play background video"
+  },
+  "promo.title": {
+    "fr": "Bienvenue chez Pneu Privilège !",
+    "en": "Welcome to Pneu Privilège!"
+  },
+  "promo.text": {
+    "fr": "Profitez de 10 % de rabais sur votre premier service à domicile.",
+    "en": "Enjoy 10% off your first at-home service."
+  },
+  "promo.sub": {
+    "fr": "Inscrivez-vous pour obtenir votre code promotionnel personnalisé.",
+    "en": "Sign up to get your personalized promo code."
+  },
+  "promo.cta": {
+    "fr": "Obtenir mon rabais",
+    "en": "Get my discount"
+  },
+  "promo.close": {
+    "fr": "Fermer",
+    "en": "Close"
+  },
+  "promo.later": {
+    "fr": "Non merci, continuer sur le site",
+    "en": "No thanks, keep browsing"
+  },
+  "promo.form.title": {
+    "fr": "Vos coordonnées",
+    "en": "Your details"
+  },
+  "promo.f.first": {
+    "fr": "Prénom",
+    "en": "First name"
+  },
+  "promo.f.last": {
+    "fr": "Nom",
+    "en": "Last name"
+  },
+  "promo.f.email": {
+    "fr": "Courriel",
+    "en": "Email"
+  },
+  "promo.f.phone": {
+    "fr": "Téléphone (facultatif)",
+    "en": "Phone (optional)"
+  },
+  "promo.f.postal": {
+    "fr": "Code postal",
+    "en": "Postal code"
+  },
+  "promo.f.ref": {
+    "fr": "Code de recommandation (facultatif)",
+    "en": "Referral code (optional)"
+  },
+  "promo.consent": {
+    "fr": "Je veux recevoir les offres, promotions et rappels saisonniers de Pneu Privilège par courriel ou texto. Facultatif; je peux me désabonner en tout temps.",
+    "en": "I want to receive offers, promotions and seasonal reminders from Pneu Privilège by email or text message. Optional; I can unsubscribe at any time."
+  },
+  "promo.privacy.pre": {
+    "fr": "J’ai lu la ",
+    "en": "I have read the "
+  },
+  "promo.privacy.link": {
+    "fr": "politique de confidentialité",
+    "en": "privacy policy"
+  },
+  "promo.privacy.post": {
+    "fr": " et j’accepte que mes renseignements servent à créer mon compte et mon code promotionnel.",
+    "en": " and I agree that my information is used to create my account and promo code."
+  },
+  "promo.submit": {
+    "fr": "Recevoir mon code",
+    "en": "Send me my code"
+  },
+  "promo.sending": {
+    "fr": "Envoi en cours…",
+    "en": "Sending…"
+  },
+  "promo.err.fields": {
+    "fr": "Vérifiez les champs indiqués.",
+    "en": "Please check the highlighted fields."
+  },
+  "promo.err.privacy": {
+    "fr": "Acceptez la politique de confidentialité pour continuer.",
+    "en": "Please accept the privacy policy to continue."
+  },
+  "promo.err.network": {
+    "fr": "Service momentanément indisponible. Réessayez plus tard.",
+    "en": "Service temporarily unavailable. Please try again later."
+  },
+  "promo.err.rate": {
+    "fr": "Trop de tentatives. Réessayez plus tard.",
+    "en": "Too many attempts. Please try again later."
+  },
+  "promo.sent.title": {
+    "fr": "Vérifiez votre courriel",
+    "en": "Check your email"
+  },
+  "promo.sent.text": {
+    "fr": "Nous venons de vous envoyer un lien de confirmation. Une fois votre courriel confirmé, votre code personnel vous est envoyé et s’affiche à l’écran.",
+    "en": "We just sent you a confirmation link. Once your email is confirmed, your personal code is emailed to you and shown on screen."
+  },
+  "promo.sent.close": {
+    "fr": "Continuer sur le site",
+    "en": "Continue browsing"
+  },
+  "verify.title": {
+    "fr": "Confirmation du courriel",
+    "en": "Email confirmation"
+  },
+  "verify.loading": {
+    "fr": "Vérification en cours…",
+    "en": "Verifying…"
+  },
+  "verify.ok.title": {
+    "fr": "Courriel confirmé !",
+    "en": "Email confirmed!"
+  },
+  "verify.ok.text": {
+    "fr": "Voici votre code promotionnel personnel, à usage unique :",
+    "en": "Here is your personal, single-use promo code:"
+  },
+  "verify.used": {
+    "fr": "Ce code a déjà été utilisé.",
+    "en": "This code has already been used."
+  },
+  "verify.referral": {
+    "fr": "Votre code de recommandation (5 % par client recommandé qui réalise un service) :",
+    "en": "Your referral code (5% per referred customer who completes a service):"
+  },
+  "verify.use": {
+    "fr": "Utiliser mon code dans le calculateur",
+    "en": "Use my code in the calculator"
+  },
+  "verify.invalid": {
+    "fr": "Ce lien est invalide. Vérifiez le dernier courriel reçu ou inscrivez-vous de nouveau.",
+    "en": "This link is invalid. Check the latest email you received or sign up again."
+  },
+  "verify.expired": {
+    "fr": "Ce lien a expiré. Inscrivez-vous de nouveau pour en recevoir un nouveau.",
+    "en": "This link has expired. Sign up again to receive a new one."
+  },
+  "verify.error": {
+    "fr": "Vérification impossible pour le moment. Réessayez plus tard.",
+    "en": "Verification is not possible right now. Please try again later."
+  },
+  "verify.copy": {
+    "fr": "Copier le code",
+    "en": "Copy code"
+  },
+  "verify.copied": {
+    "fr": "Code copié",
+    "en": "Code copied"
+  },
+  "unsub.title": {
+    "fr": "Désabonnement",
+    "en": "Unsubscribe"
+  },
+  "unsub.ok": {
+    "fr": "Vous êtes désabonné des offres et rappels commerciaux de Pneu Privilège. Vous recevrez seulement les messages liés à vos demandes.",
+    "en": "You are unsubscribed from Pneu Privilège offers and reminders. You will only receive messages related to your requests."
+  },
+  "unsub.invalid": {
+    "fr": "Ce lien de désabonnement est invalide.",
+    "en": "This unsubscribe link is invalid."
+  },
+  "unsub.error": {
+    "fr": "Désabonnement impossible pour le moment. Réessayez plus tard ou écrivez-nous.",
+    "en": "Unsubscribing is not possible right now. Try again later or write to us."
+  },
+  "title.confidentialite": {
+    "fr": "Politique de confidentialité",
+    "en": "Privacy policy"
+  },
+  "desc.confidentialite": {
+    "fr": "Comment Pneu Privilège recueille, utilise et protège vos renseignements personnels (Loi 25) et vos consentements (LCAP).",
+    "en": "How Pneu Privilège collects, uses and protects your personal information (Quebec Law 25) and your consents (CASL)."
+  },
+  "title.verifier": {
+    "fr": "Confirmation du courriel",
+    "en": "Email confirmation"
+  },
+  "desc.verifier": {
+    "fr": "Confirmez votre courriel pour recevoir votre code promotionnel.",
+    "en": "Confirm your email to receive your promo code."
+  },
+  "title.desabonnement": {
+    "fr": "Désabonnement",
+    "en": "Unsubscribe"
+  },
+  "desc.desabonnement": {
+    "fr": "Désabonnez-vous des offres et rappels commerciaux.",
+    "en": "Unsubscribe from offers and reminders."
+  },
+  "footer.privacy": {
+    "fr": "Politique de confidentialité",
+    "en": "Privacy policy"
+  },
+  "calc.cpnChecking": {
+    "fr": "Vérification du code…",
+    "en": "Checking code…"
+  },
+  "calc.cpnNetwork": {
+    "fr": "Vérification impossible pour le moment. Réessayez dans un instant.",
+    "en": "Could not check the code right now. Please try again shortly."
+  },
+  "calc.cpnRemote": {
+    "fr": "Code {c} validé : {p} % de rabais sur les services (déplacement exclu).",
+    "en": "Code {c} validated: {p}% off services (travel excluded)."
+  },
+  "unsub.loading": {
+    "fr": "Désabonnement en cours…",
+    "en": "Unsubscribing…"
   }
 }

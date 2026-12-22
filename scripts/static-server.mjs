@@ -1,11 +1,11 @@
-// Serveur statique minimal pour tester `out/` (sans dépendance). Usage: node scripts/static-server.mjs [port] [basePath]
+// Serveur statique minimal pour tester `out/` (sans dépendance). Usage: node scripts/static-server.mjs [port] [basePath] [dossier]
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 
 const port = Number(process.argv[2] ?? 4173);
 const base = process.argv[3] ?? '';
-const root = path.resolve('out');
+const root = path.resolve(process.argv[4] ?? 'out');
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.woff2': 'font/woff2', '.txt': 'text/plain', '.xml': 'application/xml', '.svg': 'image/svg+xml' };
 
 createServer(async (req, res) => {

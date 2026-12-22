@@ -57,6 +57,8 @@ export const siteSchema = z.object({
   email: z.string().email(),
   social: z.object({ facebook: https, instagram: https, tiktok: https }),
   origin: z.string().url(),
+  /** URL de la Edge Function `promo` (Supabase). Vide = fonction désactivée (aucun modal, aucune collecte). */
+  promoApi: z.object({ url: z.union([z.literal(''), z.string().url().startsWith('https://')]) }),
 });
 export type SiteSettings = z.infer<typeof siteSchema>;
 
@@ -144,3 +146,5 @@ export const carouselSchema = z.object({
     ]),
   ).min(3),
 });
+
+export const privacySchema = z.object({ sections: z.array(z.object({ h: L, p: z.array(L).min(1) })).min(1) });

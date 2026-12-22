@@ -2,7 +2,7 @@
   "name": "pneu-privilege-site",
   "version": "2.0.0",
   "private": true,
-  "description": "Site vitrine bilingue Pneu Privilège (Next.js, export statique)",
+  "description": "Site vitrine bilingue Pneu Privil\u00e8ge (Next.js, export statique)",
   "engines": {
     "node": ">=20.9"
   },
@@ -15,14 +15,18 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "validate:content": "tsx scripts/validate-content.ts"
+    "validate:content": "tsx scripts/validate-content.ts",
+    "build:promo-test": "cross-env NEXT_DIST_DIR=out-promo NEXT_PUBLIC_PROMO_API_URL=https://promo.test/functions/v1/promo next build",
+    "test:db": "cross-env PP_TEST_DB=1 vitest run backend"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
     "embla-carousel-react": "^8.6.0",
     "lucide-react": "^1.94.0",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "write-excel-file": "^4.1.21",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -31,6 +35,7 @@
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
     "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
@@ -38,6 +43,7 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
     "jsdom": "^31.3.0",
+    "pg": "^8.23.1",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"

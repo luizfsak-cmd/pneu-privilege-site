@@ -5,6 +5,7 @@ export default defineConfig({
   testDir: 'tests/e2e',
   timeout: 45_000,
   fullyParallel: true,
+  retries: 1, // o vídeo disputa CPU com outros testes em máquinas pequenas
   workers: 2, // le décodage vidéo en parallèle sature les petites machines de CI
   reporter: 'list',
   use: {
@@ -13,5 +14,12 @@ export default defineConfig({
     launchOptions: process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {},
     locale: 'fr-CA',
   },
-  webServer: { command: `node scripts/static-server.mjs ${port}`, port, reuseExistingServer: true },
+  projects: [
+    { name: 'site', testIgnore: /promo\.spec/ },
+    { name: 'promo', testMatch: /promo\.spec/, use: { baseURL: 'http://localhost:4174' } },
+  ],
+  webServer: [
+    { command: `node scripts/static-server.mjs ${port}`, port, reuseExistingServer: true },
+    { command: 'node scripts/static-server.mjs 4174 "" out-promo', port: 4174, reuseExistingServer: true },
+  ],
 });

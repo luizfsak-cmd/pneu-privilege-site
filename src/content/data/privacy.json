@@ -1,0 +1,116 @@
+{
+  "sections": [
+    {
+      "h": {
+        "fr": "Qui est responsable de vos renseignements",
+        "en": "Who is responsible for your information"
+      },
+      "p": [
+        {
+          "fr": "Pneu Privilège, service de pneus à domicile à Montréal (Québec), est responsable des renseignements décrits ici. La personne responsable de la protection des renseignements personnels est le propriétaire de l’entreprise. Pour toute question ou demande : {email}.",
+          "en": "Pneu Privilège, a mobile tire service in Montréal (Québec), is responsible for the information described here. The person in charge of personal information protection is the business owner. For any question or request: {email}."
+        }
+      ]
+    },
+    {
+      "h": {
+        "fr": "Renseignements recueillis",
+        "en": "Information we collect"
+      },
+      "p": [
+        {
+          "fr": "Lorsque vous vous inscrivez pour obtenir un code promotionnel : prénom, nom, courriel, téléphone (facultatif) et code postal. Nous conservons aussi la date de votre inscription, la version de la présente politique que vous avez acceptée et, le cas échéant, la preuve de votre consentement aux communications commerciales (date et version du texte).",
+          "en": "When you sign up for a promo code: first name, last name, email, phone (optional) and postal code. We also keep the date of your sign-up, the version of this policy you accepted and, where applicable, proof of your consent to commercial messages (date and text version)."
+        },
+        {
+          "fr": "Pour limiter les abus, nous utilisons une empreinte chiffrée de votre adresse IP (jamais l’adresse elle-même); elle est supprimée après deux jours. Après un service, nous pouvons inscrire à votre dossier la date, la description et le montant du service.",
+          "en": "To limit abuse, we use an encrypted fingerprint of your IP address (never the address itself); it is deleted after two days. After a service, we may record the date, description and amount of the service in your file."
+        }
+      ]
+    },
+    {
+      "h": {
+        "fr": "Pourquoi nous les utilisons",
+        "en": "Why we use it"
+      },
+      "p": [
+        {
+          "fr": "Pour confirmer votre courriel, créer votre code promotionnel personnel à usage unique, éviter les inscriptions en double, appliquer vos rabais (dont le programme de recommandation) et suivre l’historique de vos services. Vos renseignements ne sont jamais vendus.",
+          "en": "To confirm your email, create your personal single-use promo code, prevent duplicate sign-ups, apply your discounts (including the referral program) and keep your service history. Your information is never sold."
+        }
+      ]
+    },
+    {
+      "h": {
+        "fr": "Consentement aux communications (LCAP)",
+        "en": "Consent to commercial messages (CASL)"
+      },
+      "p": [
+        {
+          "fr": "Recevoir des offres, des promotions et des rappels saisonniers par courriel ou texto est facultatif et demandé séparément : la case n’est jamais cochée d’avance et vous obtenez votre code promotionnel même si vous la laissez vide. Chaque message commercial identifie Pneu Privilège et contient un lien de désabonnement qui prend effet immédiatement. Vous pouvez aussi retirer votre consentement en écrivant à {email}.",
+          "en": "Receiving offers, promotions and seasonal reminders by email or text is optional and requested separately: the box is never pre-ticked and you still get your promo code if you leave it empty. Every commercial message identifies Pneu Privilège and includes an unsubscribe link that takes effect immediately. You can also withdraw your consent by writing to {email}."
+        }
+      ]
+    },
+    {
+      "h": {
+        "fr": "Où sont-ils conservés et qui y accède",
+        "en": "Where it is stored and who can access it"
+      },
+      "p": [
+        {
+          "fr": "Vos renseignements sont conservés dans une base de données hébergée par notre fournisseur Supabase et les courriels sont envoyés par notre fournisseur Resend. Ces fournisseurs peuvent traiter des données à l’extérieur du Québec (Canada ou États-Unis, selon la configuration). L’accès est réservé aux personnes autorisées de l’entreprise.",
+          "en": "Your information is stored in a database hosted by our provider Supabase and emails are sent by our provider Resend. These providers may process data outside Québec (Canada or the United States, depending on configuration). Access is limited to authorized people at the business."
+        }
+      ]
+    },
+    {
+      "h": {
+        "fr": "Durée de conservation",
+        "en": "How long we keep it"
+      },
+      "p": [
+        {
+          "fr": "Nous conservons vos renseignements tant que votre compte est actif ou nécessaire pour appliquer vos rabais et vous servir. Vous pouvez demander leur suppression en tout temps.",
+          "en": "We keep your information while your account is active or needed to apply your discounts and serve you. You can ask for deletion at any time."
+        }
+      ]
+    },
+    {
+      "h": {
+        "fr": "Vos droits",
+        "en": "Your rights"
+      },
+      "p": [
+        {
+          "fr": "Vous pouvez demander l’accès à vos renseignements, leur correction, le retrait de votre consentement ou leur suppression en écrivant à {email}. Nous répondons dans un délai de 30 jours. Vous pouvez aussi déposer une plainte auprès de la Commission d’accès à l’information du Québec (cai.gouv.qc.ca).",
+          "en": "You can request access to your information, its correction, withdrawal of your consent or its deletion by writing to {email}. We respond within 30 days. You may also file a complaint with the Commission d’accès à l’information du Québec (cai.gouv.qc.ca)."
+        }
+      ]
+    },
+    {
+      "h": {
+        "fr": "Sécurité et stockage dans votre navigateur",
+        "en": "Security and browser storage"
+      },
+      "p": [
+        {
+          "fr": "Les échanges avec notre service sont chiffrés. Les codes promotionnels sont créés et validés sur nos serveurs, jamais seulement dans votre navigateur. Le site n’utilise aucun témoin publicitaire; il garde dans votre navigateur seulement votre langue, la fermeture de la fenêtre promotionnelle (7 jours) et l’indication que votre courriel est confirmé.",
+          "en": "Exchanges with our service are encrypted. Promo codes are created and validated on our servers, never only in your browser. The site uses no advertising cookies; it only keeps in your browser your language, the dismissal of the promo window (7 days) and the fact that your email is confirmed."
+        }
+      ]
+    },
+    {
+      "h": {
+        "fr": "Mises à jour",
+        "en": "Updates"
+      },
+      "p": [
+        {
+          "fr": "Version du 22 décembre 2026. Nous indiquerons ici toute modification importante.",
+          "en": "Version of December 22, 2026. Any significant change will be posted here."
+        }
+      ]
+    }
+  ]
+}

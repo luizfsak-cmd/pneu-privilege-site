@@ -1,0 +1,28 @@
+.backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1rem; background: rgb(5 5 6 / 0.78); overflow-y: auto; animation: fade 0.25s ease both; }
+.panel { position: relative; width: min(100%, 30rem); max-height: calc(100dvh - 2rem); overflow-y: auto; background: var(--graphite); border: 1px solid var(--line-strong); border-top: 4px solid transparent; border-image: linear-gradient(90deg, var(--yellow), var(--orange) 60%, var(--blue)) 1; border-radius: 0; box-shadow: 0 24px 70px rgb(0 0 0 / 0.6); animation: rise 0.3s var(--ease) both; }
+.close { position: absolute; top: 0.5rem; right: 0.5rem; width: 44px; height: 44px; display: grid; place-items: center; color: var(--text); background: transparent; border: 0; border-radius: 50%; cursor: pointer; }
+.close:hover { color: var(--yellow); background: rgb(255 255 255 / 0.06); }
+.body { padding: 1.75rem 1.5rem 1.5rem; }
+.brand { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1.1rem; padding-right: 2.5rem; }
+.logo { width: 56px; height: auto; border-radius: var(--radius); box-shadow: 0 0 0 2px var(--yellow); flex: none; }
+.rabais { display: flex; align-items: baseline; gap: 0.5rem; color: var(--yellow); font: italic 800 3.4rem/1 var(--font-display); }
+.rabais small { font: 600 0.95rem var(--font-body); font-style: normal; color: var(--ice-text); }
+.title { font-size: var(--fs-3); margin-bottom: 0.4rem; }
+.lead { color: var(--text); margin-bottom: 0.35rem; }
+.sub { color: var(--muted); margin-bottom: 1.25rem; }
+.actions { display: grid; gap: 0.5rem; }
+.later { background: none; border: 0; color: var(--muted); padding: 0.75rem; font: inherit; text-decoration: underline; cursor: pointer; min-height: 44px; }
+.later:hover { color: var(--text); }
+.form { display: grid; gap: 0.75rem; }
+.row2 { display: grid; gap: 0.75rem; grid-template-columns: 1fr 1fr; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.check { display: grid; grid-template-columns: 1.4rem 1fr; gap: 0.6rem; align-items: start; font-size: 0.92rem; color: var(--text); }
+.check input { width: 1.25rem; height: 1.25rem; margin-top: 0.15rem; accent-color: var(--yellow); }
+.check a { color: var(--ice); text-decoration: underline; }
+.error { color: var(--danger); font-size: 0.92rem; margin: 0; }
+.sent { text-align: left; }
+.sentIcon { color: var(--yellow); margin-bottom: 0.5rem; }
+@media (max-width: 420px) { .row2 { grid-template-columns: 1fr; } .body { padding: 1.5rem 1.1rem 1.1rem; } .rabais { font-size: 2.8rem; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .backdrop, .panel { animation: none; } }

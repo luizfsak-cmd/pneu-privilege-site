@@ -38,6 +38,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       </div>
       <div className={`container ${styles.note}`}>
         <p>{contact.footerNote[locale]}</p>
+        <p><LocalizedLink locale={locale} href="/confidentialite">{ui('footer.privacy')}</LocalizedLink></p>
       </div>
     </footer>
   );

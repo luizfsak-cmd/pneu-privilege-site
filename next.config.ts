@@ -8,6 +8,8 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 const config: NextConfig = {
   output: 'export',
+  // Build alternativo para testes E2E do modal (ver `npm run build:promo-test`)
+  distDir: process.env.NEXT_DIST_DIR || undefined,
   trailingSlash: true,
   basePath: basePath || undefined,
   assetPrefix: basePath || undefined,

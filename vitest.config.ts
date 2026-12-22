@@ -8,6 +8,6 @@ export default defineConfig({
   test: {
     environment: 'node',
     setupFiles: ['tests/setup.ts'],
-    include: ['tests/unit/**/*.test.ts', 'tests/components/**/*.test.tsx'],
+    include: ['tests/unit/**/*.test.ts', 'tests/components/**/*.test.tsx', 'backend/test/**/*.test.ts'],
   },
 });

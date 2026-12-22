@@ -6,7 +6,7 @@
 import {
   advantagesSchema, carouselSchema, clubSchema, contactSchema,
   discountsSchema, faqSchema, heroSchema, howSchema, navigationSchema, pricingSchema, promosSchema,
-  servicesSchema, tipsSchema, uiSchema,
+  servicesSchema, tipsSchema, uiSchema, privacySchema,
 } from '@/content/schemas';
 import type { LText } from '@/content/schemas';
 import type { Locale } from '@/types';
@@ -26,12 +26,14 @@ import pricingJson from '@/content/data/pricing.json';
 import promosJson from '@/content/data/promos.json';
 import servicesJson from '@/content/data/services.json';
 import tipsJson from '@/content/data/tips.json';
+import privacyJson from '@/content/data/privacy.json';
 import uiJson from '@/content/data/ui.json';
 
 
 const navigation = navigationSchema.parse(navigationJson);
 const faq = faqSchema.parse(faqJson);
 const tips = tipsSchema.parse(tipsJson);
+const privacy = privacySchema.parse(privacyJson);
 const advantages = advantagesSchema.parse(advantagesJson);
 const discounts = discountsSchema.parse(discountsJson);
 const services = servicesSchema.parse(servicesJson);
@@ -48,6 +50,7 @@ export const t = (l: LText, locale: Locale): string => l[locale];
 export const getNavigation = () => navigation;
 export const getFaq = () => faq;
 export const getTips = () => tips;
+export const getPrivacy = () => privacy;
 export const getAdvantages = () => advantages;
 export const getDiscounts = () => discounts;
 export const getServices = () => services;

@@ -4,6 +4,7 @@ import {
   buildMessage, calculate, clean, groupRows, isClosedDay, kmText, money, resolveCoupon, totalVehicles, zoneState, MAX_VEHICLES, ZONE_KM,
 } from '@/lib/calculator';
 import type { AppliedCoupon } from '@/lib/calculator';
+import { isIssuedCodeFormat, validateRemoteCoupon } from '@/lib/promo/api';
 import type { CouponConfig } from '@/content/schemas';
 import { showToast } from '@/lib/toast';
 import type { Locale } from '@/types';
@@ -21,9 +22,11 @@ interface Props {
   contact: { whatsapp: string; email: string };
   coupons: CouponConfig;
   demo: boolean;
+  /** URL da função `promo` (cupons individuais validados no servidor). Vazia = só cupons locais. */
+  promoApiUrl?: string;
 }
 
-export function Calculator({ locale, strings, ui, contact, coupons, demo }: Props) {
+export function Calculator({ locale, strings, ui, contact, coupons, demo, promoApiUrl = '' }: Props) {
   const t = strings as Record<string, string>;
   const times = strings.times as string[];
   const [vs, dispatch] = useReducer(vehicleReducer, undefined, initialVState);
@@ -93,14 +96,35 @@ export function Calculator({ locale, strings, ui, contact, coupons, demo }: Prop
     catch { const ta = document.createElement('textarea'); ta.value = message; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); setStatus(t.okc!); } catch { /* indisponible */ } document.body.removeChild(ta); }
   };
 
-  const applyCoupon = () => {
-    const res = resolveCoupon(codeInput, allCoupons);
+  const applyCoupon = async (override?: string) => {
+    const res = resolveCoupon(override ?? codeInput, allCoupons);
     setCodeInput(res.code);
     if (res.status === 'empty') { setCoupon(null); setPendingCode(''); setCpnMsg(t.cpnEmpty!); }
     else if (res.status === 'expired') { setCoupon(null); setPendingCode(''); setCpnMsg(t.cpnExp!); }
     else if (res.status === 'ok') { setCoupon(res.coupon); setPendingCode(''); setCpnMsg(t.cpnOk!.replace('{c}', res.code)); }
+    else if (promoApiUrl && isIssuedCodeFormat(res.code)) {
+      // Código individual (PP-… / RF-…): validado e consumido só no servidor; o navegador nunca decide sozinho.
+      setCoupon(null); setPendingCode(''); setCpnMsg(ui['calc.cpnChecking']!);
+      const r = await validateRemoteCoupon(res.code, promoApiUrl);
+      if (!r.ok && r.status !== 422) setCpnMsg(ui['calc.cpnNetwork']!);
+      else if (r.ok && r.data.valid && r.data.pct) {
+        setCoupon({ code: res.code, pct: r.data.pct, amt: 0 });
+        setCpnMsg(ui['calc.cpnRemote']!.replace('{c}', res.code).replace('{p}', String(r.data.pct)));
+      } else { setPendingCode(res.code); setCpnMsg(t.cpnBad!); }
+    }
     else { setCoupon(null); setPendingCode(res.code); setCpnMsg(t.cpnBad!); }
   };
+  // Link do e-mail: /calculateur/?coupon=PP-… aplica o código automaticamente (validação no servidor).
+  const autoApplied = useRef(false);
+  useEffect(() => {
+    if (autoApplied.current) return;
+    const c = new URLSearchParams(window.location.search).get('coupon');
+    if (!c) return;
+    autoApplied.current = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- código vindo da URL, lido na montagem (export estático)
+    void applyCoupon(c);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const removeCoupon = () => { setCoupon(null); setPendingCode(''); setCodeInput(''); setCpnMsg(''); };
 
   // barre mobile masquée pendant la saisie (clavier ouvert), avec délai pour ne pas perdre le clic
@@ -173,9 +197,9 @@ export function Calculator({ locale, strings, ui, contact, coupons, demo }: Prop
             <div className={styles.cpnRow}>
               <label className="f" htmlFor="cpn-code">{ui['calc.cpnLabel']}
                 <input id="cpn-code" type="text" maxLength={32} autoComplete="off" autoCapitalize="characters" spellCheck={false} value={codeInput} aria-describedby="cpn-status"
-                  onChange={(e) => setCodeInput(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); applyCoupon(); } }} />
+                  onChange={(e) => setCodeInput(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void applyCoupon(); } }} />
               </label>
-              <button type="button" className="btn line" id="cpn-apply" onClick={applyCoupon}>{ui['calc.cpnApply']}</button>
+              <button type="button" className="btn line" id="cpn-apply" onClick={() => void applyCoupon()}>{ui['calc.cpnApply']}</button>
               {(coupon || pendingCode) && <button type="button" className="btn line" id="cpn-rm" onClick={removeCoupon}>{ui['calc.cpnRemove']}</button>}
             </div>
             <p className="hint">{ui['calc.cpnHint']}</p>

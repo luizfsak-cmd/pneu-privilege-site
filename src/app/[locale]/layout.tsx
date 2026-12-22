@@ -3,8 +3,9 @@ import { DemoGuard } from '@/components/layout/DemoGuard';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { TestBar } from '@/components/layout/TestBar';
+import { PromoModal } from '@/components/promo/PromoModal';
 import { Toast } from '@/components/ui/Toast';
-import { getUi, site } from '@/lib/content';
+import { getUi, site, uiKeys } from '@/lib/content';
 import { LocaleProvider } from '@/lib/i18n/context';
 import { LOCALES, isLocale } from '@/types';
 import { barlow, barlowCondensed } from '../fonts';
@@ -19,6 +20,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const ui = getUi(locale);
+  const promoLabels = Object.fromEntries(uiKeys().filter((k) => k.startsWith('promo.')).map((k) => [k, ui(k)]));
   return (
     <html lang={locale} className={`${barlow.variable} ${barlowCondensed.variable}`}>
       <body>
@@ -30,6 +32,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         </LocaleProvider>
         <SiteFooter locale={locale} />
         <Toast />
+        <PromoModal locale={locale} ui={promoLabels} />
         {site.demoMode && <DemoGuard message={ui('toastDemo')} />}
       </body>
     </html>

@@ -2,7 +2,7 @@ import type { Locale } from '@/types';
 import { DEFAULT_LOCALE, LOCALES } from '@/types';
 
 /** Rotas de página (idênticas em FR e EN para preservar a página equivalente ao trocar de idioma). */
-export const PAGES = ['', 'services', 'tarifs', 'calculateur', 'club', 'conseils', 'faq', 'contact'] as const;
+export const PAGES = ['', 'services', 'tarifs', 'calculateur', 'club', 'conseils', 'faq', 'contact', 'confidentialite'] as const;
 export type PageSlug = (typeof PAGES)[number];
 
 /** '/tarifs#x' -> '/fr/tarifs/#x' (barra final por causa de trailingSlash). */

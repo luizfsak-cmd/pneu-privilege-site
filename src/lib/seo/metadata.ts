@@ -8,7 +8,7 @@ export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 export const absoluteUrl = (path: string) => `${site.origin}${BASE_PATH}${path}`;
 
 /** Metadados por idioma e por página: título, descrição, canonical, hreflang e Open Graph. */
-export function pageMetadata(locale: Locale, page: string): Metadata {
+export function pageMetadata(locale: Locale, page: string, opts: { noindex?: boolean } = {}): Metadata {
   const ui = getUi(locale);
   const key = page || 'home';
   const title = ui(`title.${key}`);
@@ -20,7 +20,7 @@ export function pageMetadata(locale: Locale, page: string): Metadata {
     title: { absolute: full },
     description,
     // Test mode: noindex,nofollow tant que le site est présenté comme une démonstration
-    robots: site.testMode ? { index: false, follow: false } : undefined,
+    robots: site.testMode || opts.noindex ? { index: false, follow: false } : undefined,
     alternates: {
       canonical: absoluteUrl(path),
       languages: {

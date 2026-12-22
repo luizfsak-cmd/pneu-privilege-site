@@ -26,6 +26,11 @@ jobs:
         with:
           enablement: true
       - run: npm run build:pages
+        env:
+          # Definidas em Settings > Secrets and variables > Actions > Variables. Vazias = modal e painel desligados.
+          NEXT_PUBLIC_PROMO_API_URL: ${{ vars.PROMO_API_URL }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
