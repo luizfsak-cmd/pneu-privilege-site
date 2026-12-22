@@ -216,3 +216,10 @@ test.describe('hero', () => {
     await expect(page.locator('picture img').first()).toHaveAttribute('fetchpriority', 'high');
   });
 });
+
+test('selo du hero: texte sans la ville', async ({ page }) => {
+  await page.goto('/fr/');
+  await expect(page.locator('section[aria-labelledby="hero-title"] p').first()).toHaveText('Service à domicile');
+  await page.goto('/en/');
+  await expect(page.locator('section[aria-labelledby="hero-title"] p').first()).toHaveText('Mobile tire service');
+});
