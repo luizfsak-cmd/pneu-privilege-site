@@ -1,6 +1,0 @@
-.bar { background: var(--ice-bg); border-bottom: 1px solid var(--ice-line); font-size: 0.9rem; }
-.in { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.75rem; }
-.in a { display: inline-block; line-height: 32px; min-height: 36px; color: var(--ice-text); text-decoration: none; padding: 2px 0; }
-.in a:hover { text-decoration: underline; }
-.in b { color: var(--yellow); }
-@media (max-width: 640px) { .in { flex-direction: column; align-items: center; gap: 0; } .in a { min-height: 32px; } }

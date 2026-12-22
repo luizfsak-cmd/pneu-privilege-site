@@ -1,6 +1,5 @@
 import { notFound } from 'next/navigation';
 import { DemoGuard } from '@/components/layout/DemoGuard';
-import { PromoBar } from '@/components/layout/PromoBar';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { TestBar } from '@/components/layout/TestBar';
@@ -25,7 +24,6 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <body>
         <a className="skip" href="#main">{ui('skip')}</a>
         <TestBar locale={locale} />
-        <PromoBar locale={locale} />
         <SiteHeader locale={locale} />
         <LocaleProvider value={locale}>
           <main id="main" tabIndex={-1}>{children}</main>

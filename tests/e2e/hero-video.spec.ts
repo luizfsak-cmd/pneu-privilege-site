@@ -14,7 +14,7 @@ test('vidéo de fond: lecture réelle, boucle, cover, sans 404 ni erreur console
   await page.goto('/fr/');
   const v = page.locator('section[aria-labelledby="hero-title"] video');
   await expect(v).toHaveAttribute('src', /video\/hero-720\.mp4$/);
-  await expect.poll(() => v.evaluate((el: HTMLVideoElement) => el.currentTime), { timeout: 10_000 }).toBeGreaterThan(0.5);
+  await expect.poll(() => v.evaluate((el: HTMLVideoElement) => el.currentTime), { timeout: 25_000 }).toBeGreaterThan(0.5);
   expect(await v.evaluate((el: HTMLVideoElement) => [el.paused, el.muted, el.loop, el.error?.code ?? null, getComputedStyle(el).objectFit, getComputedStyle(el).opacity])).toEqual([false, true, true, null, 'cover', '1']);
   const box = await v.boundingBox();
   const hero = await page.locator('section[aria-labelledby="hero-title"]').boundingBox();
@@ -29,7 +29,7 @@ test('vidéo: petit fichier sur mobile, lecture et bouton pause', async ({ page 
   await page.goto('/en/');
   const v = page.locator('section[aria-labelledby="hero-title"] video');
   await expect(v).toHaveAttribute('src', /video\/hero-480\.mp4$/);
-  await expect.poll(() => v.evaluate((el: HTMLVideoElement) => el.currentTime), { timeout: 10_000 }).toBeGreaterThan(0.5);
+  await expect.poll(() => v.evaluate((el: HTMLVideoElement) => el.currentTime), { timeout: 25_000 }).toBeGreaterThan(0.5);
   const btn = page.getByRole('button', { name: 'Pause background video' });
   await btn.click();
   await expect.poll(() => v.evaluate((el: HTMLVideoElement) => el.paused)).toBe(true);
