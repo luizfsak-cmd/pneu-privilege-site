@@ -30,19 +30,6 @@
 .facts li { position: relative; padding-left: 1.4rem; text-shadow: 0 1px 8px rgb(0 0 0 / 0.6); }
 .facts li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 0.8rem; height: 3px; background: var(--orange); border-radius: 2px; }
 
-/* Bandeau « prix de départ » (verre sombre) */
-.stripWrap { padding-bottom: clamp(1.25rem, 3vw, 2rem); }
-.strip { display: grid; gap: 0.5rem 2rem; padding: 1rem 1.25rem; background: rgb(11 11 12 / 0.78); border: 1px solid var(--line-strong); border-top: 3px solid var(--yellow); border-radius: var(--radius-lg); backdrop-filter: blur(6px); }
-.stripTitle { margin: 0; font-size: var(--fs-1); color: var(--yellow); }
-.prices { list-style: none; margin: 0; display: grid; gap: 0.25rem 1.5rem; }
-.prices li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.3rem 0; border-bottom: 1px dashed var(--line-strong); }
-.prices span { color: var(--text); }
-.prices b { font: 800 1.4rem var(--font-display); font-style: italic; color: var(--yellow); white-space: nowrap; }
-.note { margin: 0; color: var(--muted); font-size: 0.9rem; }
-.zone { display: block; color: var(--ice-text); }
-.promo { display: inline-block; padding-block: 10px; font-weight: 600; }
-.promo b { margin-left: 0.4rem; color: var(--yellow); border: 1px dashed var(--yellow); padding: 0 0.4rem; border-radius: 3px; }
-
 /* Mobile: vidéo en haut (camion et personnage visibles), texte remonté et compact, premier écran = titre + boutons */
 @media (max-width: 640px) {
   .media, .video { inset: 0 0 auto 0; height: 64vw; max-height: 300px; }
@@ -56,27 +43,17 @@
   .cta { flex-wrap: nowrap; gap: 0.5rem; margin-bottom: 0.9rem; }
   .cta :global(.btn) { flex: 1 1 0; min-height: 48px; padding-inline: 0.5rem; font-size: 0.95rem; text-align: center; }
   .facts { gap: 0.2rem; font-size: 0.875rem; }
-  .stripWrap { padding-bottom: 1rem; }
-  .strip { padding: 0.75rem 1rem; }
-  .prices li { padding: 0.2rem 0; }
 }
 @media (max-width: 340px) { .cta { flex-wrap: wrap; } .cta :global(.btn) { flex: 1 1 100%; } }
 
-@media (min-width: 900px) {
-  .strip { grid-template-columns: auto 1fr; align-items: start; }
-  .stripTitle { grid-row: span 3; align-self: center; }
-  .prices { grid-template-columns: repeat(3, 1fr); }
-  .prices li { flex-direction: column; align-items: flex-start; gap: 0.1rem; border-bottom: 0; border-left: 2px solid var(--orange); padding: 0 0 0 0.8rem; }
-}
 
 /* Entrée échelonnée: opacity + transform uniquement */
 @media (prefers-reduced-motion: no-preference) {
-  .eyebrow, .title, .sub, .cta, .facts, .strip { opacity: 0; transform: translateY(12px); animation: rise 0.5s var(--ease) forwards; }
+  .eyebrow, .title, .sub, .cta, .facts { opacity: 0; transform: translateY(12px); animation: rise 0.5s var(--ease) forwards; }
   .eyebrow { animation-delay: 0.05s; }
   .title { animation-delay: 0.1s; }
   .sub { animation-delay: 0.18s; }
   .cta { animation-delay: 0.26s; }
   .facts { animation-delay: 0.32s; }
-  .strip { animation-delay: 0.38s; }
 }
 @keyframes rise { to { opacity: 1; transform: none; } }

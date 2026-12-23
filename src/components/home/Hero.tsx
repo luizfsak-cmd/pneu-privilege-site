@@ -2,10 +2,8 @@ import hero1280 from '@/assets/hero-1280.webp';
 import hero800 from '@/assets/hero-800.webp';
 import hero480 from '@/assets/hero-480.webp';
 import heroMobile from '@/assets/hero-m.webp';
-import { getContact, getHero, getPromos, getUi } from '@/lib/content';
+import { getHero, getUi } from '@/lib/content';
 import { HeroVideo } from './HeroVideo';
-import { RichText } from '../ui/RichText';
-import { money } from '@/lib/calculator/format';
 import type { Locale } from '@/types';
 import { LocalizedLink } from '../ui/LocalizedLink';
 import styles from './Hero.module.css';
@@ -20,9 +18,6 @@ import styles from './Hero.module.css';
 export function Hero({ locale }: { locale: Locale }) {
   const hero = getHero();
   const ui = getUi(locale);
-  const promo = getPromos().items[0]!;
-  const contact = getContact();
-  const sp = hero.startingPrices;
   const lines = hero.title[locale].split(/(?<=\.)\s+/);
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
@@ -49,21 +44,6 @@ export function Hero({ locale }: { locale: Locale }) {
             {hero.facts.map((f) => <li key={f.fr}>{f[locale]}</li>)}
           </ul>
         </div>
-      </div>
-
-      <div className={`container ${styles.stripWrap}`}>
-        <aside className={styles.strip} aria-labelledby="hero-card-title">
-          <h2 id="hero-card-title" className={styles.stripTitle}>{sp.title[locale]}</h2>
-          <ul className={styles.prices}>
-            {sp.items.map((i) => (
-              <li key={i.label.fr}><span>{i.label[locale]}</span><b>{money(i.cents, locale).replace(',00', '').replace('.00', '')}</b></li>
-            ))}
-          </ul>
-          <p className={styles.note}>{sp.note[locale]} <span className={styles.zone}>{contact.zoneHours[locale]}</span></p>
-          <LocalizedLink locale={locale} href="/tarifs#nouveau-client" className={styles.promo}>
-            <RichText html={promo.text[locale]} />
-          </LocalizedLink>
-        </aside>
       </div>
     </section>
   );

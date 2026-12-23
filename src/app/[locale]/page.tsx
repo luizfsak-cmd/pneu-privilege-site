@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Hero } from '@/components/home/Hero';
 import { Benefits, CalcTeaser, ClubTeaser, FaqPreview, FinalCta, HowItWorks, PromoTiles } from '@/components/home/Sections';
+import { PriceStrip } from '@/components/home/PriceStrip';
 import { HomeCarousel } from '@/components/home/HomeCarousel';
 import { pageMetadata } from '@/lib/seo/metadata';
 import type { Locale } from '@/types';
@@ -14,6 +15,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   return (
     <>
       <Hero locale={locale} />
+      <PriceStrip locale={locale} />
       <HomeCarousel locale={locale} />
       <HowItWorks locale={locale} />
       <Benefits locale={locale} />

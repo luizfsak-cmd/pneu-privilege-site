@@ -1,0 +1,20 @@
+/* Section indépendante sur le fond noir du site, sans chevauchement avec la vidéo */
+.wrap { background: var(--ink); padding-block: clamp(1rem, 2.5vw, 1.5rem) 0; }
+.strip { display: grid; gap: 0.5rem 2rem; padding: 1rem 1.25rem; background: rgb(11 11 12 / 0.78); border: 1px solid var(--line-strong); border-top: 3px solid var(--yellow); border-radius: var(--radius-lg); }
+.stripTitle { margin: 0; font-size: var(--fs-1); color: var(--yellow); }
+.prices { list-style: none; margin: 0; display: grid; gap: 0.25rem 1.5rem; }
+.prices li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.3rem 0; border-bottom: 1px dashed var(--line-strong); }
+.prices span { color: var(--text); }
+.prices b { font: 800 1.4rem var(--font-display); font-style: italic; color: var(--yellow); white-space: nowrap; }
+.note { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.zone { display: block; color: var(--ice-text); }
+.promo { display: inline-block; padding-block: 10px; font-weight: 600; }
+.promo b { margin-left: 0.4rem; color: var(--yellow); border: 1px dashed var(--yellow); padding: 0 0.4rem; border-radius: 3px; }
+
+@media (max-width: 640px) { .strip { padding: 0.75rem 1rem; } .prices li { padding: 0.2rem 0; } }
+@media (min-width: 900px) {
+  .strip { grid-template-columns: auto 1fr; align-items: start; }
+  .stripTitle { grid-row: span 3; align-self: center; }
+  .prices { grid-template-columns: repeat(3, 1fr); }
+  .prices li { flex-direction: column; align-items: flex-start; gap: 0.1rem; border-bottom: 0; border-left: 2px solid var(--orange); padding: 0 0 0 0.8rem; }
+}
