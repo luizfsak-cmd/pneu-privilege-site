@@ -3,10 +3,10 @@
     {
       "href": "/tarifs#nouveau-client",
       "text": {
-        "fr": "<b>Nouveau client: −10 %</b> avec le code BIENVENUE10",
-        "en": "<b>New customer: 10% off</b> with code BIENVENUE10",
-        "pt": "<b>Cliente novo: −10 %</b> com o código BIENVENUE10",
-        "es": "<b>Cliente nuevo: −10 %</b> con el código BIENVENUE10"
+        "fr": "<b>Nouveau client: inscrivez-vous et obtenez 10 %</b> de rabais sur votre premier service",
+        "en": "<b>New customer: sign up and get 10% off</b> your first service",
+        "pt": "<b>Cliente novo: faça o cadastro e ganhe 10 %</b> de desconto no primeiro serviço",
+        "es": "<b>Cliente nuevo: inscríbase y obtenga 10 %</b> de descuento en su primer servicio"
       }
     },
     {

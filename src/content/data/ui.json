@@ -666,10 +666,10 @@
     "es": "Quitar"
   },
   "calc.cpnHint": {
-    "fr": "Nouveau client? Essayez BIENVENUE10. Programme de recommandation: voir « Rabais ».",
-    "en": "New customer? Try BIENVENUE10. Referral program: see “Discounts”.",
-    "pt": "Cliente novo? Experimente BIENVENUE10. Programa de indicação: veja « Descontos ».",
-    "es": "¿Cliente nuevo? Pruebe BIENVENUE10. Programa de recomendación: vea « Descuentos »."
+    "fr": "Nouveau client? Inscrivez-vous et recevez votre code personnel de 10 %. Programme de recommandation: voir « Rabais ».",
+    "en": "New customer? Sign up and receive your personal 10% code. Referral program: see “Discounts”.",
+    "pt": "Cliente novo? Faça o cadastro e receba o seu código pessoal de 10 %. Programa de indicação: veja « Descontos ».",
+    "es": "¿Cliente nuevo? Inscríbase y reciba su código personal de 10 %. Programa de recomendación: vea « Descuentos »."
   },
   "calc.ticket": {
     "fr": "Estimation",

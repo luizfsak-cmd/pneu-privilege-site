@@ -120,7 +120,11 @@ test.describe('calculatrice', () => {
     await page.getByLabel('Nombre de véhicules identiques').fill('80');
     await expect(page.getByLabel('Nombre de véhicules identiques')).toHaveValue('50');
     await page.getByLabel('Nombre de véhicules identiques').fill('1');
+    // Le code public BIENVENUE10 n'existe plus: le rabais nouveau client passe par l'inscription.
     await page.getByLabel('Votre code (facultatif)').fill('bienvenue10');
+    await page.getByRole('button', { name: 'Appliquer' }).click();
+    await expect(page.locator('#cpn-status')).toContainText('Code non reconnu');
+    await page.getByLabel('Votre code (facultatif)').fill('demo10');
     await page.getByRole('button', { name: 'Appliquer' }).click();
     await expect(page.locator('aside[aria-labelledby="ticket-h"]')).toContainText('98,50 $');
     await page.getByRole('button', { name: 'Retirer' }).click();

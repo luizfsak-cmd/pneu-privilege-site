@@ -25,10 +25,10 @@
         "es": "Cliente nuevo"
       },
       "body": {
-        "fr": "Sur les services de votre premier rendez-vous, avec le code <b class=\"code\">BIENVENUE10</b>. Entrez-le dans le calculateur: le rabais s'applique aux services, pas au déplacement.",
-        "en": "On the services of your first appointment, with the code <b class=\"code\">BIENVENUE10</b>. Enter it in the calculator: the discount applies to services, not to travel.",
-        "pt": "Nos serviços do seu primeiro agendamento, com o código <b class=\"code\">BIENVENUE10</b>. Digite-o na calculadora: o desconto vale para os serviços, não para o deslocamento.",
-        "es": "En los servicios de su primera cita, con el código <b class=\"code\">BIENVENUE10</b>. Ingréselo en la calculadora: el descuento se aplica a los servicios, no al desplazamiento."
+        "fr": "Inscrivez-vous et obtenez 10 % sur les services de votre premier rendez-vous. Votre code personnel, à usage unique, vous est envoyé après la confirmation de votre courriel et s’applique dans le calculateur: le rabais vaut pour les services, pas pour le déplacement.",
+        "en": "Sign up and get 10% off the services of your first appointment. Your personal single-use code is sent after you confirm your email and applies in the calculator: the discount covers services, not the travel fee.",
+        "pt": "Faça o cadastro e ganhe 10 % de desconto nos serviços do seu primeiro agendamento. O seu código pessoal, de uso único, é enviado depois da confirmação do seu e-mail e vale na calculadora: o desconto vale para os serviços, não para o deslocamento.",
+        "es": "Inscríbase y obtenga 10 % de descuento en los servicios de su primera cita. Su código personal, de un solo uso, se envía después de confirmar su correo y se aplica en la calculadora: el descuento se aplica a los servicios, no al desplazamiento."
       }
     },
     {

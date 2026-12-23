@@ -4,7 +4,7 @@
 - URL réelles des réseaux sociaux (sinon le toast « bientôt » s'affiche).
 - Retrait du mode test (`testMode`, `demoMode`, bannière jaune, `noindex`) au lancement.
 - Photo de héros autorisée (aucune image de tiers n'est utilisée).
-- Codes promo réels (seul `BIENVENUE10` existe ; `DEMO10` n'est actif qu'en mode démo).
+- Codes promo réels (le code public `BIENVENUE10` a été retiré: le rabais nouveau client n’existe que par inscription, code personnel à usage unique; `DEMO10` n’est actif qu’en mode démo).
 - Autocomplétion d'adresse : garder Nominatim sur action, ou choisir Photon / Google Places.
 - Exception de zone pour flottes : actuellement « plus de 10 véhicules » (littéral). Confirmer si « 10 ou plus ».
 - Avis, certifications, zones desservies, délais : rien n'est affiché tant que non fournis.
