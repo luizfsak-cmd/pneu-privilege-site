@@ -325,3 +325,16 @@ test('inscription: champs requis, validation et message WhatsApp', async ({ page
   await expect(page.getByLabel('Nome completo')).toBeVisible();
   await expect(page.getByLabel('Picape')).toBeVisible();
 });
+
+test('espace client: noindex, aviso sem backend, link no rodapé, sem modal promocional', async ({ page }) => {
+  for (const l of ['fr', 'en', 'pt', 'es']) {
+    await page.goto(`/${l}/espace/`);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    await expect(page.locator('main [role="status"], main .notice').first()).toBeVisible();
+    await expect(page.locator('dialog[open]')).toHaveCount(0);
+  }
+  await page.goto('/fr/');
+  await page.locator('footer a[href$="/espace/"]').click();
+  await expect(page).toHaveURL(/\/fr\/espace\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Espace client');
+});

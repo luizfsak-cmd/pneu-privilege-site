@@ -1576,5 +1576,149 @@
     "en": "yes",
     "pt": "sim",
     "es": "sí"
+  },
+  "title.espace": {
+    "fr": "Espace client",
+    "en": "Customer area",
+    "pt": "Espaço do cliente",
+    "es": "Espacio de cliente"
+  },
+  "desc.espace": {
+    "fr": "Retrouvez vos factures Pneu Privilège dans votre espace client, avec un lien de connexion envoyé par courriel.",
+    "en": "Find your Pneu Privilège invoices in your customer area, using a sign-in link sent by email.",
+    "pt": "Encontre suas faturas da Pneu Privilège no seu espaço do cliente, com um link de acesso enviado por e-mail.",
+    "es": "Encuentre sus facturas de Pneu Privilège en su espacio de cliente, con un enlace de acceso enviado por correo."
+  },
+  "footer.space": {
+    "fr": "Espace client",
+    "en": "Customer area",
+    "pt": "Espaço do cliente",
+    "es": "Espacio de cliente"
+  },
+  "space.lead": {
+    "fr": "Vos factures approuvées sont conservées ici. Aucun mot de passe: nous vous envoyons un lien de connexion par courriel.",
+    "en": "Your approved invoices are kept here. No password: we email you a sign-in link.",
+    "pt": "Suas faturas aprovadas ficam guardadas aqui. Sem senha: enviamos um link de acesso por e-mail.",
+    "es": "Sus facturas aprobadas se guardan aquí. Sin contraseña: le enviamos un enlace de acceso por correo."
+  },
+  "space.unavailable": {
+    "fr": "L’espace client sera bientôt disponible. Pour obtenir une copie d’une facture, communiquez avec nous.",
+    "en": "The customer area will be available soon. To get a copy of an invoice, please contact us.",
+    "pt": "O espaço do cliente estará disponível em breve. Para obter uma cópia de uma fatura, entre em contato conosco.",
+    "es": "El espacio de cliente estará disponible pronto. Para obtener una copia de una factura, contáctenos."
+  },
+  "space.email": {
+    "fr": "Courriel utilisé sur vos factures",
+    "en": "Email used on your invoices",
+    "pt": "E-mail usado nas suas faturas",
+    "es": "Correo usado en sus facturas"
+  },
+  "space.send": {
+    "fr": "Recevoir mon lien de connexion",
+    "en": "Email me a sign-in link",
+    "pt": "Receber meu link de acesso",
+    "es": "Recibir mi enlace de acceso"
+  },
+  "space.sent": {
+    "fr": "Si ce courriel est valide, un lien de connexion vient d’être envoyé. Ouvrez-le sur cet appareil. Il est à usage limité dans le temps.",
+    "en": "If this email is valid, a sign-in link has just been sent. Open it on this device. It expires after a short time.",
+    "pt": "Se este e-mail for válido, acabamos de enviar um link de acesso. Abra-o neste dispositivo. Ele expira em pouco tempo.",
+    "es": "Si este correo es válido, acabamos de enviar un enlace de acceso. Ábralo en este dispositivo. Caduca en poco tiempo."
+  },
+  "space.error": {
+    "fr": "Impossible d’envoyer le lien pour le moment. Réessayez dans quelques minutes.",
+    "en": "We couldn’t send the link right now. Please try again in a few minutes.",
+    "pt": "Não foi possível enviar o link agora. Tente novamente em alguns minutos.",
+    "es": "No pudimos enviar el enlace ahora. Inténtelo de nuevo en unos minutos."
+  },
+  "space.loading": {
+    "fr": "Chargement…",
+    "en": "Loading…",
+    "pt": "Carregando…",
+    "es": "Cargando…"
+  },
+  "space.hello": {
+    "fr": "Connecté en tant que",
+    "en": "Signed in as",
+    "pt": "Conectado como",
+    "es": "Sesión iniciada como"
+  },
+  "space.out": {
+    "fr": "Se déconnecter",
+    "en": "Sign out",
+    "pt": "Sair",
+    "es": "Cerrar sesión"
+  },
+  "space.none": {
+    "fr": "Aucune facture pour ce courriel pour le moment. Vérifiez que c’est bien le courriel indiqué sur votre facture.",
+    "en": "No invoices for this email yet. Check that it is the email shown on your invoice.",
+    "pt": "Nenhuma fatura para este e-mail por enquanto. Verifique se é o e-mail que consta na sua fatura.",
+    "es": "Aún no hay facturas para este correo. Verifique que sea el correo indicado en su factura."
+  },
+  "space.invoices": {
+    "fr": "Mes factures",
+    "en": "My invoices",
+    "pt": "Minhas faturas",
+    "es": "Mis facturas"
+  },
+  "space.number": {
+    "fr": "N°",
+    "en": "No.",
+    "pt": "N°",
+    "es": "N.º"
+  },
+  "space.date": {
+    "fr": "Date",
+    "en": "Date",
+    "pt": "Data",
+    "es": "Fecha"
+  },
+  "space.total": {
+    "fr": "Total",
+    "en": "Total",
+    "pt": "Total",
+    "es": "Total"
+  },
+  "space.balance": {
+    "fr": "Solde",
+    "en": "Balance",
+    "pt": "Saldo",
+    "es": "Saldo"
+  },
+  "space.status": {
+    "fr": "Statut",
+    "en": "Status",
+    "pt": "Status",
+    "es": "Estado"
+  },
+  "space.paid": {
+    "fr": "Payée",
+    "en": "Paid",
+    "pt": "Paga",
+    "es": "Pagada"
+  },
+  "space.due": {
+    "fr": "À payer",
+    "en": "Due",
+    "pt": "A pagar",
+    "es": "Por pagar"
+  },
+  "space.void": {
+    "fr": "Annulée",
+    "en": "Void",
+    "pt": "Cancelada",
+    "es": "Anulada"
+  },
+  "space.pdf": {
+    "fr": "Télécharger le PDF",
+    "en": "Download PDF",
+    "pt": "Baixar PDF",
+    "es": "Descargar PDF"
+  },
+  "space.frOnly": {
+    "fr": "Les factures sont émises en français, comme l’exige la loi au Québec.",
+    "en": "Invoices are issued in French, as required in Québec.",
+    "pt": "As faturas são emitidas em francês, como exigido em Québec.",
+    "es": "Las facturas se emiten en francés, como se exige en Québec."
   }
 }

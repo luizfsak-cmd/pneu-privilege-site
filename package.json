@@ -2,7 +2,7 @@
   "name": "pneu-privilege-site",
   "version": "2.0.0",
   "private": true,
-  "description": "Site vitrine bilingue Pneu Privil\u00e8ge (Next.js, export statique)",
+  "description": "Site vitrine bilingue Pneu Privilège (Next.js, export statique)",
   "engines": {
     "node": ">=20.9"
   },
@@ -22,6 +22,7 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",
     "embla-carousel-react": "^8.6.0",
+    "jspdf": "^4.2.1",
     "lucide-react": "^1.94.0",
     "next": "^16.5.3",
     "react": "^19.3.1",

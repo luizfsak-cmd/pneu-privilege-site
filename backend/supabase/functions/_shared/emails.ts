@@ -82,3 +82,16 @@ export function couponEmail(lang: Lang, s: Sender, o: { firstName: string; code:
   const unsub = o.unsubLink ? `<p style="font-size:13px;color:#b4b5ba">${t.marketing} <a href="${esc(o.unsubLink)}" style="color:#69c8f5">${t.unsub}</a></p>` : '';
   return { subject: t.couponSubject, html: frame(lang, s, `<p>${t.verifyHi(esc(o.firstName))}</p><p>${t.couponBody(o.pct)}</p><p style="font-size:26px;letter-spacing:2px;font-weight:700;color:#ffd326;margin:12px 0">${esc(o.code)}</p>${button(o.calcLink, t.couponBtn)}${ref}${unsub}`) };
 }
+
+// ── Fatura (transacional): o PDF segue em anexo, sempre em francês (exigência do Québec); o texto do e-mail segue o idioma do cliente.
+const INV = {
+  fr: { subject: (n: string) => `Votre facture ${n} — Pneu Privilège`, hi: (n: string) => `Bonjour ${n},`, body: (n: string, total: string) => `Voici votre facture ${n} (total : ${total}). Elle est jointe à ce message en PDF.`, space: 'Vous pouvez aussi la retrouver dans votre espace client :', btn: 'Ouvrir mon espace client', thanks: 'Merci de votre confiance !' },
+  en: { subject: (n: string) => `Your invoice ${n} — Pneu Privilège`, hi: (n: string) => `Hello ${n},`, body: (n: string, total: string) => `Here is your invoice ${n} (total: ${total}). The PDF is attached (in French, as required in Québec).`, space: 'You can also find it in your customer area:', btn: 'Open my customer area', thanks: 'Thank you for your trust!' },
+  pt: { subject: (n: string) => `Sua fatura ${n} — Pneu Privilège`, hi: (n: string) => `Olá ${n},`, body: (n: string, total: string) => `Segue sua fatura ${n} (total: ${total}). O PDF está anexado (em francês, como exigido em Québec).`, space: 'Você também pode encontrá-la no seu espaço do cliente:', btn: 'Abrir meu espaço do cliente', thanks: 'Obrigado pela confiança!' },
+  es: { subject: (n: string) => `Su factura ${n} — Pneu Privilège`, hi: (n: string) => `Hola ${n},`, body: (n: string, total: string) => `Adjuntamos su factura ${n} (total: ${total}). El PDF va adjunto (en francés, como se exige en Québec).`, space: 'También puede encontrarla en su espacio de cliente:', btn: 'Abrir mi espacio de cliente', thanks: '¡Gracias por su confianza!' },
+} as const;
+
+export function invoiceEmail(lang: Lang, s: Sender, o: { name: string; number: string; total: string; spaceLink: string }) {
+  const t = INV[lang];
+  return { subject: t.subject(o.number), html: frame(lang, s, `<p>${t.hi(esc(o.name))}</p><p>${t.body(esc(o.number), esc(o.total))}</p><p style="font-size:14px;color:#b4b5ba">${t.space}</p>${button(o.spaceLink, t.btn)}<p>${t.thanks}</p>`) };
+}

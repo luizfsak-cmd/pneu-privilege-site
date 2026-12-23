@@ -3,6 +3,10 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { toCsv, toMatrix, HEADERS, type AdminRow } from '@/lib/admin/export';
+import type { IssuerSettings } from '@/lib/invoicing/types';
+import { FinancePanel } from './FinancePanel';
+import { InvoicesPanel } from './InvoicesPanel';
+import { SettingsPanel } from './SettingsPanel';
 
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '';
@@ -38,6 +42,8 @@ export function AdminClient() {
   const [msg, setMsg] = useState('');
   const [q, setQ] = useState('');
   const [open, setOpen] = useState<string | null>(null);
+  const [tab, setTab] = useState<'clients' | 'invoices' | 'finance' | 'settings'>('clients');
+  const [issuer, setIssuer] = useState<IssuerSettings | null>(null);
 
   useEffect(() => {
     if (!URL_ || !KEY) return;
@@ -64,6 +70,7 @@ export function AdminClient() {
   }, [sb]);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- carga inicial dos clientes após login
   useEffect(() => { if (session) void load(); }, [session, load]);
+  useEffect(() => { if (session && sb) void sb.from('invoice_settings').select('*').maybeSingle().then(({ data }) => { if (data) setIssuer(data as IssuerSettings); }); }, [session, sb]);
 
   const shown = useMemo(() => {
     const s = q.trim().toLowerCase();
@@ -117,8 +124,16 @@ export function AdminClient() {
     );
   }
   const consentN = rows.filter((r) => r.marketing_consent).length;
+  const tabs = [['clients', 'Clients'], ['invoices', 'Factures'], ['finance', 'Finances'], ['settings', 'Réglages']] as const;
   return (
     <div>
+      <nav aria-label="Sections du panneau" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1.25rem' }}>
+        {tabs.map(([k, label]) => <button key={k} className={tab === k ? 'btn fill' : 'btn line'} aria-pressed={tab === k} onClick={() => setTab(k)}>{label}</button>)}
+      </nav>
+      {tab === 'invoices' && <InvoicesPanel sb={sb} settings={issuer} />}
+      {tab === 'finance' && <FinancePanel sb={sb} />}
+      {tab === 'settings' && <SettingsPanel sb={sb} onChange={setIssuer} />}
+      {tab === 'clients' && (<>
       <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'end', marginBottom: '1rem' }}>
         <h1 style={{ fontSize: 'var(--fs-3)', marginRight: 'auto' }}>Clients <small style={{ color: 'var(--muted)' }}>({rows.length} · consentement commercial : {consentN})</small></h1>
         <label className="f" style={{ minWidth: '14rem' }}>Rechercher<input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nom, courriel, code postal, code promo" /></label>
@@ -137,6 +152,7 @@ export function AdminClient() {
           </tbody>
         </table>
       </div>
+      </>)}
     </div>
   );
 }

@@ -21,3 +21,10 @@ Um cupom por cliente (`unique`), código aleatório `PP-XXXXXXXXXX` emitido só 
 
 ## Loi 25 / LCAP: pendente do proprietário
 Endereço postal do remetente (obrigatório nos e-mails), revisão jurídica da política de confidentialité, nome legal da empresa, e definição da duração de conservação. Os e-mails de verificação e de cupom são transacionais; mensagens promocionais futuras só podem ir a quem marcou o consentimento e devem trazer o link de desinscrição.
+
+## Facturation (migration `20261223000001_invoicing.sql`)
+
+- Appliquer après `20261222000001`. Tables: `invoice_settings`, `invoice_counters`, `invoices`, `invoice_items`, `payments`, `ledger_entries`; RLS partout; aucune lecture anonyme. Les administrateurs (`admin_users`) lisent tout via les RPC/tables; un client authentifié ne lit que ses factures `issued`/`paid` dont le courriel vérifié (JWT) correspond.
+- Numérotation `AAAA-NNNN` séquentielle par année, attribuée à l'émission (`admin_issue_invoice`); l'émetteur, les taux et les totaux sont figés. Les brouillons n'ont pas de numéro; une facture annulée garde le sien.
+- Courriel: `supabase functions deploy invoice-email` (JWT requis, vérifie `admin_users`; secrets comme `promo`: `RESEND_API_KEY`, `MAIL_FROM`, `SITE_URL`, `ALLOWED_ORIGIN`, `BUSINESS_*`).
+- Tests: `PP_TEST_DB=1 npx vitest run backend` (base PostgreSQL jetable, `backend/test/reset.sh`).

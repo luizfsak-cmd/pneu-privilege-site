@@ -66,4 +66,5 @@ Voir `docs/DEPLOIEMENT.md` (GitHub Pages, workflow fourni en exemple, **non acti
 - Routes `/fr/`, `/en/`, `/pt/`, `/es/` (basePath GitHub Pages respecté); sélecteur à globe dans l'en-tête; choix mémorisé dans `pp-lang`; hreflang (`fr-CA`, `en-CA`, `pt-BR`, `es`, `x-default`=fr), Open Graph et sitemap par langue.
 - Traductions statiques (aucune traduction automatique en direct). `python3 scripts/i18n-tool.py check` vérifie que chiffres, balises, `{marqueurs}` et liens sont identiques au français (exécuté par `tests/unit/i18n.test.ts`).
 - Montants: `money()` change seulement la présentation (FR `85,00 $`, EN `$85.00`, PT `$85,00`, ES `$85.00`).
+- **Facturation** (admin, inactive tant que Supabase/Resend ne sont pas activés): factures PDF avec logo, numérotation automatique, TPS/TVQ si inscrit, paiements, courriel, espace client (`/espace`, lien magique), registre revenus/dépenses, export Excel. Voir `backend/README.md`.
 - Courriels (vérification, code promo) envoyés dans la langue choisie à l'inscription (`customers.locale`: fr/en/pt/es).

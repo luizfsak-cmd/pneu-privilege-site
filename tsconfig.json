@@ -18,5 +18,5 @@
     "paths": { "@/*": ["./src/*"] }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", ".next/dev/types/**/*.ts"],
-  "exclude": ["node_modules", "_legacy", "out", "out-promo", "backend/supabase/functions/promo"]
+  "exclude": ["node_modules", "_legacy", "out", "out-promo", "backend/supabase/functions/promo", "backend/supabase/functions/invoice-email"]
 }
