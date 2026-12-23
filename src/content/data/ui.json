@@ -1720,5 +1720,35 @@
     "en": "Invoices are issued in French, as required in Québec.",
     "pt": "As faturas são emitidas em francês, como exigido em Québec.",
     "es": "Las facturas se emiten en francés, como se exige en Québec."
+  },
+  "img.tpms": {
+    "fr": "Service TPMS: lecteur de capteurs de pression et roue",
+    "en": "TPMS service: pressure sensor scan tool and wheel",
+    "pt": "Serviço TPMS: leitor de sensores de pressão e roda",
+    "es": "Servicio TPMS: lector de sensores de presión y rueda"
+  },
+  "car.tpms.title": {
+    "fr": "Service TPMS",
+    "en": "TPMS service",
+    "pt": "Serviço TPMS",
+    "es": "Servicio TPMS"
+  },
+  "car.tpms.price": {
+    "fr": "Voir les tarifs",
+    "en": "See pricing",
+    "pt": "Ver os preços",
+    "es": "Ver tarifas"
+  },
+  "car.tpms.body": {
+    "fr": "Diagnostic, programmation, remplacement et installation de capteurs de pression des pneus (TPMS).",
+    "en": "Diagnosis, programming, replacement and installation of tire pressure sensors (TPMS).",
+    "pt": "Diagnóstico, programação, substituição e instalação de sensores de pressão dos pneus (TPMS).",
+    "es": "Diagnóstico, programación, reemplazo e instalación de sensores de presión de los neumáticos (TPMS)."
+  },
+  "car.tpms.cta": {
+    "fr": "Voir le service",
+    "en": "See the service",
+    "pt": "Ver o serviço",
+    "es": "Ver el servicio"
   }
 }

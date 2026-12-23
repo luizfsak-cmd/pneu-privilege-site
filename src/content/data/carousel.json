@@ -33,6 +33,13 @@
     },
     {
       "kind": "extra",
+      "extra": "tpms",
+      "image": "tpms",
+      "imageAlt": "img.tpms",
+      "link": "/services#reparation-tpms"
+    },
+    {
+      "kind": "extra",
       "extra": "more",
       "image": "et-plus-encore",
       "imageAlt": "img.more",

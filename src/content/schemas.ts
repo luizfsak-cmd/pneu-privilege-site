@@ -143,7 +143,7 @@ export const carouselSchema = z.object({
   items: z.array(
     z.discriminatedUnion('kind', [
       z.object({ kind: z.literal('service'), ref: z.number().int().min(0), service: z.enum(['swap', 'mount', 'repair']), anchor: z.string(), image: z.string(), imageAlt: z.string() }),
-      z.object({ kind: z.literal('extra'), extra: z.enum(['rims', 'more']), image: z.string(), imageAlt: z.string(), link: z.string().startsWith('/') }),
+      z.object({ kind: z.literal('extra'), extra: z.enum(['rims', 'more', 'tpms']), image: z.string(), imageAlt: z.string(), link: z.string().startsWith('/') }),
       z.object({ kind: z.literal('offer'), ref: z.number().int().min(0), service: z.enum(['plan']).nullable(), link: z.string().startsWith('/') }),
     ]),
   ).min(3),

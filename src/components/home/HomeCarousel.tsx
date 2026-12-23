@@ -17,7 +17,7 @@ export function HomeCarousel({ locale }: { locale: Locale }) {
       return { id: `s${i}`, image: img(it.image, it.imageAlt), title: s.title[locale], price: s.price[locale], body: s.body[locale], detailsHref: `/services#${it.anchor}`, calcHref: `/calculateur?service=${it.service}` };
     }
     if (it.kind === 'extra') {
-      return { id: `e${i}`, image: img(it.image, it.imageAlt), title: ui(`car.${it.extra}.title`), price: ui(`car.${it.extra}.price`), body: ui(`car.${it.extra}.body`), detailsHref: it.link, detailsLabel: ui('car.contact') };
+      return { id: `e${i}`, image: img(it.image, it.imageAlt), title: ui(`car.${it.extra}.title`), price: ui(`car.${it.extra}.price`), body: ui(`car.${it.extra}.body`), detailsHref: it.link, detailsLabel: ui(it.extra === 'tpms' ? 'car.tpms.cta' : 'car.contact') };
     }
     // Plan annuel / flotte: sem arte oficial fornecida ainda; nenhuma imagem genérica é usada.
     const d = discounts[it.ref]!;
