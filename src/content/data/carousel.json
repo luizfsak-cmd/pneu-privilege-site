@@ -12,9 +12,7 @@
       "kind": "service",
       "ref": 1,
       "service": "mount",
-      "anchor": "montage-equilibrage",
-      "image": "equilibrage",
-      "imageAlt": "img.mount"
+      "anchor": "montage-equilibrage"
     },
     {
       "kind": "extra",
