@@ -15,9 +15,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   return (
     <>
       <Hero locale={locale} />
-      <PriceStrip locale={locale} />
-      <HomeCarousel locale={locale} />
       <HowItWorks locale={locale} />
+      <HomeCarousel locale={locale} />
+      <PriceStrip locale={locale} />
       <Benefits locale={locale} />
       <CalcTeaser locale={locale} />
       <PromoTiles locale={locale} />
