@@ -1432,5 +1432,149 @@
     "en": "Contact us",
     "pt": "Falar conosco",
     "es": "Contáctenos"
+  },
+  "nav.signup": {
+    "fr": "Inscription",
+    "en": "Sign up",
+    "pt": "Cadastro",
+    "es": "Inscripción"
+  },
+  "title.inscription": {
+    "fr": "Inscription: 10 % sur votre premier service",
+    "en": "Sign up: 10% off your first service",
+    "pt": "Cadastro: 10 % no primeiro serviço",
+    "es": "Inscripción: 10 % en su primer servicio"
+  },
+  "desc.inscription": {
+    "fr": "Nouveau client? Inscrivez-vous et obtenez 10 % de rabais sur votre premier service à domicile.",
+    "en": "New customer? Sign up and get 10% off your first mobile service.",
+    "pt": "Cliente novo? Faça o cadastro e ganhe 10 % de desconto no primeiro serviço a domicílio.",
+    "es": "¿Cliente nuevo? Inscríbase y obtenga 10 % de descuento en su primer servicio a domicilio."
+  },
+  "signup.title": {
+    "fr": "Nouveau client: inscrivez-vous et obtenez 10 %",
+    "en": "New customer: sign up and get 10% off",
+    "pt": "Cliente novo: faça o cadastro e ganhe 10 %",
+    "es": "Cliente nuevo: inscríbase y obtenga 10 %"
+  },
+  "signup.lead": {
+    "fr": "Inscrivez-vous et obtenez 10 % de rabais sur les services de votre premier rendez-vous à domicile. Le rabais s’applique aux services, pas au déplacement.",
+    "en": "Sign up and get 10% off the services of your first home appointment. The discount applies to services, not the travel fee.",
+    "pt": "Faça o cadastro e ganhe 10 % de desconto nos serviços do seu primeiro agendamento a domicílio. O desconto vale para os serviços, não para o deslocamento.",
+    "es": "Inscríbase y obtenga 10 % de descuento en los servicios de su primera cita a domicilio. El descuento se aplica a los servicios, no al desplazamiento."
+  },
+  "signup.form": {
+    "fr": "Vos renseignements",
+    "en": "Your details",
+    "pt": "Seus dados",
+    "es": "Sus datos"
+  },
+  "signup.name": {
+    "fr": "Nom complet",
+    "en": "Full name",
+    "pt": "Nome completo",
+    "es": "Nombre completo"
+  },
+  "signup.phone": {
+    "fr": "Téléphone",
+    "en": "Phone",
+    "pt": "Telefone",
+    "es": "Teléfono"
+  },
+  "signup.street": {
+    "fr": "Adresse (rue)",
+    "en": "Address (street)",
+    "pt": "Endereço (rua)",
+    "es": "Dirección (calle)"
+  },
+  "signup.number": {
+    "fr": "Numéro civique",
+    "en": "Street number",
+    "pt": "Número",
+    "es": "Número"
+  },
+  "signup.vehicles": {
+    "fr": "Types de véhicules que vous possédez",
+    "en": "Types of vehicles you own",
+    "pt": "Tipos de veículos que você possui",
+    "es": "Tipos de vehículos que posee"
+  },
+  "signup.v.car": {
+    "fr": "Auto",
+    "en": "Car",
+    "pt": "Carro",
+    "es": "Auto"
+  },
+  "signup.v.suv": {
+    "fr": "VUS / fourgonnette",
+    "en": "SUV / van",
+    "pt": "SUV / van",
+    "es": "SUV / van"
+  },
+  "signup.v.truck": {
+    "fr": "Camionnette",
+    "en": "Pickup",
+    "pt": "Picape",
+    "es": "Camioneta (pickup)"
+  },
+  "signup.consent": {
+    "fr": "J’accepte que Pneu Privilège utilise ces renseignements pour créer ma fiche client et me remettre mon rabais de 10 %. J’ai lu la",
+    "en": "I agree that Pneu Privilège uses this information to create my customer record and give me my 10% discount. I have read the",
+    "pt": "Aceito que a Pneu Privilège use essas informações para criar a minha ficha de cliente e me entregar o meu desconto de 10 %. Li a",
+    "es": "Acepto que Pneu Privilège use esta información para crear mi ficha de cliente y entregarme mi descuento de 10 %. Leí la"
+  },
+  "signup.consentLink": {
+    "fr": "politique de confidentialité",
+    "en": "privacy policy",
+    "pt": "política de privacidade",
+    "es": "política de privacidad"
+  },
+  "signup.fine": {
+    "fr": "Rien n’est enregistré sur ce site: le formulaire prépare un message à envoyer par WhatsApp. Nous confirmons votre inscription et vous remettons votre code personnel de 10 %, à usage unique, pour votre premier service.",
+    "en": "Nothing is saved on this site: the form prepares a message to send by WhatsApp. We confirm your registration and give you your personal single-use 10% code for your first service.",
+    "pt": "Nada é registrado neste site: o formulário prepara uma mensagem para enviar pelo WhatsApp. Confirmamos o seu cadastro e entregamos o seu código pessoal de 10 %, de uso único, para o primeiro serviço.",
+    "es": "Nada se registra en este sitio: el formulario prepara un mensaje para enviar por WhatsApp. Confirmamos su inscripción y le entregamos su código personal de 10 %, de un solo uso, para su primer servicio."
+  },
+  "signup.send": {
+    "fr": "M’inscrire par WhatsApp",
+    "en": "Sign up via WhatsApp",
+    "pt": "Cadastrar pelo WhatsApp",
+    "es": "Inscribirme por WhatsApp"
+  },
+  "signup.copy": {
+    "fr": "Copier le message",
+    "en": "Copy message",
+    "pt": "Copiar a mensagem",
+    "es": "Copiar el mensaje"
+  },
+  "signup.bad": {
+    "fr": "Indiquez votre nom, votre téléphone, votre adresse, le numéro, au moins un type de véhicule, et acceptez la politique de confidentialité.",
+    "en": "Enter your name, phone, address, street number and at least one vehicle type, and accept the privacy policy.",
+    "pt": "Informe o seu nome, telefone, endereço, número e pelo menos um tipo de veículo, e aceite a política de privacidade.",
+    "es": "Indique su nombre, teléfono, dirección, número y al menos un tipo de vehículo, y acepte la política de privacidad."
+  },
+  "signup.copied": {
+    "fr": "Message copié.",
+    "en": "Message copied.",
+    "pt": "Mensagem copiada.",
+    "es": "Mensaje copiado."
+  },
+  "signup.msg.h": {
+    "fr": "Bonjour Pneu Privilège, je suis un nouveau client et je souhaite m’inscrire pour obtenir 10 % sur mon premier service.",
+    "en": "Hello Pneu Privilège, I am a new customer and I would like to sign up to get 10% off my first service.",
+    "pt": "Olá, Pneu Privilège, sou cliente novo e quero me cadastrar para ganhar 10 % no meu primeiro serviço.",
+    "es": "Hola, Pneu Privilège, soy cliente nuevo y quiero inscribirme para obtener 10 % en mi primer servicio."
+  },
+  "signup.msg.consent": {
+    "fr": "J’ai accepté la politique de confidentialité",
+    "en": "I accepted the privacy policy",
+    "pt": "Aceitei a política de privacidade",
+    "es": "Acepté la política de privacidad"
+  },
+  "signup.yes": {
+    "fr": "oui",
+    "en": "yes",
+    "pt": "sim",
+    "es": "sí"
   }
 }

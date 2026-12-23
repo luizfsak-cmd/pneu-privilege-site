@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['', 'services/', 'tarifs/', 'calculateur/', 'club/', 'conseils/', 'faq/', 'contact/', 'confidentialite/', 'conditions/'];
+const PAGES = ['', 'services/', 'tarifs/', 'calculateur/', 'club/', 'conseils/', 'faq/', 'contact/', 'confidentialite/', 'conditions/', 'inscription/'];
 const WIDTHS = [320, 375, 768, 1024, 1440];
 
 for (const lang of ['fr', 'en', 'pt', 'es']) {
@@ -302,4 +302,26 @@ test('transition de page: animation jouée à la navigation, sans transform rés
   await page.waitForTimeout(900);
   const t = await page.evaluate(() => getComputedStyle(document.querySelector('main > div:not([aria-hidden])')!).transform);
   expect(t).toBe('none');
+});
+
+test('inscription: champs requis, validation et message WhatsApp', async ({ page }) => {
+  await page.goto('/fr/inscription/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('10 %');
+  const send = page.getByRole('link', { name: /M’inscrire par WhatsApp/ });
+  await send.click({ noWaitAfter: true, modifiers: [] }).catch(() => {});
+  await expect(page.locator('form [role=status]')).toContainText('Indiquez votre nom');
+  await page.getByLabel('Nom complet').fill('Ana Silva');
+  await page.getByLabel('Téléphone').fill('514 555 0123');
+  await page.getByLabel('Adresse (rue)').fill('rue Plan');
+  await page.getByLabel('Numéro civique').fill('9');
+  await page.getByLabel('Auto', { exact: true }).check();
+  await page.getByLabel('Camionnette').check();
+  await page.getByLabel(/J’accepte que Pneu Privilège/).check();
+  const href = decodeURIComponent((await send.getAttribute('href'))!);
+  expect(href).toContain('Nom complet: Ana Silva');
+  expect(href).toContain('Numéro civique: 9');
+  expect(href).toContain('Auto, Camionnette');
+  await page.goto('/pt/inscription/');
+  await expect(page.getByLabel('Nome completo')).toBeVisible();
+  await expect(page.getByLabel('Picape')).toBeVisible();
 });

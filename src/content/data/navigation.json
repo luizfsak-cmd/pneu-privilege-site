@@ -37,6 +37,15 @@
       }
     },
     {
+      "href": "/inscription",
+      "label": {
+        "fr": "Inscription",
+        "en": "Sign up",
+        "pt": "Cadastro",
+        "es": "Inscripción"
+      }
+    },
+    {
       "href": "/contact",
       "label": {
         "fr": "Contact",
