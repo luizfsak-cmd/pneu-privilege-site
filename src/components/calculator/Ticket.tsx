@@ -49,7 +49,7 @@ function GroupBlock({ x, locale, t }: { x: ReturnType<typeof groupRows>[number];
   return (
     <>
       <tr><td className={styles.vh} colSpan={2}>{vehicleName(x, locale)}</td></tr>
-      {!x.items.length && <tr><td colSpan={2}><span className={styles.d}>{t.none}</span></td></tr>}
+      {!x.items.length && <tr><td colSpan={2} className={styles.none}><span className={styles.d}>{t.none}</span></td></tr>}
       {x.items.map((i) => (
         <tr key={i.k}>
           <td>{itemName(i, locale)}{x.n > 1 && i.c != null && <span className={styles.d}>{x.n} × {money(i.c, locale)}</span>}</td>

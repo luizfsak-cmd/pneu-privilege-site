@@ -9,6 +9,7 @@
 .st td { font-weight: 700; }
 .disc td { color: #0b5d2a; }
 .req2 td { font-size: 0.88rem; color: #4b4e54; text-align: left !important; white-space: normal !important; }
+.ticket td.none { white-space: normal; text-align: left; padding-left: 0; }
 .total td { font: 800 1.55rem var(--font-display); font-style: italic; border-bottom: 0; border-top: 3px double #17191c; padding-top: 0.6rem; }
 .note { margin: 0.9rem 0 0; font-size: 0.85rem; color: #4b4e54; }
 .ticket :focus-visible { outline-color: #0b4a6e; }

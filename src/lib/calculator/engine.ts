@@ -21,7 +21,7 @@ export function clampQ(n: unknown, max: number): number {
 
 export function newVehicle(id: number): Vehicle {
   return {
-    id, cat: 'car', desc: '', swap: true, mount: false, bal: false, rf: false, plan: false, qty: 1,
+    id, cat: 'car', desc: '', swap: false, mount: false, bal: false, rf: false, plan: false, qty: 1,
     plug: false, plugQ: 1, valve: false, valveQ: 1, tp: '', tpQ: 1, sys: false,
   };
 }

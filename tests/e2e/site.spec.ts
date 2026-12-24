@@ -114,6 +114,8 @@ test.describe('calculatrice', () => {
   const total = (page: import('@playwright/test').Page) => page.locator('aside[aria-labelledby="ticket-h"] tr:last-child td').last();
 
   test('total par défaut, 50 véhicules identiques, cupom', async ({ page }) => {
+    await expect(page.getByLabel('Changement de 4 pneus déjà montés sur jantes')).not.toBeChecked();
+    await page.getByLabel('Changement de 4 pneus déjà montés sur jantes').check();
     await expect(page.locator('aside[aria-labelledby="ticket-h"]').getByText('107,00 $').last()).toBeVisible();
     await page.getByLabel('Nombre de véhicules identiques').fill('50');
     await expect(page.locator('aside[aria-labelledby="ticket-h"]')).toContainText('3634,50 $');
@@ -154,6 +156,7 @@ test.describe('calculatrice', () => {
   });
 
   test('géocodage réussi, zone de 100 km et exception de flotte', async ({ page }) => {
+    await page.getByLabel('Changement de 4 pneus déjà montés sur jantes').check();
     await page.route('**/nominatim.openstreetmap.org/search**', (r) => r.fulfill({ json: [{ lat: '46.8', lon: '-71.2', display_name: 'Québec' }] }));
     await page.getByLabel(/Adresse complète/).fill('1 rue Loin, Québec');
     await page.getByRole('button', { name: 'Calculer la distance' }).click();
@@ -166,6 +169,7 @@ test.describe('calculatrice', () => {
   });
 
   test('dimanche refusé, validation et mode démonstration', async ({ page }) => {
+    await page.getByLabel('Changement de 4 pneus déjà montés sur jantes').check();
     await page.getByLabel(/Adresse complète/).fill('123 rue Test, Montréal');
     await page.getByLabel('Votre nom').fill('Marie Test');
     await page.getByLabel('Date souhaitée').fill('2030-01-06');

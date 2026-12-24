@@ -9,9 +9,9 @@ type Spec = { name: string; spec: { form: Record<string, any>; km: number | null
 
 /** Reproduz as ações de UI do legado como estado estruturado. */
 function build(spec: Spec['spec']): { vehicles: Vehicle[]; km: number; pending: boolean; code: string } {
-  const vehicles: Vehicle[] = [newVehicle(1)];
+  const vehicles: Vehicle[] = [{ ...newVehicle(1), swap: true }];
   for (const a of spec.acts) {
-    if (a[0] === 'add') vehicles.push(newVehicle(vehicles.length + 1));
+    if (a[0] === 'add') vehicles.push({ ...newVehicle(vehicles.length + 1), swap: true });
     else {
       const v = vehicles[a[1] - 1]!;
       if (a[0] === 'cat') v.cat = a[2];

@@ -1,10 +1,10 @@
 .root { position: relative; }
-.layout { display: grid; gap: 2rem; align-items: start; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: start; }
 .builder { display: grid; gap: 2.5rem; min-width: 0; }
 .step { display: grid; gap: 1rem; min-width: 0; }
 .stepH { display: flex; align-items: center; gap: 0.8rem; font-size: var(--fs-2); margin: 0; }
 .n { flex: none; display: inline-grid; place-items: center; width: 38px; height: 38px; background: var(--yellow); color: var(--yellow-ink); font: 800 1.3rem var(--font-display); font-style: italic; transform: skewX(-12deg); }
-.cards { display: grid; gap: 1.25rem; }
+.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 .btns2 { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .confirm { padding: 1rem; background: var(--ice-bg); border: 1px solid var(--ice-line); border-left: 4px solid var(--ice); border-radius: var(--radius); display: grid; gap: 0.6rem; }
 .confirm p { margin: 0; color: var(--ice-text); }

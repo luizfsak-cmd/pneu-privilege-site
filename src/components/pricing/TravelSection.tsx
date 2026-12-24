@@ -10,7 +10,7 @@ const SAMPLE_KM = [3, 8, 15, 30];
 export function TravelSection({ locale }: { locale: Locale }) {
   const ui = getUi(locale);
   const rows = SAMPLE_KM.map((km) => {
-    const r = calculate({ vehicles: [newVehicle(1)], km, pending: false, coupon: null });
+    const r = calculate({ vehicles: [{ ...newVehicle(1), swap: true }], km, pending: false, coupon: null });
     return { km, travel: r.travel ?? 0, total: r.total };
   });
   void commercial;

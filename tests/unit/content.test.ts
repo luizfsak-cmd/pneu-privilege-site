@@ -33,7 +33,7 @@ describe('conteúdo FR/EN', () => {
 
 describe('regras de negócio', () => {
   it('exemplos da tabela de deslocamento (legado): 3/8/15/30 km', () => {
-    const tot = (km: number) => calculate({ vehicles: [newVehicle(1)], km, pending: false, coupon: null });
+    const tot = (km: number) => calculate({ vehicles: [{ ...newVehicle(1), swap: true }], km, pending: false, coupon: null });
     expect([3, 8, 15, 30].map((k) => [tot(k).travel, tot(k).total])).toEqual([[1450, 9950], [2200, 10700], [3250, 11750], [5500, 14000]]);
   });
   it('formatação monetária FR/EN', () => {

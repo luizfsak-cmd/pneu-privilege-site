@@ -121,6 +121,7 @@ test('calculador: aplica automaticamente o código individual validado no servid
   await page.route('**/nominatim.openstreetmap.org/**', (r) => r.fulfill({ status: 500, body: 'x' }));
   await page.goto('/fr/calculateur/?coupon=PP-0123456789');
   await expect(page.locator('#cpn-status')).toContainText('PP-0123456789 validé');
+  await page.getByLabel('Changement de 4 pneus déjà montés sur jantes').check();
   await expect(page.locator('aside[aria-labelledby="ticket-h"]')).toContainText('98,50 $');   // mesmo resultado do BIENVENUE10 (10 % só nos serviços)
   await page.getByRole('button', { name: 'Retirer' }).click();
   await page.getByLabel('Votre code (facultatif)').fill('PP-FFFFFFFFFF');

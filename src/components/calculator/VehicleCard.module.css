@@ -6,10 +6,11 @@
 .grp { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.92rem; }
 .grp b { color: var(--ice); }
 .opts { display: grid; gap: 0.15rem; }
-.opt { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 0.25rem 1rem; padding: 0.55rem 0; border-bottom: 1px dashed var(--line-strong); }
+.opt { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 0.25rem 1rem; padding: 0.55rem 0; border-bottom: 1px dashed var(--line-strong); }
 .opt:last-child { border-bottom: 0; }
 .off { opacity: 0.55; }
 .pr { font: 800 1.1rem var(--font-display); font-style: italic; color: var(--yellow); white-space: nowrap; }
+.opt :global(.hint) { overflow-wrap: anywhere; }
 .qtyRow { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; padding-left: 2.2rem; }
 .qtyRow input[type='number'], .qtyRow select { min-height: 44px; padding: 0.4rem 0.6rem; background: var(--ink); color: var(--text); border: 1px solid var(--line-strong); border-radius: var(--radius); font: 400 1rem var(--font-body); }
 .qtyRow input[type='number'] { width: 5.5rem; }
