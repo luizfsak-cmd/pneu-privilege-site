@@ -136,6 +136,22 @@
     },
     {
       "h": {
+        "fr": "Mesure d’audience (Google Analytics)",
+        "en": "Audience measurement (Google Analytics)",
+        "pt": "Medição de audiência (Google Analytics)",
+        "es": "Medición de audiencia (Google Analytics)"
+      },
+      "p": [
+        {
+          "fr": "Lorsque la mesure d’audience est activée sur ce site, nous utilisons Google Analytics 4, seulement si vous l’acceptez (bandeau affiché à votre première visite; refuser est aussi simple qu’accepter). Elle compte les visites, la provenance générale du trafic, le type d’appareil, la langue choisie et quelques actions (par exemple un clic sur « Calculer mon prix » ou l’envoi d’une demande de rendez-vous). Nous ne transmettons à Google ni votre nom, ni votre téléphone, ni votre courriel, ni votre adresse, et les paramètres des liens (comme un code promotionnel) sont retirés. Les fonctions publicitaires de Google sont désactivées. Ces données peuvent être traitées par Google hors du Québec, notamment aux États-Unis. Vous pouvez changer d’avis en tout temps avec le lien « Mesure d’audience » au bas des pages; vos témoins de mesure sont alors supprimés.",
+          "en": "When audience measurement is turned on for this site, we use Google Analytics 4 only if you accept it (a banner appears on your first visit; declining is as easy as accepting). It counts visits, the general source of traffic, device type, the language you chose and a few actions (for example a click on “Calculate my price” or sending an appointment request). We do not send Google your name, phone number, email or address, and link parameters (such as a promo code) are removed. Google’s advertising features are turned off. This data may be processed by Google outside Québec, including in the United States. You can change your mind at any time with the “Audience measurement” link at the bottom of the pages; your measurement cookies are then deleted.",
+          "pt": "Quando a medição de audiência estiver ativada neste site, usamos o Google Analytics 4 somente se você aceitar (um aviso aparece na primeira visita; recusar é tão simples quanto aceitar). Ela conta visitas, a origem geral do tráfego, o tipo de dispositivo, o idioma escolhido e algumas ações (por exemplo, um clique em « Calcular meu preço » ou o envio de um pedido de agendamento). Não enviamos ao Google seu nome, telefone, e-mail nem endereço, e os parâmetros dos links (como um código promocional) são removidos. Os recursos de publicidade do Google ficam desativados. Esses dados podem ser tratados pelo Google fora de Québec, inclusive nos Estados Unidos. Você pode mudar de ideia a qualquer momento pelo link « Medição de audiência » no rodapé das páginas; seus cookies de medição são então apagados.",
+          "es": "Cuando la medición de audiencia esté activada en este sitio, usamos Google Analytics 4 solo si usted lo acepta (un aviso aparece en su primera visita; rechazar es tan sencillo como aceptar). Cuenta visitas, el origen general del tráfico, el tipo de dispositivo, el idioma elegido y algunas acciones (por ejemplo, un clic en « Calcular mi precio » o el envío de una solicitud de cita). No enviamos a Google su nombre, teléfono, correo ni dirección, y se eliminan los parámetros de los enlaces (como un código promocional). Las funciones publicitarias de Google están desactivadas. Estos datos pueden ser tratados por Google fuera de Québec, incluso en Estados Unidos. Puede cambiar de opinión en cualquier momento con el enlace « Medición de audiencia » al pie de las páginas; sus cookies de medición se eliminan entonces."
+        }
+      ]
+    },
+    {
+      "h": {
         "fr": "Mises à jour",
         "en": "Updates",
         "pt": "Atualizações",

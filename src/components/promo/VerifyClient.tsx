@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { track } from '@/lib/analytics/track';
 import { localizedPath } from '@/lib/i18n/paths';
 import { promoCall } from '@/lib/promo/api';
 import { STORAGE } from '@/lib/promo/config';
@@ -25,6 +26,7 @@ export function VerifyClient({ locale, ui }: { locale: Locale; ui: Record<string
       if (!alive) return;
       if (!r.ok) return setSt({ s: 'error' });
       if (r.data.status === 'ok' && r.data.code) {
+        try { if (window.localStorage.getItem(STORAGE.registered) !== '1') track('coupon_issued', { coupon_type: 'new_customer' }); } catch { /* ignore */ }
         try { window.localStorage.setItem(STORAGE.registered, '1'); } catch { /* ignore */ }
         return setSt({ s: 'ok', code: r.data.code, used: r.data.couponStatus !== 'issued', referral: r.data.referralCode ?? null });
       }

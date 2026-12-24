@@ -6,6 +6,8 @@ import { LocalizedLink } from '@/components/ui/LocalizedLink';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Reveal } from '@/components/ui/Reveal';
 import { getNavigation, getPricing, getUi } from '@/lib/content';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { servicesGraph } from '@/lib/seo/jsonld';
 import { pageMetadata } from '@/lib/seo/metadata';
 import type { Locale } from '@/types';
 
@@ -18,6 +20,7 @@ export default async function TarifsPage({ params }: { params: Promise<{ locale:
   const ui = getUi(locale);
   return (
     <>
+      <JsonLd data={servicesGraph(locale)} />
       <PageHeader locale={locale} title={ui('prices.title')} lead={getPricing().intro[locale]} crumb={ui('title.tarifs')} />
       <section className="section" aria-label={ui('prices.title')}>
         <div className="container"><PricingTable locale={locale} /></div>

@@ -11,6 +11,7 @@ import type { Locale } from '@/types';
 import { Ticket } from './Ticket';
 import { VehicleCard } from './VehicleCard';
 import { initialVState, vehicleReducer } from './state';
+import { track } from '@/lib/analytics/track';
 import { useDistance } from './useDistance';
 import styles from './Calculator.module.css';
 
@@ -72,6 +73,18 @@ export function Calculator({ locale, strings, ui, contact, coupons, demo, promoA
   const formOk = clean(name).length > 1 && clean(dist.addr).length > 3;
   const ready = { form: formOk, svc: svcOk, zone: zs.ok, day: !closed, all: formOk && svcOk && zs.ok && !closed };
 
+  // Medição: estimativa completa (serviços, zona, dia e dados mínimos válidos). Só envia valor, nº de veículos e tipos de serviço: nada pessoal.
+  const quoteKey = ready.all ? `${r.total}|${vs.vehicles.length}|${r.rows.flatMap((x) => x.items.map((i) => i.k)).join(',')}` : '';
+  const lastQuote = useRef('');
+  useEffect(() => {
+    if (!quoteKey || quoteKey === lastQuote.current) return;
+    const timer = setTimeout(() => {
+      lastQuote.current = quoteKey;
+      track('quote_calculated', { value: Math.round(r.total) / 100, currency: 'CAD', vehicles: vs.vehicles.length, services: [...new Set(r.rows.flatMap((x) => x.items.map((i) => i.k)))].join(',') });
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [quoteKey]);   // eslint-disable-line react-hooks/exhaustive-deps -- só a chave resume o orçamento
+
   const message = useMemo(() => buildMessage({
     locale, vehicles: vs.vehicles, km: dist.km, kmSrc: dist.kmSrc, pending: dist.pending, coupon, pendingCode,
     form: { name, date, time, notes, ref, refPhone }, fullAddress: dist.fullAddress, addressConfirmed: dist.confirmed, location: dist.mapLocation,
@@ -101,14 +114,14 @@ export function Calculator({ locale, strings, ui, contact, coupons, demo, promoA
     setCodeInput(res.code);
     if (res.status === 'empty') { setCoupon(null); setPendingCode(''); setCpnMsg(t.cpnEmpty!); }
     else if (res.status === 'expired') { setCoupon(null); setPendingCode(''); setCpnMsg(t.cpnExp!); }
-    else if (res.status === 'ok') { setCoupon(res.coupon); setPendingCode(''); setCpnMsg(t.cpnOk!.replace('{c}', res.code)); }
+    else if (res.status === 'ok') { setCoupon(res.coupon); setPendingCode(''); setCpnMsg(t.cpnOk!.replace('{c}', res.code)); track('coupon_applied', { method: 'public_code' }); }
     else if (promoApiUrl && isIssuedCodeFormat(res.code)) {
       // Código individual (PP-… / RF-…): validado e consumido só no servidor; o navegador nunca decide sozinho.
       setCoupon(null); setPendingCode(''); setCpnMsg(ui['calc.cpnChecking']!);
       const r = await validateRemoteCoupon(res.code, promoApiUrl);
       if (!r.ok && r.status !== 422) setCpnMsg(ui['calc.cpnNetwork']!);
       else if (r.ok && r.data.valid && r.data.pct) {
-        setCoupon({ code: res.code, pct: r.data.pct, amt: 0 });
+        setCoupon({ code: res.code, pct: r.data.pct, amt: 0 }); track('coupon_applied', { method: 'personal_code' });
         setCpnMsg(ui['calc.cpnRemote']!.replace('{c}', res.code).replace('{p}', String(r.data.pct)));
       } else { setPendingCode(res.code); setCpnMsg(t.cpnBad!); }
     }

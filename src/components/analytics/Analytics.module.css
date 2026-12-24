@@ -1,0 +1,9 @@
+.banner { position: fixed; z-index: 60; left: 0.75rem; right: 0.75rem; bottom: 0.75rem; max-width: 40rem; margin-inline: auto; display: grid; gap: 0.6rem; padding: 1rem 1.1rem; background: #121214; color: var(--text, #f3f3f4); border: 1px solid var(--line-strong, #3a3a3f); border-top: 2px solid var(--yellow, #ffcc00); border-radius: var(--radius, 10px); box-shadow: 0 12px 40px rgb(0 0 0 / 0.5); }
+.title { font-weight: 700; margin: 0; }
+.text { margin: 0; font-size: 0.92rem; line-height: 1.5; }
+.text a { color: inherit; text-decoration: underline; }
+.actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.actions :global(.btn) { flex: 1 1 8rem; min-height: 44px; }   /* mesma importância visual: recusar tão fácil quanto aceitar */
+.custom { display: grid; gap: 0.6rem; font-size: 0.9rem; }
+.opt { display: flex; gap: 0.6rem; align-items: flex-start; line-height: 1.4; }
+.opt input { margin-top: 0.25rem; width: 1.1rem; height: 1.1rem; flex: none; }

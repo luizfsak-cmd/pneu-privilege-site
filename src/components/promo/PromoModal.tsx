@@ -9,6 +9,7 @@ import { promoCall } from '@/lib/promo/api';
 import { PROMO_API_URL, STORAGE } from '@/lib/promo/config';
 import { SHOW_DELAY_MS, shouldShowPromo } from '@/lib/promo/visibility';
 import type { Locale } from '@/types';
+import { track } from '@/lib/analytics/track';
 import styles from './PromoModal.module.css';
 
 type Step = 'intro' | 'form' | 'sent';
@@ -86,7 +87,7 @@ export function PromoModal({ locale, ui }: { locale: Locale; ui: Record<string, 
       privacyAccepted: true, marketingConsent: f.get('marketing') === 'on',
     });
     setBusy(false);
-    if (r.ok) { safeSet(window.localStorage, STORAGE.dismissed, String(Date.now())); setStep('sent'); return; }
+    if (r.ok) { safeSet(window.localStorage, STORAGE.dismissed, String(Date.now())); track('sign_up', { method: 'promo_modal' }); setStep('sent'); return; }
     if (r.status === 422) { setBad(r.fields ?? []); setError(t['promo.err.fields']!); return; }
     setError(r.status === 429 ? t['promo.err.rate']! : t['promo.err.network']!);
   }

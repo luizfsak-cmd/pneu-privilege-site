@@ -31,6 +31,11 @@ jobs:
           NEXT_PUBLIC_PROMO_API_URL: ${{ vars.PROMO_API_URL }}
           NEXT_PUBLIC_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+          # Medição e verificação de propriedade (valores públicos; vazios = desligados)
+          NEXT_PUBLIC_GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
+          NEXT_PUBLIC_GA_LINKER_DOMAINS: ${{ vars.GA_LINKER_DOMAINS }}
+          NEXT_PUBLIC_GSC_VERIFICATION: ${{ vars.GSC_VERIFICATION }}
+          NEXT_PUBLIC_BING_VERIFICATION: ${{ vars.BING_VERIFICATION }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

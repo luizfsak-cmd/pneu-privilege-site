@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "cross-env NEXT_PUBLIC_ANALYTICS_OFF=1 next build",
     "build:pages": "cross-env NEXT_PUBLIC_BASE_PATH=/pneu-privilege-site next build",
     "start": "npx serve out",
     "lint": "eslint .",
@@ -16,7 +16,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "validate:content": "tsx scripts/validate-content.ts",
-    "build:promo-test": "cross-env NEXT_DIST_DIR=out-promo NEXT_PUBLIC_PROMO_API_URL=https://promo.test/functions/v1/promo next build",
+    "build:ga-test": "cross-env NEXT_DIST_DIR=out-ga NEXT_PUBLIC_GA_MEASUREMENT_ID=G-TEST123456 NEXT_PUBLIC_E2E_REAL_LINKS=1 next build",
+    "build:promo-test": "cross-env NEXT_PUBLIC_ANALYTICS_OFF=1 NEXT_DIST_DIR=out-promo NEXT_PUBLIC_PROMO_API_URL=https://promo.test/functions/v1/promo next build",
     "test:db": "cross-env PP_TEST_DB=1 vitest run backend"
   },
   "dependencies": {

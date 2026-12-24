@@ -15,11 +15,13 @@ export default defineConfig({
     locale: 'fr-CA',
   },
   projects: [
-    { name: 'site', testIgnore: /promo\.spec/ },
+    { name: 'site', testIgnore: /(promo|ga)\.spec/ },
+    { name: 'ga', testMatch: /ga\.spec/, use: { baseURL: 'http://localhost:4175' } },
     { name: 'promo', testMatch: /promo\.spec/, use: { baseURL: 'http://localhost:4174' } },
   ],
   webServer: [
     { command: `node scripts/static-server.mjs ${port}`, port, reuseExistingServer: true },
+    { command: 'node scripts/static-server.mjs 4175 "" out-ga', port: 4175, reuseExistingServer: true },
     { command: 'node scripts/static-server.mjs 4174 "" out-promo', port: 4174, reuseExistingServer: true },
   ],
 });

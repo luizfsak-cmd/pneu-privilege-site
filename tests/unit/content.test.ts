@@ -4,9 +4,9 @@ import { calculate, newVehicle, money, activeDef, resolveCoupon, isClosedDay, zo
 import { switchLocalePath, localizedPath } from '@/lib/i18n/paths';
 
 describe('conteúdo FR/EN', () => {
-  it('FAQ tem 24 perguntas em 4 grupos, com estrutura equivalente', () => {
+  it('FAQ tem 27 perguntas em 4 grupos, com estrutura equivalente', () => {
     const g = getFaq().groups;
-    expect(g.map((x) => x.items.length)).toEqual([5, 8, 5, 6]);
+    expect(g.map((x) => x.items.length)).toEqual([5, 9, 5, 8]);
     g.forEach((x) => x.items.forEach((i) => { expect(i.q.fr).toBeTruthy(); expect(i.q.en).toBeTruthy(); expect(i.a.fr).toBeTruthy(); expect(i.a.en).toBeTruthy(); }));
   });
   it('todas as chaves de UI existem em FR e EN', () => {

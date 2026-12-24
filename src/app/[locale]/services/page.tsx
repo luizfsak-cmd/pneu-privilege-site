@@ -4,6 +4,8 @@ import { ServiceList } from '@/components/services/ServiceList';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Reveal } from '@/components/ui/Reveal';
 import { commercial, getAdvantages, getServices, getUi } from '@/lib/content';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { servicesGraph } from '@/lib/seo/jsonld';
 import { pageMetadata } from '@/lib/seo/metadata';
 import type { Locale } from '@/types';
 
@@ -16,6 +18,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
   const ui = getUi(locale);
   return (
     <>
+      <JsonLd data={servicesGraph(locale)} />
       <PageHeader locale={locale} title={ui('services.title')} lead={getServices().intro[locale]} crumb={ui('title.services')} />
       <section className="section" aria-label={ui('services.title')}>
         <div className="container"><ServiceList locale={locale} /></div>

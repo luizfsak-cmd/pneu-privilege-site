@@ -1750,5 +1750,149 @@
     "en": "See the service",
     "pt": "Ver o serviço",
     "es": "Ver el servicio"
+  },
+  "seo.title.home": {
+    "fr": "Changement de pneus à domicile à Montréal | Pneu Privilège",
+    "en": "Mobile Tire Change in Montréal | Pneu Privilège",
+    "pt": "Troca de pneus a domicílio em Montréal | Pneu Privilège",
+    "es": "Cambio de neumáticos a domicilio, Montréal | Pneu Privilège"
+  },
+  "seo.desc.home": {
+    "fr": "Service mobile de pneus à Montréal: changement, montage et équilibrage, crevaison et TPMS à domicile. Dès 85 $, prix total confirmé avant le rendez-vous.",
+    "en": "Mobile tire service in Montréal: tire change, mounting and balancing, puncture repair and TPMS at home. From $85; total price confirmed before booking.",
+    "pt": "Serviço móvel de pneus em Montréal: troca, montagem e balanceamento, furos e TPMS em casa. A partir de $85; preço total confirmado antes do agendamento.",
+    "es": "Servicio móvil de neumáticos en Montréal: cambio, montaje y balanceo, pinchazos y TPMS a domicilio. Desde $85; precio total confirmado antes de la cita."
+  },
+  "seo.title.services": {
+    "fr": "Services de pneus à domicile à Montréal",
+    "en": "Mobile Tire Services in Montréal",
+    "pt": "Serviços de pneus a domicílio em Montréal",
+    "es": "Servicios de neumáticos a domicilio en Montréal"
+  },
+  "seo.desc.services": {
+    "fr": "Changement de pneus et pose à domicile, montage et équilibrage, réparation de crevaison à domicile et service TPMS à Montréal et environs.",
+    "en": "Mobile tire change, mounting and balancing, puncture repair at home and TPMS service in Montréal and surrounding areas.",
+    "pt": "Troca e montagem de pneus a domicílio, balanceamento, reparo de furos em casa e serviço TPMS em Montréal e arredores.",
+    "es": "Cambio y montaje de neumáticos a domicilio, balanceo, reparación de pinchazos en casa y servicio TPMS en Montréal y alrededores."
+  },
+  "seo.title.tarifs": {
+    "fr": "Tarifs: changement de pneus à domicile",
+    "en": "Mobile Tire Change Prices in Montréal",
+    "pt": "Preços: troca de pneus a domicílio",
+    "es": "Precios: cambio de neumáticos a domicilio"
+  },
+  "seo.desc.tarifs": {
+    "fr": "Dès 85 $ pour changer 4 pneus à domicile; montage et équilibrage dès 110 $; crevaison 20 $. Déplacement 10 $ + 1,50 $/km, taxes en sus.",
+    "en": "From $85 to change 4 tires at home; mounting and balancing from $110; puncture repair $20. Travel $10 + $1.50/km, plus taxes.",
+    "pt": "A partir de $85 para trocar 4 pneus em casa; montagem e balanceamento a partir de $110; furo $20. Deslocamento $10 + $1,50/km, impostos não inclusos.",
+    "es": "Desde $85 por cambiar 4 neumáticos a domicilio; montaje y balanceo desde $110; pinchazo $20. Desplazamiento $10 + $1.50/km, impuestos no incluidos."
+  },
+  "seo.title.calculateur": {
+    "fr": "Calculateur de prix: pneus à domicile",
+    "en": "Mobile Tire Price Calculator",
+    "pt": "Calculadora de preço: pneus a domicílio",
+    "es": "Calculadora de precio: neumáticos a domicilio"
+  },
+  "seo.title.faq": {
+    "fr": "Questions fréquentes: pneus à domicile",
+    "en": "Mobile Tire Service FAQ",
+    "pt": "Perguntas frequentes: pneus a domicílio",
+    "es": "Preguntas frecuentes: neumáticos a domicilio"
+  },
+  "seo.desc.faq": {
+    "fr": "Prix, déplacement, durée, secteurs desservis, équilibrage, TPMS et rendez-vous: réponses sur le changement de pneus à domicile à Montréal.",
+    "en": "Prices, travel, duration, areas served, balancing, TPMS and booking: answers about mobile tire changes in Montréal.",
+    "pt": "Preços, deslocamento, duração, regiões atendidas, balanceamento, TPMS e agendamento: respostas sobre troca de pneus a domicílio em Montréal.",
+    "es": "Precios, desplazamiento, duración, zonas atendidas, balanceo, TPMS y citas: respuestas sobre el cambio de neumáticos a domicilio en Montréal."
+  },
+  "seo.title.contact": {
+    "fr": "Contact et rendez-vous: pneus à domicile",
+    "en": "Contact and Booking: Mobile Tires",
+    "pt": "Contato e agendamento: pneus a domicílio",
+    "es": "Contacto y citas: neumáticos a domicilio"
+  },
+  "consent.title": {
+    "fr": "Mesure d’audience",
+    "en": "Audience measurement",
+    "pt": "Medição de audiência",
+    "es": "Medición de audiencia"
+  },
+  "consent.text": {
+    "fr": "Avec votre accord, nous utilisons Google Analytics pour compter les visites et voir quelles pages sont utiles. Aucun nom, téléphone, courriel ni adresse n’est transmis. Vous pouvez refuser ou changer d’avis en tout temps.",
+    "en": "With your permission, we use Google Analytics to count visits and see which pages are useful. No name, phone number, email or address is sent. You can decline or change your mind at any time.",
+    "pt": "Com a sua permissão, usamos o Google Analytics para contar visitas e ver quais páginas são úteis. Nenhum nome, telefone, e-mail ou endereço é enviado. Você pode recusar ou mudar de ideia a qualquer momento.",
+    "es": "Con su permiso, usamos Google Analytics para contar visitas y ver qué páginas son útiles. No se envía ningún nombre, teléfono, correo ni dirección. Puede rechazar o cambiar de opinión en cualquier momento."
+  },
+  "consent.more": {
+    "fr": "Politique de confidentialité",
+    "en": "Privacy policy",
+    "pt": "Política de privacidade",
+    "es": "Política de privacidad"
+  },
+  "consent.accept": {
+    "fr": "Accepter",
+    "en": "Accept",
+    "pt": "Aceitar",
+    "es": "Aceptar"
+  },
+  "consent.refuse": {
+    "fr": "Refuser",
+    "en": "Decline",
+    "pt": "Recusar",
+    "es": "Rechazar"
+  },
+  "footer.consent": {
+    "fr": "Mesure d’audience",
+    "en": "Audience measurement",
+    "pt": "Medição de audiência",
+    "es": "Medición de audiencia"
+  },
+  "seo.desc.contact": {
+    "fr": "Contactez Pneu Privilège pour un changement de pneus à domicile à Montréal: téléphone, WhatsApp et courriel. Rendez-vous du lundi au samedi, de 7 h à 19 h.",
+    "en": "Contact Pneu Privilège for a mobile tire change in Montréal: phone, WhatsApp and email. Appointments Monday to Saturday, 7 a.m. to 7 p.m.",
+    "pt": "Fale com a Pneu Privilège para trocar pneus em casa em Montréal: telefone, WhatsApp e e-mail. Agendamentos de segunda a sábado, das 7 h às 19 h.",
+    "es": "Contacte a Pneu Privilège para cambiar neumáticos a domicilio en Montréal: teléfono, WhatsApp y correo. Citas de lunes a sábado, de 7 h a 19 h."
+  },
+  "seo.desc.calculateur": {
+    "fr": "Calculez le prix d’un changement de pneus à domicile à Montréal: véhicules, services, déplacement et rabais, puis préparez votre demande de rendez-vous.",
+    "en": "Calculate the price of a mobile tire change in Montréal: vehicles, services, travel and discounts, then prepare your appointment request.",
+    "pt": "Calcule o preço de uma troca de pneus a domicílio em Montréal: veículos, serviços, deslocamento e descontos, e prepare o seu pedido de agendamento.",
+    "es": "Calcule el precio de un cambio de neumáticos a domicilio en Montréal: vehículos, servicios, desplazamiento y descuentos, y prepare su solicitud de cita."
+  },
+  "consent.customize": {
+    "fr": "Personnaliser",
+    "en": "Customize",
+    "pt": "Personalizar",
+    "es": "Personalizar"
+  },
+  "consent.save": {
+    "fr": "Enregistrer mes choix",
+    "en": "Save my choices",
+    "pt": "Salvar minhas escolhas",
+    "es": "Guardar mis elecciones"
+  },
+  "consent.necessary": {
+    "fr": "Nécessaires (toujours actifs)",
+    "en": "Necessary (always on)",
+    "pt": "Necessários (sempre ativos)",
+    "es": "Necesarias (siempre activas)"
+  },
+  "consent.necessary.d": {
+    "fr": "Langue choisie et votre réponse à ce bandeau, enregistrées dans votre navigateur.",
+    "en": "Chosen language and your answer to this banner, stored in your browser.",
+    "pt": "Idioma escolhido e a sua resposta a este aviso, guardados no seu navegador.",
+    "es": "Idioma elegido y su respuesta a este aviso, guardados en su navegador."
+  },
+  "consent.analytics": {
+    "fr": "Mesure d’audience (Google Analytics)",
+    "en": "Audience measurement (Google Analytics)",
+    "pt": "Medição de audiência (Google Analytics)",
+    "es": "Medición de audiencia (Google Analytics)"
+  },
+  "consent.analytics.d": {
+    "fr": "Visites, provenance générale, appareil, langue et actions comme « Calculer mon prix ». Aucune donnée personnelle, aucune publicité.",
+    "en": "Visits, general source, device, language and actions such as “Calculate my price”. No personal data, no advertising.",
+    "pt": "Visitas, origem geral, dispositivo, idioma e ações como « Calcular meu preço ». Nenhum dado pessoal, nenhuma publicidade.",
+    "es": "Visitas, origen general, dispositivo, idioma y acciones como « Calcular mi precio ». Sin datos personales, sin publicidad."
   }
 }

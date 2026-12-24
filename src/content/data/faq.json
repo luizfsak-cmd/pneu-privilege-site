@@ -201,6 +201,21 @@
           }
         },
         {
+          "id": "do-you-diagnose-and-program-tpms-sensors",
+          "q": {
+            "fr": "Faites-vous le diagnostic et la programmation TPMS à domicile ?",
+            "en": "Do you diagnose and program TPMS sensors at home?",
+            "pt": "Vocês fazem diagnóstico e programação de TPMS em casa?",
+            "es": "¿Hacen diagnóstico y programación de TPMS a domicilio?"
+          },
+          "a": {
+            "fr": "Oui. Nous lisons et diagnostiquons les capteurs de pression, programmons et réapprenons les capteurs, remplaçons les capteurs défectueux et installons un système TPMS sur les véhicules qui n’en ont pas d’origine. Par capteur: 60 $ pour l’installation sans programmation, 20 $ pour la programmation seule, 80 $ pour l’installation et la programmation. Le système complet est sur demande.",
+            "en": "Yes. We read and diagnose the pressure sensors, program and relearn them, replace faulty sensors, and install a TPMS on vehicles that do not have one from the factory. Per sensor: $60 for installation without programming, $20 for programming only, $80 for installation and programming. A complete system is priced on request.",
+            "pt": "Sim. Lemos e diagnosticamos os sensores de pressão, programamos e reaprendemos os sensores, substituímos sensores com defeito e instalamos um sistema TPMS em veículos que não o têm de fábrica. Por sensor: $60 pela instalação sem programação, $20 só pela programação, $80 pela instalação e programação. O sistema completo é sob consulta.",
+            "es": "Sí. Leemos y diagnosticamos los sensores de presión, los programamos y reaprendemos, reemplazamos sensores defectuosos e instalamos un sistema TPMS en vehículos que no lo traen de fábrica. Por sensor: $60 por la instalación sin programación, $20 solo la programación, $80 la instalación y la programación. El sistema completo es a consultar."
+          }
+        },
+        {
           "id": "my-vehicle-has-no-tire-pressure-sensors-can-you-",
           "q": {
             "fr": "Mon véhicule n'a pas de capteurs de pression. Pouvez-vous en installer ?",
@@ -312,6 +327,36 @@
         "es": "Citas y zonas atendidas"
       },
       "items": [
+        {
+          "id": "how-does-the-mobile-tire-service-work",
+          "q": {
+            "fr": "Comment fonctionne le service mobile de pneus à domicile ?",
+            "en": "How does the mobile tire service work?",
+            "pt": "Como funciona o serviço móvel de pneus a domicílio?",
+            "es": "¿Cómo funciona el servicio móvil de neumáticos a domicilio?"
+          },
+          "a": {
+            "fr": "Nous venons à votre adresse: il n’y a pas de magasin ni de comptoir. Vous calculez votre estimation (véhicules, services, adresse, date voulue), vous envoyez votre demande de rendez-vous (le message est préparé pour vous), puis nous confirmons l’heure et le prix total, taxes en sus si applicables. Le prix final est confirmé avant le rendez-vous.",
+            "en": "We come to your address: there is no storefront or counter. You calculate your estimate (vehicles, services, address, preferred date), send your appointment request (the message is prepared for you), and we confirm the time and the total price, plus taxes if applicable. The final price is confirmed before the appointment.",
+            "pt": "Vamos até o seu endereço: não há loja nem balcão. Você calcula a sua estimativa (veículos, serviços, endereço, data desejada), envia o seu pedido de agendamento (a mensagem é preparada para você) e confirmamos o horário e o preço total, impostos não inclusos, se aplicáveis. O preço final é confirmado antes do agendamento.",
+            "es": "Vamos a su dirección: no hay tienda ni mostrador. Usted calcula su estimación (vehículos, servicios, dirección, fecha deseada), envía su solicitud de cita (el mensaje se prepara por usted) y confirmamos la hora y el precio total, impuestos no incluidos si corresponden. El precio final se confirma antes de la cita."
+          }
+        },
+        {
+          "id": "how-do-i-book-an-appointment",
+          "q": {
+            "fr": "Comment prendre rendez-vous pour un changement de pneus à domicile ?",
+            "en": "How do I book a mobile tire appointment?",
+            "pt": "Como agendar um atendimento de pneus a domicílio?",
+            "es": "¿Cómo reservar una cita de neumáticos a domicilio?"
+          },
+          "a": {
+            "fr": "Utilisez le calculateur du site: ajoutez vos véhicules, choisissez les services, entrez votre adresse et la date voulue, puis envoyez la demande par WhatsApp ou par courriel. Nous répondons du lundi au samedi, de 7 h à 19 h, pour confirmer l’heure et le prix total. Rien n’est enregistré sur ce site.",
+            "en": "Use the calculator on the site: add your vehicles, choose the services, enter your address and preferred date, then send the request by WhatsApp or email. We reply Monday to Saturday, 7 a.m. to 7 p.m., to confirm the time and the total price. Nothing is stored on this site.",
+            "pt": "Use a calculadora do site: adicione os seus veículos, escolha os serviços, digite o seu endereço e a data desejada e envie o pedido por WhatsApp ou e-mail. Respondemos de segunda a sábado, das 7 h às 19 h, para confirmar o horário e o preço total. Nada é armazenado neste site.",
+            "es": "Use la calculadora del sitio: agregue sus vehículos, elija los servicios, escriba su dirección y la fecha deseada y envíe la solicitud por WhatsApp o correo. Respondemos de lunes a sábado, de 7 h a 19 h, para confirmar la hora y el precio total. No se guarda nada en este sitio."
+          }
+        },
         {
           "id": "how-long-does-a-mobile-tire-change-take",
           "q": {

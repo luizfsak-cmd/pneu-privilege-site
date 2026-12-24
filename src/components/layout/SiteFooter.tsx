@@ -2,6 +2,8 @@ import Image from 'next/image';
 import logo from '@/assets/logo.webp';
 import { getContact, getNavigation, getUi, site } from '@/lib/content';
 import type { Locale } from '@/types';
+import { ConsentLink } from '../analytics/ConsentLink';
+import { analyticsEnabled } from '@/lib/analytics/config';
 import { ContactLink } from '../ui/ContactLink';
 import { LocalizedLink } from '../ui/LocalizedLink';
 import { SocialLinks } from '../ui/SocialLinks';
@@ -38,7 +40,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       </div>
       <div className={`container ${styles.note}`}>
         <p>{contact.footerNote[locale]}</p>
-        <p><LocalizedLink locale={locale} href="/confidentialite">{ui('footer.privacy')}</LocalizedLink> · <LocalizedLink locale={locale} href="/conditions">{ui('footer.terms')}</LocalizedLink> · <LocalizedLink locale={locale} href="/espace">{ui('footer.space')}</LocalizedLink></p>
+        <p><LocalizedLink locale={locale} href="/confidentialite">{ui('footer.privacy')}</LocalizedLink> · <LocalizedLink locale={locale} href="/conditions">{ui('footer.terms')}</LocalizedLink> · <LocalizedLink locale={locale} href="/espace">{ui('footer.space')}</LocalizedLink>{analyticsEnabled && <> · <ConsentLink label={ui('footer.consent')} /></>}</p>
       </div>
     </footer>
   );

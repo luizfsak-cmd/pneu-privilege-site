@@ -9,7 +9,9 @@ import commercialJson from '@/content/data/commercial.json';
 import couponsJson from '@/content/data/coupons.json';
 import siteJson from '@/content/data/site.json';
 
-export const site = siteSchema.parse(siteJson);
+// NEXT_PUBLIC_E2E_REAL_LINKS=1 (só no build de teste da medição) deixa os links tel:/mailto:/wa.me ativos para testar os eventos de contato.
+const parsedSite = siteSchema.parse(siteJson);
+export const site = process.env.NEXT_PUBLIC_E2E_REAL_LINKS === '1' ? { ...parsedSite, demoMode: false } : parsedSite;
 export const commercial = commercialSchema.parse(commercialJson);
 export const coupons = couponsSchema.parse(couponsJson);
 export const calculatorStrings = calculatorStringsSchema.parse(calcStringsJson);
