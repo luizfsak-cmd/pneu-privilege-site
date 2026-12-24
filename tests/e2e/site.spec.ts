@@ -115,6 +115,8 @@ test.describe('calculatrice', () => {
 
   test('total par défaut, 50 véhicules identiques, cupom', async ({ page }) => {
     await expect(page.getByLabel('Changement de 4 pneus déjà montés sur jantes')).not.toBeChecked();
+    await expect(page.locator('aside[aria-labelledby="ticket-h"] tr:last-child td').last()).toHaveText('0,00 $');
+    await expect(page.locator('aside[aria-labelledby="ticket-h"]')).not.toContainText('À confirmer');
     await page.getByLabel('Changement de 4 pneus déjà montés sur jantes').check();
     await expect(page.locator('aside[aria-labelledby="ticket-h"]').getByText('107,00 $').last()).toBeVisible();
     await page.getByLabel('Nombre de véhicules identiques').fill('50');
@@ -148,6 +150,8 @@ test.describe('calculatrice', () => {
   });
 
   test('échec de géocodage: distance à confirmer et zone', async ({ page }) => {
+    await expect(page.locator('aside[aria-labelledby="ticket-h"]')).not.toContainText('À confirmer');
+    await page.getByLabel('Changement de 4 pneus déjà montés sur jantes').check();
     await page.route('**/nominatim.openstreetmap.org/**', (r) => r.fulfill({ status: 500, body: 'err' }));
     await page.getByLabel(/Adresse complète/).fill('123 rue Test, Montréal');
     await page.getByRole('button', { name: 'Calculer la distance' }).click();

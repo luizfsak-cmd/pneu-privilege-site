@@ -15,7 +15,9 @@ describe('engine vs. comportamento legado', () => {
     it(c.input.name, () => {
       const vehicles = c.input.vehicles.map((v) => normalize(v));
       const r = calculate({ vehicles, km: c.input.km, pending: c.input.pending, coupon: c.input.coupon });
-      const o = c.output;
+      // Exceção intencional (2026-12-23): sem nenhum serviço escolhido o deslocamento fica zerado (o legado cobrava).
+      const o = { ...c.output } as Record<string, any>;
+      if ((o.rows as { items: unknown[] }[]).every((x) => x.items.length === 0)) Object.assign(o, { total: 0, total1: 0, total2: 0, travel: 0, pending: false });
       expect({ total: r.total, total1: r.total1, total2: r.total2, travel: r.travel, kmr: r.kmr, pending: r.pending, services: r.services, hasPlan: r.hasPlan, coupon: r.coupon, onreq: r.onreq })
         .toEqual({ total: o.total, total1: o.total1, total2: o.total2, travel: o.travel, kmr: o.kmr, pending: o.pending, services: o.services, hasPlan: o.hasPlan, coupon: o.coupon, onreq: o.onreq });
       expect(r.rows.map((x) => ({ i: x.i, sub: x.sub, S: x.S, disc: x.disc, kind: x.kind, d1: x.d1, d2: x.d2, net1: x.net1, net2: x.net2, net: x.net, planLost: !!x.planLost, items: x.items.map((it) => ({ k: it.k, q: it.q, c: it.c, s: !!it.s })) })))

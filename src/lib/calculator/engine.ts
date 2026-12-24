@@ -59,7 +59,6 @@ export function totalVehicles(vehicles: Vehicle[]): number {
 
 /** Subtotais por veículo, descontos, deslocamento (uma vez) e total. */
 export function calculate(st: CalcInput): CalcResult {
-  const pend = !!st.pending;
   const exp: Vehicle[] = [];
   st.vehicles.forEach((v) => {
     const n = Math.max(1, Math.min(MAX_VEHICLES, parseInt(String(v.qty), 10) || 1));
@@ -73,6 +72,9 @@ export function calculate(st: CalcInput): CalcResult {
     if (v.plan && (v.swap || v.mount)) items.forEach((x) => { if (x.s && x.c != null) S += x.c; });
     return { v, i, items, sub, S, disc: 0, kind: '', d1: 0, d2: 0, net1: 0, net2: 0, net: 0 };
   });
+  // Deslocamento só conta quando o cliente começa a calcular (ao menos um serviço escolhido).
+  const started = rows.some((r) => r.items.length > 0);
+  const pend = !!st.pending && started;
   const priced = rows.filter((r) => r.sub > 0);
   if (priced.length >= D.fleetMinVehicles) {
     priced.forEach((r) => { r.disc = Math.round((r.sub * D.fleetPct) / 100); r.kind = 'fleet'; });
@@ -82,7 +84,7 @@ export function calculate(st: CalcInput): CalcResult {
     priced.forEach((r) => { if (r !== top) { r.disc = Math.round((r.sub * D.secondVehiclePct) / 100); r.kind = 'second'; } });
   }
   const kmr = Math.round((st.km || 0) * 10) / 10;
-  const travel = pend ? null : commercial.travel.baseCents + Math.round(kmr * commercial.travel.perKmCents);
+  const travel = pend ? null : !started ? 0 : commercial.travel.baseCents + Math.round(kmr * commercial.travel.perKmCents);
   let s1 = 0;
   let s2 = 0;
   let hasPlan = false;
@@ -110,7 +112,7 @@ export function calculate(st: CalcInput): CalcResult {
   const t2 = hasPlan ? s2 - c2 + (travel ?? 0) : 0;
   return {
     coupon: cp ? { code: cp.code, c1, c2, c: c1 + c2 } : null,
-    rows, kmr, travel, pending: pend, services: s1 + s2, hasPlan, total1: t1, total2: t2, total: t1 + t2,
+    rows, kmr, travel, started, pending: pend, services: s1 + s2, hasPlan, total1: t1, total2: t2, total: t1 + t2,
     onreq: rows.filter((r) => r.items.some((x) => x.c == null)).map((r) => r.i + 1),
   };
 }

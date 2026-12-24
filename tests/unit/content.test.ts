@@ -41,6 +41,10 @@ describe('regras de negócio', () => {
   });
   it('sem serviço: itens vazios; exclusão swap/mount via normalize', () => {
     expect(calculate({ vehicles: [{ ...newVehicle(1), swap: false }], km: 8, pending: false, coupon: null }).rows[0]!.items).toEqual([]);
+    const empty = calculate({ vehicles: [newVehicle(1)], km: 8, pending: true, coupon: null });
+    expect([empty.started, empty.travel, empty.pending, empty.total]).toEqual([false, 0, false, 0]);
+    const begun = calculate({ vehicles: [{ ...newVehicle(1), swap: true }], km: 8, pending: false, coupon: null });
+    expect([begun.started, begun.travel]).toEqual([true, 1000 + 1200]);
     const v = normalize({ ...newVehicle(1), swap: true, mount: true, bal: true });
     expect([v.swap, v.mount, v.bal]).toEqual([false, true, false]);
   });

@@ -67,6 +67,8 @@ export interface CalcResult {
   rows: CalcRow[];
   kmr: number;
   travel: number | null;
+  /** false enquanto nenhum serviço foi escolhido (deslocamento zerado). */
+  started: boolean;
   pending: boolean;
   services: number;
   hasPlan: boolean;

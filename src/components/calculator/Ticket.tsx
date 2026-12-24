@@ -25,7 +25,7 @@ export function Ticket({ r, locale, t, title, note }: { r: CalcResult; locale: L
           {r.pending ? (
             <tr><td>{tl}<span className={styles.d}>{t.tpendNote}</span></td><td>{t.tpend}</td></tr>
           ) : (
-            <tr><td>{tl}<span className={styles.d}>{money(commercial.travel.baseCents, locale) + ' ' + t.tdet!.replace('{km}', kmTxt)}</span></td><td>{money(r.travel ?? 0, locale)}</td></tr>
+            <tr><td>{tl}{r.started && <span className={styles.d}>{money(commercial.travel.baseCents, locale) + ' ' + t.tdet!.replace('{km}', kmTxt)}</span>}</td><td>{money(r.travel ?? 0, locale)}</td></tr>
           )}
           {r.hasPlan ? (
             <>
